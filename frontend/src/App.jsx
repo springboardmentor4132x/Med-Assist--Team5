@@ -1,11 +1,20 @@
 import { useState } from 'react'
-import { predictPatient, getPatients, savePatient, logoutUser } from './services/api'
+import {
+  predictPatient,
+  getPatients,
+  savePatient,
+  logoutUser,
+  identifyEmergencySymptoms
+} from './services/api'
 import './App.css'
 import Auth from './components/Auth'
+import EmergencyCheck from '../../module4/emergency_case_identification/frontend/components/EmergencyCheck'
+import EmergencyAlertBanner from '../../module4/emergency_case_identification/frontend/components/EmergencyAlertBanner'
 
 function App() {
 const [user, setUser] = useState(null)
 const [token, setToken] = useState(null)
+const [activeTab, setActiveTab] = useState('assessment')
 
 const handleLogout = async () => {
   try {
@@ -19,6 +28,7 @@ const handleLogout = async () => {
     setToken(null)
     setPatients([])
     setPrediction(null)
+    setEmergencyResult(null)
     setError('')
   }
 }
@@ -33,6 +43,7 @@ const handleLogout = async () => {
     additional_notes: ''
   })
 const [prediction, setPrediction] = useState(null)
+const [emergencyResult, setEmergencyResult] = useState(null)
 const [loading, setLoading] = useState(false)
 const [error, setError] = useState('')
 const [patients, setPatients] = useState([])
@@ -68,6 +79,7 @@ const [patients, setPatients] = useState([])
   e.preventDefault()
 
   setPrediction(null)
+  setEmergencyResult(null)
   setError('')
 
   if (form.symptoms.length === 0) {
@@ -87,6 +99,13 @@ const [patients, setPatients] = useState([])
 try {
   setLoading(true)
 
+  // Step 1 (Safety Priority): Evaluate emergency rules BEFORE waiting for ML prediction
+  const emergencyCheck = await identifyEmergencySymptoms(
+    patientData.symptoms,
+    token
+  )
+  setEmergencyResult(emergencyCheck)
+
   // Save patient details
   await savePatient(patientData, token)
 
@@ -100,6 +119,7 @@ setPatients(data.patients || [])
 
 } catch (err) {
   console.error('Error loading patients:', err.message)
+  setError(err.message || 'Unable to process assessment.')
 } finally {
   setLoading(false)
 }
@@ -134,6 +154,23 @@ setPatients(data.patients || [])
           </div>
         </div>
 
+        <nav className="nav-tabs">
+          <button
+            type="button"
+            className={`nav-tab-btn ${activeTab === 'assessment' ? 'active' : ''}`}
+            onClick={() => setActiveTab('assessment')}
+          >
+            🩺 Assessment & Records
+          </button>
+          <button
+            type="button"
+            className={`nav-tab-btn ${activeTab === 'emergency' ? 'active' : ''}`}
+            onClick={() => setActiveTab('emergency')}
+          >
+            🚨 Emergency Check
+          </button>
+        </nav>
+
         <div className="nav-status">
           <span className="status-dot"></span>
           System Online
@@ -143,6 +180,9 @@ setPatients(data.patients || [])
         </div>
       </header>
 
+      {activeTab === 'emergency' ? (
+        <EmergencyCheck token={token} />
+      ) : (
       <main className="main-content">
 
         <section className="welcome-section">
@@ -314,6 +354,10 @@ setPatients(data.patients || [])
           </aside>
 
         </section>
+        {emergencyResult && (
+          <EmergencyAlertBanner result={emergencyResult} compact />
+        )}
+
         {loading && (
           <div className="result-card">
             <h2>Processing your information...</h2>
@@ -409,6 +453,7 @@ setPatients(data.patients || [])
         </footer>
 
       </main>
+      )}
     </div>
   )
 }

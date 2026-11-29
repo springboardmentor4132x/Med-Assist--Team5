@@ -21,6 +21,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
 }
 
@@ -309,4 +311,37 @@ footer {
   .welcome-section {
     padding: 25px;
   }
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-tab-btn {
+  background: transparent;
+  border: 1px solid #dce5eb;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-tab-btn:hover {
+  background: #f0fdfa;
+  color: #087e8b;
+  border-color: #087e8b;
+}
+
+.nav-tab-btn.active {
+  background: #087e8b;
+  color: #ffffff;
+  border-color: #087e8b;
+  box-shadow: 0 2px 8px rgba(8, 126, 139, 0.25);
 }

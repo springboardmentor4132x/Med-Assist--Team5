@@ -69,6 +69,7 @@ def create_access_token(data: dict):
 
 # JWT authentication scheme
 security = HTTPBearer()
+optional_security = HTTPBearer(auto_error=False)
 
 
 # Database session dependency
@@ -80,17 +81,10 @@ def get_db():
         db.close()
 
 
-# Get currently authenticated user
-def get_current_user(
-    credentials: HTTPAuthorizationCredentials = Depends(security),
-    db: Session = Depends(get_db)
-):
-    token = credentials.credentials
-
-    # Hash incoming JWT
+def _resolve_user_from_token(token: str, db: Session) -> User:
+    """Validates a raw JWT access token (including revocation check) and returns the User."""
     token_hash = hash_token(token)
 
-    # Check whether token has been revoked
     revoked_token = db.query(RevokedToken).filter(
         RevokedToken.token_hash == token_hash
     ).first()
@@ -116,7 +110,6 @@ def get_current_user(
                 detail="Invalid authentication token"
             )
 
-        # Validate user ID
         user_id = int(user_id)
 
     except (jwt.InvalidTokenError, ValueError, TypeError):
@@ -125,7 +118,6 @@ def get_current_user(
             detail="Invalid or expired token"
         )
 
-    # Find user in database
     user = db.query(User).filter(
         User.id == user_id
     ).first()
@@ -137,3 +129,21 @@ def get_current_user(
         )
 
     return user
+
+
+# Get currently authenticated user
+def get_current_user(
+    credentials: HTTPAuthorizationCredentials = Depends(security),
+    db: Session = Depends(get_db)
+):
+    return _resolve_user_from_token(credentials.credentials, db)
+
+
+def get_optional_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(optional_security),
+    db: Session = Depends(get_db)
+):
+    """Returns the authenticated User when Bearer credentials are provided, else None."""
+    if credentials is None:
+        return None
+    return _resolve_user_from_token(credentials.credentials, db)

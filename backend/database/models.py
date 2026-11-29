@@ -1,7 +1,7 @@
 
-from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey
+from sqlalchemy import Boolean, Column, Integer, String, Text, DateTime, ForeignKey
 from sqlalchemy.orm import declarative_base
-from datetime import datetime
+from datetime import datetime, timezone
 
 Base = declarative_base()
 
@@ -42,3 +42,33 @@ class RevokedToken(Base):
     id = Column(Integer, primary_key=True, index=True)
     token_hash = Column(String(64), unique=True, nullable=False)
     revoked_at = Column(DateTime, default=datetime.utcnow)
+
+
+class EmergencyAssessment(Base):
+    """Stores Module 4 Emergency Case Identification screening records."""
+
+    __tablename__ = "emergency_assessments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=True,
+        index=True,
+    )
+    patient_symptom_id = Column(
+        Integer,
+        ForeignKey("patient_symptoms.id"),
+        nullable=True,
+        index=True,
+    )
+    submitted_symptoms = Column(Text, nullable=False)
+    emergency_detected = Column(Boolean, nullable=False, default=False)
+    emergency_level = Column(String(20), nullable=False, default="NONE")
+    matched_symptoms = Column(Text, nullable=False, default="[]")
+    message = Column(Text, nullable=False)
+    created_at = Column(
+        DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )

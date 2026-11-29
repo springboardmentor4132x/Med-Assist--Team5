@@ -15,6 +15,9 @@ import json
 from backend.database.models import PatientSymptom, User
 from backend.services.security import get_current_user
 from backend.routes.auth import router as auth_router
+from module4.emergency_case_identification.backend.routes.emergency import (
+    router as emergency_router,
+)
 
 
 # Load database settings
@@ -43,6 +46,7 @@ app = FastAPI(
     version="1.0.0"
 )
 app.include_router(auth_router)
+app.include_router(emergency_router)
 # Enable communication between React and FastAPI
 app.add_middleware(
     CORSMiddleware,
