@@ -1,11 +1,15 @@
 import { useState } from 'react'
-import { predictPatient, getPatients, savePatient, logoutUser } from './services/api'
+import { predictExpandedDiseases, getPatients, savePatient, logoutUser } from './services/api'
 import './App.css'
 import Auth from './components/Auth'
+import AdminDashboard from './pages/AdminDashboard'
+import DoctorDashboard from './pages/DoctorDashboard'
+import ClinicDashboard from './pages/ClinicDashboard'
 
 function App() {
 const [user, setUser] = useState(null)
 const [token, setToken] = useState(null)
+const [adminPage, setAdminPage] = useState('Dashboard')
 
 const handleLogout = async () => {
   try {
@@ -38,13 +42,60 @@ const [error, setError] = useState('')
 const [patients, setPatients] = useState([])
 
 
+const symptomOptions = [
+  'fever',
+  'headache',
+  'cough',
+  'fatigue',
+  'nausea',
+  'vomiting',
+  'dizziness',
+  'chest pain',
+  'stomach pain',
+  'joint pain',
+  'skin rash',
+  'weakness',
+  'chills',
+  'sore throat',
+  'runny nose',
+  'shortness of breath',
+  'back pain',
+  'muscle pain',
+  'sweating',
+  'loss of appetite',
+  'blurred vision',
+  'swelling',
+  'insomnia',
+  'anxiety',
+  'difficulty breathing'
+]
+  const validateSymptoms = (symptoms) => {
+  if (!Array.isArray(symptoms) || symptoms.length === 0) {
+    return 'Please select at least one symptom.';
+  }
 
-  const symptomOptions = [
-    'fever',
-    'cough',
-    'fatigue',
-    'difficulty breathing'
-  ]
+  const normalizedSymptoms = symptoms.map(
+    (symptom) => symptom.trim().toLowerCase()
+  );
+
+  if (normalizedSymptoms.some((symptom) => !symptom)) {
+    return 'Symptom names cannot be blank.';
+  }
+
+  if (new Set(normalizedSymptoms).size !== normalizedSymptoms.length) {
+    return 'Duplicate symptoms are not allowed.';
+  }
+
+  const unsupportedSymptoms = normalizedSymptoms.filter(
+    (symptom) => !symptomOptions.includes(symptom)
+  );
+
+  if (unsupportedSymptoms.length > 0) {
+    return `Unsupported symptoms: ${unsupportedSymptoms.join(', ')}`;
+  }
+
+  return null;
+};
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -69,11 +120,12 @@ const [patients, setPatients] = useState([])
 
   setPrediction(null)
   setError('')
+const validationError = validateSymptoms(form.symptoms);
 
-  if (form.symptoms.length === 0) {
-    setError('Please select at least one symptom.')
-    return
-  }
+if (validationError) {
+  setError(validationError);
+  return;
+}
 
   const patientData = {
     age: Number(form.age),
@@ -91,37 +143,68 @@ try {
   await savePatient(patientData, token)
 
   // Get disease prediction
-  const result = await predictPatient(patientData)
-  setPrediction(result)
+   setPrediction(await predictExpandedDiseases(patientData, token))
 
   // Refresh patient records
 const data = await getPatients(token)
 setPatients(data.patients || [])
-
 } catch (err) {
-  console.error('Error loading patients:', err.message)
+  console.error('Symptom Validation Error:', err.message);
+  setError(err.message || 'Please check your symptom details.');
 } finally {
-  setLoading(false)
+  setLoading(false);
 }
- }
-if (!user) {
-    return (
-      <Auth
-        
-  onLogin={async (result) => {
-  setUser(result.user)
-  setToken(result.access_token)
 
-  try {
-    const data = await getPatients(result.access_token)
-setPatients(data.patients || [])
-  } catch (err) {
-    console.error('Error loading patients:', err.message)
-  }
-}}
-      />
-    )
-  }
+ }
+ if (!user) {
+  return (
+    <Auth
+      onLogin={async (result) => {
+        setUser(result.user)
+        setToken(result.access_token)
+
+        if (result.user.role?.toLowerCase() === 'patient') {
+          try {
+            const data = await getPatients(result.access_token)
+            setPatients(data.patients || [])
+          } catch (err) {
+            console.error('Error loading patients:', err.message)
+          }
+        }
+      }}
+    />
+  )
+}
+if (user.role?.toLowerCase() === 'admin') {
+  return (
+    <AdminDashboard
+      user={user}
+      token={token}
+      onLogout={handleLogout}
+      activePage={adminPage}
+      onNavigate={setAdminPage}
+    />
+  )
+}
+if (user.role?.toLowerCase() === 'doctor') {
+  return (
+    <DoctorDashboard
+      user={user}
+      token={token}
+      onLogout={handleLogout}
+    />
+  )
+}
+if (user.role?.toLowerCase() === 'clinic') {
+  return (
+    <ClinicDashboard
+      user={user}
+      token={token}
+      onLogout={handleLogout}
+    />
+  )
+}
+
   return (
     <div className="app-container">
 
@@ -379,30 +462,66 @@ setPatients(data.patients || [])
 
 
 
+{prediction && (
+  <div className="result-card">
+    <h2>Disease Prediction Results</h2>
 
-        {prediction && (
-          <div className="result-card">
-            <h2>Prediction Results</h2>
+    <p>
+      <strong>Primary Prediction:</strong>{' '}
+      {prediction.prediction_result?.prediction}
+    </p>
 
+    <h3>Top 3 Possible Matches</h3>
+
+    {prediction.prediction_result?.top_predictions?.map(
+      (item, index) => (
+        <div key={index} className="prediction-item">
+          <h4>
+            {index + 1}. {item.disease}
+          </h4>
+
+          <p>
+            <strong>Model score:</strong>{' '}
+            {item.probability_percent}
+          </p>
+
+          {item.category && (
             <p>
-              <strong>Prediction:</strong>{' '}
-              {prediction.prediction_result?.prediction}
+              <strong>Category:</strong> {item.category}
             </p>
+          )}
 
+          {item.clinical_reason && (
             <p>
-              <strong>Patient Age:</strong> {prediction.patient_age}
+              <strong>Reason:</strong> {item.clinical_reason}
             </p>
+          )}
 
+          {item.matched_symptoms?.length > 0 && (
             <p>
-              <strong>Symptoms:</strong>{' '}
-              {prediction.symptoms?.join(', ')}
+              <strong>Matched symptoms:</strong>{' '}
+              {item.matched_symptoms.join(', ')}
             </p>
+          )}
+        </div>
+      )
+    )}
 
-            <p className="medical-notice">
-              {prediction.notice}
-            </p>
-          </div>
-        )}
+    {prediction.prediction_result?.recommended_action && (
+      <p>
+        <strong>Recommended action:</strong>{' '}
+        {prediction.prediction_result.recommended_action}
+      </p>
+    )}
+
+    {prediction.notice && (
+      <p className="medical-notice">
+        {prediction.notice}
+      </p>
+    )}
+  </div>
+)}
+
 
         <footer>
           © 2026 MedAssist AI | Educational Healthcare Project
