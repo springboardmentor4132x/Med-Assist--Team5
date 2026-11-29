@@ -10,7 +10,7 @@ from sqlalchemy import (
     UniqueConstraint,
 )
 from sqlalchemy.orm import declarative_base
-from datetime import datetime
+from datetime import datetime, timezone
 
 Base = declarative_base()
 
@@ -107,4 +107,34 @@ class ClinicDoctorAssignment(Base):
             "doctor_id",
             name="uq_clinic_doctor_assignment",
         ),
+    )
+
+
+class EmergencyAssessment(Base):
+    """Stores Module 4 Emergency Case Identification screening records."""
+
+    __tablename__ = "emergency_assessments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=True,
+        index=True,
+    )
+    patient_symptom_id = Column(
+        Integer,
+        ForeignKey("patient_symptoms.id"),
+        nullable=True,
+        index=True,
+    )
+    submitted_symptoms = Column(Text, nullable=False)
+    emergency_detected = Column(Boolean, nullable=False, default=False)
+    emergency_level = Column(String(20), nullable=False, default="NONE")
+    matched_symptoms = Column(Text, nullable=False, default="[]")
+    message = Column(Text, nullable=False)
+    created_at = Column(
+        DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
     )

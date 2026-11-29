@@ -27,6 +27,9 @@ from backend.routes.auth import router as auth_router
 from backend.routes.admin import router as admin_router
 from backend.routes.doctor import router as doctor_router
 from backend.routes.clinic import router as clinic_router
+from module4.emergency_case_identification.backend.routes.emergency import (
+    router as emergency_router,
+)
 
 # --------------------------------------------------
 # 1. DATABASE CONFIGURATION
@@ -65,11 +68,11 @@ app.include_router(profile_router)
 app.include_router(admin_router)
 app.include_router(doctor_router)
 app.include_router(clinic_router)
+app.include_router(emergency_router)
 
 # --------------------------------------------------
 # 3. CORS CONFIGURATION
 # --------------------------------------------------
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[

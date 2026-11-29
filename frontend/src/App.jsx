@@ -1,15 +1,24 @@
 import { useState } from 'react'
-import { predictExpandedDiseases, getPatients, savePatient, logoutUser } from './services/api'
+import {
+  predictExpandedDiseases,
+  getPatients,
+  savePatient,
+  logoutUser,
+  identifyEmergencySymptoms
+} from './services/api'
 import './App.css'
 import Auth from './components/Auth'
 import AdminDashboard from './pages/AdminDashboard'
 import DoctorDashboard from './pages/DoctorDashboard'
 import ClinicDashboard from './pages/ClinicDashboard'
+import EmergencyCheck from '../../module4/emergency_case_identification/frontend/components/EmergencyCheck'
+import EmergencyAlertBanner from '../../module4/emergency_case_identification/frontend/components/EmergencyAlertBanner'
 
 function App() {
 const [user, setUser] = useState(null)
 const [token, setToken] = useState(null)
 const [adminPage, setAdminPage] = useState('Dashboard')
+const [activeTab, setActiveTab] = useState('assessment')
 
 const handleLogout = async () => {
   try {
@@ -23,6 +32,7 @@ const handleLogout = async () => {
     setToken(null)
     setPatients([])
     setPrediction(null)
+    setEmergencyResult(null)
     setError('')
   }
 }
@@ -37,6 +47,7 @@ const handleLogout = async () => {
     additional_notes: ''
   })
 const [prediction, setPrediction] = useState(null)
+const [emergencyResult, setEmergencyResult] = useState(null)
 const [loading, setLoading] = useState(false)
 const [error, setError] = useState('')
 const [patients, setPatients] = useState([])
@@ -119,6 +130,7 @@ const symptomOptions = [
   e.preventDefault()
 
   setPrediction(null)
+  setEmergencyResult(null)
   setError('')
 const validationError = validateSymptoms(form.symptoms);
 
@@ -138,6 +150,13 @@ if (validationError) {
   }
 try {
   setLoading(true)
+
+  // Step 1 (Safety Priority): Evaluate emergency rules BEFORE waiting for ML prediction
+  const emergencyCheck = await identifyEmergencySymptoms(
+    patientData.symptoms,
+    token
+  )
+  setEmergencyResult(emergencyCheck)
 
   // Save patient details
   await savePatient(patientData, token)
@@ -217,6 +236,23 @@ if (user.role?.toLowerCase() === 'clinic') {
           </div>
         </div>
 
+        <nav className="nav-tabs">
+          <button
+            type="button"
+            className={`nav-tab-btn ${activeTab === 'assessment' ? 'active' : ''}`}
+            onClick={() => setActiveTab('assessment')}
+          >
+            🩺 Assessment & Records
+          </button>
+          <button
+            type="button"
+            className={`nav-tab-btn ${activeTab === 'emergency' ? 'active' : ''}`}
+            onClick={() => setActiveTab('emergency')}
+          >
+            🚨 Emergency Check
+          </button>
+        </nav>
+
         <div className="nav-status">
           <span className="status-dot"></span>
           System Online
@@ -226,6 +262,9 @@ if (user.role?.toLowerCase() === 'clinic') {
         </div>
       </header>
 
+      {activeTab === 'emergency' ? (
+        <EmergencyCheck token={token} />
+      ) : (
       <main className="main-content">
 
         <section className="welcome-section">
@@ -397,6 +436,10 @@ if (user.role?.toLowerCase() === 'clinic') {
           </aside>
 
         </section>
+        {emergencyResult && (
+          <EmergencyAlertBanner result={emergencyResult} compact />
+        )}
+
         {loading && (
           <div className="result-card">
             <h2>Processing your information...</h2>
@@ -528,6 +571,7 @@ if (user.role?.toLowerCase() === 'clinic') {
         </footer>
 
       </main>
+      )}
     </div>
   )
 }
