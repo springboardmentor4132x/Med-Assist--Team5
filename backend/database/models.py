@@ -138,3 +138,69 @@ class EmergencyAssessment(Base):
         default=lambda: datetime.now(timezone.utc),
         nullable=False,
     )
+
+
+class RecommendationKnowledgeBase(Base):
+    """
+    Structured knowledge base for Module 5 recommendations.
+    Component 2 uses strictly recommendation_type='preventive_care'.
+    """
+
+    __tablename__ = "recommendation_knowledge_base"
+
+    recommendation_id = Column(Integer, primary_key=True, index=True)
+    condition_name = Column(String(120), nullable=False, index=True)
+    recommendation_type = Column(
+        String(40),
+        nullable=False,
+        default="preventive_care",
+        index=True,
+    )
+    recommendation_text = Column(Text, nullable=False)
+    relevance_reason = Column(Text, nullable=False)
+    source = Column(String(255), nullable=False)
+    is_active = Column(Boolean, nullable=False, default=True, index=True)
+    created_at = Column(
+        DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "condition_name",
+            "recommendation_type",
+            "recommendation_text",
+            name="uq_kb_condition_type_text",
+        ),
+    )
+
+
+class PreventiveCareRecord(Base):
+    """Persists generated Preventive Care Suggestions associated with a user and assessment."""
+
+    __tablename__ = "preventive_care_assessments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True,
+    )
+    assessment_id = Column(
+        Integer,
+        ForeignKey("patient_symptoms.id"),
+        nullable=True,
+        index=True,
+    )
+    identified_concerns = Column(Text, nullable=False, default="[]")
+    prediction_status = Column(String(50), nullable=False)
+    emergency_detected = Column(Boolean, nullable=False, default=False)
+    suggestions_json = Column(Text, nullable=False, default="[]")
+    status_message = Column(Text, nullable=False)
+    created_at = Column(
+        DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )

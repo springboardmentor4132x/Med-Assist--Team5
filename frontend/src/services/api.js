@@ -155,26 +155,17 @@ export const getAssignedPatientDetails = async (token, patientId) => {
   return data
 }
 
-const extractFastApiError = (data, fallbackMessage) => {
-  if (!data) return fallbackMessage
-  if (typeof data.detail === 'string') return data.detail
-  if (Array.isArray(data.detail)) {
-    const messages = data.detail.map((item) => item.msg || JSON.stringify(item))
-    return messages.join(' ')
-  }
-  return fallbackMessage
-}
-
+// Module 4: Emergency Case Identification APIs
 export const identifyEmergencySymptoms = async (
   symptoms,
   token = null,
   patientSymptomId = null
 ) => {
   const headers = {
-    'Content-Type': 'application/json'
+    'Content-Type': 'application/json',
   }
   if (token) {
-    headers['Authorization'] = `Bearer ${token}`
+    headers.Authorization = `Bearer ${token}`
   }
 
   const payload = { symptoms }
@@ -185,15 +176,13 @@ export const identifyEmergencySymptoms = async (
   const response = await fetch(`${API_URL}/api/emergency/identify`, {
     method: 'POST',
     headers,
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
   })
 
   const data = await response.json()
 
   if (!response.ok) {
-    throw new Error(
-      extractFastApiError(data, 'Failed to evaluate emergency symptoms.')
-    )
+    throw new Error(formatApiError(data.detail))
   }
 
   return data
@@ -201,15 +190,13 @@ export const identifyEmergencySymptoms = async (
 
 export const getEmergencyRules = async () => {
   const response = await fetch(`${API_URL}/api/emergency/rules`, {
-    method: 'GET'
+    method: 'GET',
   })
 
   const data = await response.json()
 
   if (!response.ok) {
-    throw new Error(
-      extractFastApiError(data, 'Failed to load documented emergency rules.')
-    )
+    throw new Error(formatApiError(data.detail))
   }
 
   return data
@@ -219,16 +206,54 @@ export const getEmergencyHistory = async (token) => {
   const response = await fetch(`${API_URL}/api/emergency/history?limit=5`, {
     method: 'GET',
     headers: {
-      'Authorization': `Bearer ${token}`
-    }
+      Authorization: `Bearer ${token}`,
+    },
   })
 
   const data = await response.json()
 
   if (!response.ok) {
-    throw new Error(
-      extractFastApiError(data, 'Failed to load emergency screening history.')
-    )
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}
+
+// Module 5 (Component 2): Preventive Care Suggestions APIs
+export const generatePreventiveCare = async (payload, token) => {
+  const response = await fetch(`${API_URL}/api/preventive-care/generate`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}
+
+export const getPreventiveCareByAssessment = async (assessmentId, token) => {
+  const response = await fetch(
+    `${API_URL}/api/preventive-care/${assessmentId}`,
+    {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
   }
 
   return data

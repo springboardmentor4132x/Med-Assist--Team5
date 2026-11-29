@@ -4,7 +4,9 @@ import {
   getPatients,
   savePatient,
   logoutUser,
-  identifyEmergencySymptoms
+  identifyEmergencySymptoms,
+  generatePreventiveCare,
+  getPreventiveCareByAssessment
 } from './services/api'
 import './App.css'
 import Auth from './components/Auth'
@@ -13,6 +15,7 @@ import DoctorDashboard from './pages/DoctorDashboard'
 import ClinicDashboard from './pages/ClinicDashboard'
 import EmergencyCheck from '../../module4/emergency_case_identification/frontend/components/EmergencyCheck'
 import EmergencyAlertBanner from '../../module4/emergency_case_identification/frontend/components/EmergencyAlertBanner'
+import PreventiveCarePanel from '../../module5/preventive_care_suggestions/frontend/components/PreventiveCarePanel'
 
 function App() {
 const [user, setUser] = useState(null)
@@ -33,6 +36,8 @@ const handleLogout = async () => {
     setPatients([])
     setPrediction(null)
     setEmergencyResult(null)
+    setPreventiveCare(null)
+    setPreventiveError('')
     setError('')
   }
 }
@@ -48,6 +53,9 @@ const handleLogout = async () => {
   })
 const [prediction, setPrediction] = useState(null)
 const [emergencyResult, setEmergencyResult] = useState(null)
+const [preventiveCare, setPreventiveCare] = useState(null)
+const [preventiveLoading, setPreventiveLoading] = useState(false)
+const [preventiveError, setPreventiveError] = useState('')
 const [loading, setLoading] = useState(false)
 const [error, setError] = useState('')
 const [patients, setPatients] = useState([])
@@ -126,11 +134,37 @@ const symptomOptions = [
     }))
   }
 
+ const handleSelectAssessmentForPreventiveCare = async (assessmentId) => {
+  if (!token || !assessmentId) return
+  setPreventiveLoading(true)
+  setPreventiveError('')
+  try {
+    const existing = await getPreventiveCareByAssessment(assessmentId, token)
+    setPreventiveCare(existing)
+  } catch {
+    try {
+      const generated = await generatePreventiveCare(
+        { assessment_id: assessmentId },
+        token
+      )
+      setPreventiveCare(generated)
+    } catch (genErr) {
+      setPreventiveError(
+        genErr.message || 'Unable to retrieve preventive care suggestions.'
+      )
+    }
+  } finally {
+    setPreventiveLoading(false)
+  }
+ }
+
  const handleSubmit = async (e) => {
   e.preventDefault()
 
   setPrediction(null)
   setEmergencyResult(null)
+  setPreventiveCare(null)
+  setPreventiveError('')
   setError('')
 const validationError = validateSymptoms(form.symptoms);
 
@@ -151,18 +185,51 @@ if (validationError) {
 try {
   setLoading(true)
 
-  // Step 1 (Safety Priority): Evaluate emergency rules BEFORE waiting for ML prediction
+  // Step 1 (Safety Priority): Evaluate Module 4 emergency rules BEFORE waiting for ML prediction
   const emergencyCheck = await identifyEmergencySymptoms(
     patientData.symptoms,
     token
   )
   setEmergencyResult(emergencyCheck)
 
-  // Save patient details
-  await savePatient(patientData, token)
+  // Step 2: Save patient assessment record
+  const savedRecord = await savePatient(patientData, token)
 
-  // Get disease prediction
-   setPrediction(await predictExpandedDiseases(patientData, token))
+  // Step 3: Get Module 3 disease prediction
+  const predictionResponse = await predictExpandedDiseases(patientData, token)
+  setPrediction(predictionResponse)
+
+  // Step 4: Generate Module 5 Preventive Care Suggestions using real assessment + M3 + M4 context
+  try {
+    setPreventiveLoading(true)
+    const predResult = predictionResponse?.prediction_result || {}
+    const preventiveResponse = await generatePreventiveCare(
+      {
+        assessment_id: savedRecord?.patient_id || null,
+        predicted_disease: predResult.predicted_disease || predResult.prediction || null,
+        confidence_tier: predResult.confidence || null,
+        category: predResult.category || null,
+        top_predictions: predResult.top_predictions || null,
+        symptoms: patientData.symptoms,
+        age: patientData.age,
+        gender: patientData.gender,
+        blood_pressure: patientData.blood_pressure,
+        cholesterol_level: patientData.cholesterol_level,
+        duration_days: patientData.duration_days,
+        emergency_detected: emergencyCheck?.emergency_detected,
+        emergency_level: emergencyCheck?.emergency_level,
+        matched_emergency_symptoms: emergencyCheck?.matched_symptoms,
+      },
+      token
+    )
+    setPreventiveCare(preventiveResponse)
+  } catch (prevErr) {
+    setPreventiveError(
+      prevErr.message || 'Unable to generate preventive care suggestions.'
+    )
+  } finally {
+    setPreventiveLoading(false)
+  }
 
   // Refresh patient records
 const data = await getPatients(token)
@@ -251,6 +318,13 @@ if (user.role?.toLowerCase() === 'clinic') {
           >
             🚨 Emergency Check
           </button>
+          <button
+            type="button"
+            className={`nav-tab-btn ${activeTab === 'preventive' ? 'active' : ''}`}
+            onClick={() => setActiveTab('preventive')}
+          >
+            🛡️ Preventive Care
+          </button>
         </nav>
 
         <div className="nav-status">
@@ -264,6 +338,16 @@ if (user.role?.toLowerCase() === 'clinic') {
 
       {activeTab === 'emergency' ? (
         <EmergencyCheck token={token} />
+      ) : activeTab === 'preventive' ? (
+        <main className="main-content">
+          <PreventiveCarePanel
+            data={preventiveCare}
+            loading={preventiveLoading}
+            error={preventiveError}
+            patients={patients}
+            onSelectAssessment={handleSelectAssessmentForPreventiveCare}
+          />
+        </main>
       ) : (
       <main className="main-content">
 
@@ -563,6 +647,14 @@ if (user.role?.toLowerCase() === 'clinic') {
       </p>
     )}
   </div>
+)}
+
+{(preventiveCare || preventiveLoading || preventiveError) && (
+  <PreventiveCarePanel
+    data={preventiveCare}
+    loading={preventiveLoading}
+    error={preventiveError}
+  />
 )}
 
 

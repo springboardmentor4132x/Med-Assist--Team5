@@ -1,0 +1,28 @@
+# Web Framework & Server
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+
+# Database & PostgreSQL Drivers
+sqlalchemy>=2.0.0
+psycopg[binary]>=3.1.0
+psycopg2-binary>=2.9.9
+
+# Validation & Configuration
+pydantic>=2.6.0
+email-validator>=2.1.0
+python-dotenv>=1.0.0
+
+# Authentication & Security
+pyjwt>=2.8.0
+pwdlib[argon2]>=0.4.0
+bcrypt>=4.1.0
+
+# Machine Learning & Data Processing (Modules 2 & 3 runtime)
+joblib>=1.3.0
+pandas>=2.0.0
+numpy>=1.26.0
+scikit-learn>=1.3.0
+
+# Testing
+pytest>=8.0.0
+httpx>=0.27.0

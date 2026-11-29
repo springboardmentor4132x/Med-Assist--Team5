@@ -30,6 +30,9 @@ from backend.routes.clinic import router as clinic_router
 from module4.emergency_case_identification.backend.routes.emergency import (
     router as emergency_router,
 )
+from module5.preventive_care_suggestions.backend.routes.preventive_care import (
+    router as preventive_care_router,
+)
 
 # --------------------------------------------------
 # 1. DATABASE CONFIGURATION
@@ -69,10 +72,12 @@ app.include_router(admin_router)
 app.include_router(doctor_router)
 app.include_router(clinic_router)
 app.include_router(emergency_router)
+app.include_router(preventive_care_router)
 
 # --------------------------------------------------
 # 3. CORS CONFIGURATION
 # --------------------------------------------------
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
