@@ -1,7 +1,8 @@
-import { useState } from 'react'
-import { predictExpandedDiseases, getPatients, savePatient, logoutUser } from './services/api'
+﻿import { useState } from 'react'
+import { predictExpandedDiseases, getPatients, savePatient, logoutUser, createRiskAssessment } from './services/api'
 import './App.css'
 import Auth from './components/Auth'
+import PatientResults from './components/PatientResults'
 import AdminDashboard from './pages/AdminDashboard'
 import DoctorDashboard from './pages/DoctorDashboard'
 import ClinicDashboard from './pages/ClinicDashboard'
@@ -24,6 +25,10 @@ const handleLogout = async () => {
     setPatients([])
     setPrediction(null)
     setError('')
+    setRiskAssessment(null)
+    setRiskAssessmentError('')
+    setSubmittedPatient(null)
+    setShowPatientResults(false)
   }
 }
 
@@ -40,6 +45,10 @@ const [prediction, setPrediction] = useState(null)
 const [loading, setLoading] = useState(false)
 const [error, setError] = useState('')
 const [patients, setPatients] = useState([])
+const [riskAssessment, setRiskAssessment] = useState(null)
+const [riskAssessmentError, setRiskAssessmentError] = useState('')
+const [submittedPatient, setSubmittedPatient] = useState(null)
+const [showPatientResults, setShowPatientResults] = useState(false)
 
 
 const symptomOptions = [
@@ -120,6 +129,10 @@ const symptomOptions = [
 
   setPrediction(null)
   setError('')
+  setRiskAssessment(null)
+  setRiskAssessmentError('')
+    setSubmittedPatient(null)
+    setShowPatientResults(false)
 const validationError = validateSymptoms(form.symptoms);
 
 if (validationError) {
@@ -139,11 +152,27 @@ if (validationError) {
 try {
   setLoading(true)
 
-  // Save patient details
-  await savePatient(patientData, token)
+  // Save patient details and get the saved symptom record ID
+  const savedPatient = await savePatient(patientData, token)
+  setSubmittedPatient(patientData)
+
+  // Create Module 4 risk assessment for the saved symptom record
+  if (savedPatient?.patient_id) {
+    try {
+      const assessment = await createRiskAssessment(savedPatient.patient_id, token)
+      setRiskAssessment(assessment)
+    } catch (riskError) {
+      console.error('Risk Assessment Error:', riskError.message)
+      setRiskAssessmentError(riskError.message || 'Risk assessment could not be completed.')
+    }
+  } else {
+    setRiskAssessmentError('The saved symptom record ID was not returned by the server.')
+  }
 
   // Get disease prediction
-   setPrediction(await predictExpandedDiseases(patientData, token))
+   const predictionResult = await predictExpandedDiseases(patientData, token)
+   setPrediction(predictionResult)
+   setShowPatientResults(true)
 
   // Refresh patient records
 const data = await getPatients(token)
@@ -204,13 +233,31 @@ if (user.role?.toLowerCase() === 'clinic') {
     />
   )
 }
+if (showPatientResults && prediction) {
+  return (
+    <PatientResults
+      patient={submittedPatient}
+      prediction={prediction}
+      riskAssessment={riskAssessment}
+      riskAssessmentError={riskAssessmentError}
+      onLogout={handleLogout}
+      onBack={() => {
+        setShowPatientResults(false)
+        setPrediction(null)
+        setRiskAssessment(null)
+        setRiskAssessmentError('')
+        setSubmittedPatient(null)
+      }}
+    />
+  )
+}
 
   return (
     <div className="app-container">
 
       <header className="navbar">
         <div className="brand">
-          <span className="brand-icon">✚</span>
+          <span className="brand-icon">âœš</span>
           <div>
             <h2>MedAssist AI</h2>
             <p>Intelligent Healthcare Assistant</p>
@@ -238,7 +285,7 @@ if (user.role?.toLowerCase() === 'clinic') {
             </p>
           </div>
 
-          <div className="welcome-icon">🩺</div>
+          <div className="welcome-icon">ðŸ©º</div>
         </section>
 
         <section className="dashboard-grid">
@@ -249,7 +296,7 @@ if (user.role?.toLowerCase() === 'clinic') {
                 <h2>Patient Information</h2>
                 <p>Enter the details below</p>
               </div>
-              <span className="card-icon">👤</span>
+              <span className="card-icon">ðŸ‘¤</span>
             </div>
 
             <form onSubmit={handleSubmit}>
@@ -358,7 +405,7 @@ if (user.role?.toLowerCase() === 'clinic') {
               </div>
 
               <button type="submit" className="submit-button">
-                Generate Prediction →
+                Generate Prediction â†’
               </button>
 
             </form>
@@ -367,7 +414,7 @@ if (user.role?.toLowerCase() === 'clinic') {
           <aside className="info-column">
 
             <div className="info-card">
-              <span className="info-icon">🤖</span>
+              <span className="info-icon">ðŸ¤–</span>
               <h3>AI-Powered Analysis</h3>
               <p>
                 The machine learning model processes the submitted
@@ -376,7 +423,7 @@ if (user.role?.toLowerCase() === 'clinic') {
             </div>
 
             <div className="info-card">
-              <span className="info-icon">🔒</span>
+              <span className="info-icon">ðŸ”’</span>
               <h3>Patient Information</h3>
               <p>
                 Enter accurate information. Avoid including
@@ -385,7 +432,7 @@ if (user.role?.toLowerCase() === 'clinic') {
             </div>
 
             <div className="notice-card">
-              <h3>⚠️ Medical Disclaimer</h3>
+              <h3>âšï¸ Medical Disclaimer</h3>
               <p>
                 MedAssist AI is an educational demonstration.
                 Predictions are not medical diagnoses or treatment
@@ -523,8 +570,74 @@ if (user.role?.toLowerCase() === 'clinic') {
 )}
 
 
+{(riskAssessment || riskAssessmentError) && (
+  <div className="result-card">
+    <h2>Module 4 - Risk Assessment</h2>
+
+    {riskAssessmentError && (
+      <p className="medical-notice">
+        Risk assessment could not be completed: {riskAssessmentError}
+      </p>
+    )}
+
+    {riskAssessment && (
+      <>
+        <p>
+          <strong>Severity Level:</strong>{' '}
+          {riskAssessment.severity_level || 'Not available'}
+        </p>
+
+        <p>
+          <strong>Symptom Count:</strong>{' '}
+          {riskAssessment.symptom_count ?? 'Not available'}
+        </p>
+
+        <p>
+          <strong>Duration:</strong>{' '}
+          {riskAssessment.duration_days ?? 'Not available'} days
+        </p>
+
+        <p>
+          <strong>Emergency Warning Detected:</strong>{' '}
+          {riskAssessment.emergency_detected ? 'Yes - warning detected' : 'No warning matched'}
+        </p>
+
+        {riskAssessment.emergency_level && (
+          <p>
+            <strong>Emergency Level:</strong>{' '}
+            {riskAssessment.emergency_level}
+          </p>
+        )}
+
+        {riskAssessment.matched_symptoms?.length > 0 && (
+          <p>
+            <strong>Matched Warning Symptoms:</strong>{' '}
+            {riskAssessment.matched_symptoms.join(', ')}
+          </p>
+        )}
+
+        {riskAssessment.emergency_message && (
+          <p className="medical-notice">
+            {riskAssessment.emergency_message}
+          </p>
+        )}
+
+        <p>
+          <strong>Risk Score and Risk Category:</strong>{' '}
+          Pending integration
+        </p>
+
+        {riskAssessment.assessment_notice && (
+          <p className="medical-notice">
+            {riskAssessment.assessment_notice}
+          </p>
+        )}
+      </>
+    )}
+  </div>
+)}
         <footer>
-          © 2026 MedAssist AI | Educational Healthcare Project
+          Â© 2026 MedAssist AI | Educational Healthcare Project
         </footer>
 
       </main>
@@ -533,3 +646,4 @@ if (user.role?.toLowerCase() === 'clinic') {
 }
 
 export default App
+

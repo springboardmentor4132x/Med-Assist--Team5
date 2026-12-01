@@ -1,4 +1,4 @@
-from backend.app.api.endpoints.profile import router as profile_router
+﻿from backend.app.api.endpoints.profile import router as profile_router
 from backend.services.symptom_analyzer import analyze_symptoms
 from backend.services.severity_evaluator import evaluate_severity
 from backend.services.predict import predict_outcome
@@ -27,6 +27,8 @@ from backend.routes.auth import router as auth_router
 from backend.routes.admin import router as admin_router
 from backend.routes.doctor import router as doctor_router
 from backend.routes.clinic import router as clinic_router
+from module4.emergency_case_identification.backend.routes.emergency import router as emergency_router
+from module4.risk_assessment_integration.backend.risk_assessment_router import router as risk_router
 
 # --------------------------------------------------
 # 1. DATABASE CONFIGURATION
@@ -65,6 +67,8 @@ app.include_router(profile_router)
 app.include_router(admin_router)
 app.include_router(doctor_router)
 app.include_router(clinic_router)
+app.include_router(emergency_router)
+app.include_router(risk_router)
 
 # --------------------------------------------------
 # 3. CORS CONFIGURATION
@@ -632,3 +636,4 @@ def predict_expanded_patient_diseases(
             status_code=500,
             detail="Unable to generate expanded disease prediction."
         )
+

@@ -154,3 +154,44 @@ export const getAssignedPatientDetails = async (token, patientId) => {
 
   return data
 }
+
+
+// Module 4: Create a risk assessment for a saved symptom record
+export const createRiskAssessment = async (patientSymptomId, token) => {
+  const response = await fetch(`${API_URL}/api/risk/assessment`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      patient_symptom_id: patientSymptomId,
+    }),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}
+
+// Module 4: Get the logged-in patient's risk assessment history
+export const getRiskAssessmentHistory = async (token) => {
+  const response = await fetch(`${API_URL}/api/risk/history`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}

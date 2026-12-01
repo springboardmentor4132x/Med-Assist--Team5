@@ -1,4 +1,4 @@
-
+﻿
 from sqlalchemy import (
     Column,
     Integer,
@@ -7,6 +7,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Boolean,
+    Float,
     UniqueConstraint,
 )
 from sqlalchemy.orm import declarative_base
@@ -108,3 +109,54 @@ class ClinicDoctorAssignment(Base):
             name="uq_clinic_doctor_assignment",
         ),
     )
+
+class EmergencyAssessment(Base):
+    __tablename__ = "emergency_assessments"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=True,
+        index=True,
+    )
+
+    patient_symptom_id = Column(
+        Integer,
+        ForeignKey("patient_symptoms.id"),
+        nullable=True,
+    )
+
+    submitted_symptoms = Column(Text, nullable=False)
+    emergency_detected = Column(Boolean, nullable=False)
+    emergency_level = Column(String(20), nullable=False)
+    matched_symptoms = Column(Text, nullable=False)
+    message = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class RiskAssessment(Base):
+    __tablename__ = "risk_assessments"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True,
+    )
+
+    patient_symptom_id = Column(
+        Integer,
+        ForeignKey("patient_symptoms.id"),
+        nullable=False,
+    )
+
+    severity_level = Column(String(20), nullable=False)
+    risk_score = Column(Float, nullable=True)
+    risk_category = Column(String(20), nullable=True)
+    emergency_flag = Column(Boolean, nullable=False)
+    assessment_details = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
