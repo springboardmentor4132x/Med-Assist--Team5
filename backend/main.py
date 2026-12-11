@@ -1,23 +1,37 @@
-
+from backend.app.api.endpoints.profile import router as profile_router
 from backend.services.symptom_analyzer import analyze_symptoms
+from backend.services.severity_evaluator import evaluate_severity
 from backend.services.predict import predict_outcome
+from backend.services.expanded_predict import (
+    predict_outcome as predict_expanded_diseases
+)
+
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
+
 from pydantic import BaseModel, Field, field_validator
 from typing import Optional
+
 from pathlib import Path
 from dotenv import load_dotenv
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+
 import os
 import json
 
 from backend.database.models import PatientSymptom, User
 from backend.services.security import get_current_user
 from backend.routes.auth import router as auth_router
+from backend.routes.admin import router as admin_router
+from backend.routes.doctor import router as doctor_router
+from backend.routes.clinic import router as clinic_router
 
+# --------------------------------------------------
+# 1. DATABASE CONFIGURATION
+# --------------------------------------------------
 
-# Load database settings
 env_path = Path(__file__).resolve().parent / ".env"
 load_dotenv(env_path)
 
@@ -26,7 +40,6 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:
     raise ValueError("DATABASE_URL not found in .env file")
 
-# Create database connection
 engine = create_engine(DATABASE_URL)
 
 SessionLocal = sessionmaker(
@@ -36,14 +49,27 @@ SessionLocal = sessionmaker(
 )
 
 
-# Create FastAPI application
+# --------------------------------------------------
+# 2. CREATE FASTAPI APPLICATION
+# --------------------------------------------------
+
 app = FastAPI(
     title="MedAssist AI",
     description="Medical Symptom Analysis System",
     version="1.0.0"
 )
+
+
 app.include_router(auth_router)
-# Enable communication between React and FastAPI
+app.include_router(profile_router)
+app.include_router(admin_router)
+app.include_router(doctor_router)
+app.include_router(clinic_router)
+
+# --------------------------------------------------
+# 3. CORS CONFIGURATION
+# --------------------------------------------------
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -52,7 +78,7 @@ app.add_middleware(
     ],
     allow_credentials=True,
     allow_methods=["*"],
-    allow_headers=["*"],
+    allow_headers=["*"]
 )
 # Symptoms supported by the current frontend and ML model
 SUPPORTED_SYMPTOMS = {
@@ -64,8 +90,53 @@ SUPPORTED_SYMPTOMS = {
 
 
 
-# Patient symptom input model
+
+
+# --------------------------------------------------
+# 4. SUPPORTED SYMPTOMS
+# --------------------------------------------------
+
+# --------------------------------------------------
+# 4. SUPPORTED SYMPTOMS
+# --------------------------------------------------
+
+SUPPORTED_SYMPTOMS = {
+    "fever",
+    "headache",
+    "cough",
+    "fatigue",
+    "nausea",
+    "vomiting",
+    "dizziness",
+    "chest pain",
+    "stomach pain",
+    "joint pain",
+    "skin rash",
+    "weakness",
+    "chills",
+    "sore throat",
+    "runny nose",
+    "shortness of breath",
+    "back pain",
+    "muscle pain",
+    "sweating",
+    "loss of appetite",
+    "blurred vision",
+    "swelling",
+    "insomnia",
+    "anxiety",
+
+    # Retain compatibility with the existing frontend and model
+    "difficulty breathing"
+}
+
+
+# --------------------------------------------------
+# 5. PATIENT SYMPTOM INPUT MODEL
+# --------------------------------------------------
+
 class SymptomRequest(BaseModel):
+
     age: int = Field(ge=0, le=120)
 
     gender: Optional[str] = Field(
@@ -85,25 +156,28 @@ class SymptomRequest(BaseModel):
         default=None,
         max_length=500
     )
-    @field_validator("symptoms")
+
+    @field_validator("symptoms", mode="before")
     @classmethod
     def validate_symptoms(cls, symptoms):
 
-        # Remove extra spaces and convert to lowercase
+        if not isinstance(symptoms, list):
+            raise ValueError("Symptoms must be provided as a list.")
+
         symptoms = [
             symptom.strip().lower()
             for symptom in symptoms
         ]
 
-        # Reject blank symptom names
+        if not symptoms:
+            raise ValueError("At least one symptom is required.")
+
         if any(not symptom for symptom in symptoms):
             raise ValueError("Symptom names cannot be blank.")
 
-        # Reject duplicate symptoms
         if len(symptoms) != len(set(symptoms)):
             raise ValueError("Duplicate symptoms are not allowed.")
 
-        # Reject unsupported symptoms
         unsupported = [
             symptom for symptom in symptoms
             if symptom not in SUPPORTED_SYMPTOMS
@@ -111,33 +185,81 @@ class SymptomRequest(BaseModel):
 
         if unsupported:
             raise ValueError(
-                f"Unsupported symptoms: {', '.join(unsupported)}. "
-                "Supported symptoms are: fever, cough, fatigue, "
-                "difficulty breathing."
+                f"Unsupported symptoms: {', '.join(unsupported)}."
             )
 
         return symptoms
+class ExpandedPredictionRequest(BaseModel):
+    patient_name: Optional[str] = Field(default=None, max_length=100)
 
+    age: int = Field(ge=0, le=120)
 
+    gender: str
 
-# Home API
+    symptoms: list[str] = Field(min_length=1)
+
+    blood_pressure: str = "Normal"
+
+    cholesterol_level: str = "Normal"
+
+    @field_validator("gender")
+    @classmethod
+    def validate_gender(cls, value):
+        value = value.strip().capitalize()
+        if value not in ["Male", "Female"]:
+            raise ValueError("Gender must be Male or Female.")
+        return value
+
+    @field_validator("blood_pressure", "cholesterol_level")
+    @classmethod
+    def validate_health_levels(cls, value):
+        value = value.strip().capitalize()
+        if value not in ["Low", "Normal", "High"]:
+            raise ValueError("Value must be Low, Normal or High.")
+        return value
+
+    @field_validator("symptoms")
+    @classmethod
+    def validate_expanded_symptoms(cls, value):
+        cleaned = [symptom.strip() for symptom in value]
+
+        if any(not symptom for symptom in cleaned):
+            raise ValueError("Symptom names cannot be blank.")
+
+        if len(cleaned) != len(set(s.lower() for s in cleaned)):
+            raise ValueError("Duplicate symptoms are not allowed.")
+
+        return cleaned
+
+# --------------------------------------------------
+# 6. HOME API
+# --------------------------------------------------
+
 @app.get("/")
 def home():
+
     return {
         "message": "Welcome to MedAssist AI",
         "status": "Backend is running successfully"
     }
 
 
-# Health check API
+# --------------------------------------------------
+# 7. HEALTH CHECK API
+# --------------------------------------------------
+
 @app.get("/health")
 def health_check():
+
     return {
         "status": "healthy"
     }
 
 
-# Patient symptom submission API
+# --------------------------------------------------
+# 8. SUBMIT PATIENT SYMPTOMS API
+# --------------------------------------------------
+
 @app.post("/symptoms")
 def submit_symptoms(
     patient: SymptomRequest,
@@ -156,8 +278,7 @@ def submit_symptoms(
             blood_pressure=patient.blood_pressure,
             cholesterol_level=patient.cholesterol_level,
             additional_notes=patient.additional_notes
-            
-          )
+        )
 
         db.add(new_patient)
         db.commit()
@@ -178,6 +299,7 @@ def submit_symptoms(
 
     except Exception:
         db.rollback()
+
         raise HTTPException(
             status_code=500,
             detail="Unable to save symptoms to the database"
@@ -185,7 +307,12 @@ def submit_symptoms(
 
     finally:
         db.close()
-        # Get all patient symptom records
+
+
+# --------------------------------------------------
+# 9. GET ALL PATIENT RECORDS API
+# --------------------------------------------------
+
 @app.get("/patients")
 def get_patients(
     current_user: User = Depends(get_current_user)
@@ -195,10 +322,10 @@ def get_patients(
 
     try:
         patients = db.query(PatientSymptom).filter(
-    PatientSymptom.user_id == current_user.id
-).order_by(
-    PatientSymptom.id.desc()
-).all()
+            PatientSymptom.user_id == current_user.id
+        ).order_by(
+            PatientSymptom.id.desc()
+        ).all()
 
         return {
             "total_records": len(patients),
@@ -219,7 +346,11 @@ def get_patients(
 
     finally:
         db.close()
-        # Get one patient using patient ID
+
+
+# --------------------------------------------------
+# 10. GET ONE PATIENT RECORD API
+# --------------------------------------------------
 
 @app.get("/patients/{patient_id}")
 def get_patient_by_id(
@@ -253,7 +384,10 @@ def get_patient_by_id(
     finally:
         db.close()
 
-        # Update patient information
+
+# --------------------------------------------------
+# 11. UPDATE PATIENT RECORD API
+# --------------------------------------------------
 
 @app.put("/patients/{patient_id}")
 def update_patient(
@@ -295,6 +429,7 @@ def update_patient(
 
     except Exception:
         db.rollback()
+
         raise HTTPException(
             status_code=500,
             detail="Unable to update patient record"
@@ -303,13 +438,17 @@ def update_patient(
     finally:
         db.close()
 
-        # Delete patient record
+
+# --------------------------------------------------
+# 12. DELETE PATIENT RECORD API
+# --------------------------------------------------
 
 @app.delete("/patients/{patient_id}")
 def delete_patient(
     patient_id: int,
     current_user: User = Depends(get_current_user)
 ):
+
     db = SessionLocal()
 
     try:
@@ -337,6 +476,7 @@ def delete_patient(
 
     except Exception:
         db.rollback()
+
         raise HTTPException(
             status_code=500,
             detail="Unable to delete patient record"
@@ -345,29 +485,52 @@ def delete_patient(
     finally:
         db.close()
 
-        # Analyze patient symptoms
-@app.post("/analyze-symptoms")
-def analyze_patient_symptoms(patient: SymptomRequest):
 
+# --------------------------------------------------
+# 13. ANALYZE PATIENT SYMPTOMS API
+
+# --------------------------------------------------
+
+@app.post("/analyze-symptoms")
+def analyze_patient_symptoms(
+    patient: SymptomRequest
+):
+
+    # 1. Analyze the reported symptoms
     analysis = analyze_symptoms(patient.symptoms)
 
+    # 2. Evaluate severity using our Module 4 service
+    severity_assessment = evaluate_severity(
+        patient.symptoms,
+        patient.duration_days
+    )
+
+    # 3. Return both analysis and severity assessment
     return {
         "message": "Symptom analysis completed",
         "age": patient.age,
         "symptoms": patient.symptoms,
         "duration_days": patient.duration_days,
-        "analysis": analysis
+        "analysis": analysis,
+        "severity_assessment": severity_assessment
     }
-@app.post("/predict")
-def predict_patient_outcome(patient: SymptomRequest):
 
-    # 1. Convert submitted symptoms into model features
+# --------------------------------------------------
+# 14. PREDICT PATIENT OUTCOME API
+# --------------------------------------------------
+
+@app.post("/predict")
+def predict_patient_outcome(
+    patient: SymptomRequest
+):
+
+    # Convert submitted symptoms into model features
     symptoms = [
         symptom.lower().strip()
         for symptom in patient.symptoms
     ]
 
-    # 2. Validate and normalize gender
+    # Validate and normalize gender
     gender = (patient.gender or "").strip().lower()
 
     if gender not in ["female", "male"]:
@@ -378,7 +541,7 @@ def predict_patient_outcome(patient: SymptomRequest):
 
     gender = gender.capitalize()
 
-    # 3. Validate blood pressure
+    # Validate blood pressure
     blood_pressure = patient.blood_pressure.strip().capitalize()
 
     if blood_pressure not in ["Low", "Normal", "High"]:
@@ -387,7 +550,7 @@ def predict_patient_outcome(patient: SymptomRequest):
             detail="Blood pressure must be Low, Normal, or High."
         )
 
-    # 4. Validate cholesterol
+    # Validate cholesterol
     cholesterol = patient.cholesterol_level.strip().capitalize()
 
     if cholesterol not in ["Low", "Normal", "High"]:
@@ -396,24 +559,27 @@ def predict_patient_outcome(patient: SymptomRequest):
             detail="Cholesterol level must be Low, Normal, or High."
         )
 
-    # 5. Prepare patient data for prediction
+    # Prepare patient data for prediction
     patient_data = {
         "Fever": "Yes" if "fever" in symptoms else "No",
         "Cough": "Yes" if "cough" in symptoms else "No",
         "Fatigue": "Yes" if "fatigue" in symptoms else "No",
-        "Difficulty Breathing": (
-            "Yes" if "difficulty breathing" in symptoms else "No"
-        ),
+       "Difficulty Breathing": (
+    "Yes"
+    if "difficulty breathing" in symptoms
+    or "shortness of breath" in symptoms
+    else "No"
+),
         "Age": patient.age,
         "Gender": gender,
         "Blood Pressure": blood_pressure,
         "Cholesterol Level": cholesterol
     }
 
-    # 6. Generate prediction
+    # Generate prediction
     result = predict_outcome(patient_data)
 
-    # 7. Return response
+    # Return prediction response
     return {
         "message": "Prediction completed",
         "patient_age": patient.age,
@@ -427,3 +593,42 @@ def predict_patient_outcome(patient: SymptomRequest):
             "Not a medical diagnosis."
         )
     }
+# --------------------------------------------------
+# 15. EXPANDED DISEASE PREDICTION API
+# --------------------------------------------------
+
+@app.post("/predict-diseases")
+def predict_expanded_patient_diseases(
+    patient: ExpandedPredictionRequest,
+    current_user: User = Depends(get_current_user)
+):
+
+    patient_data = {
+        "patient_name": patient.patient_name,
+        "age": patient.age,
+        "gender": patient.gender,
+        "symptoms": patient.symptoms,
+        "blood_pressure": patient.blood_pressure,
+        "cholesterol_level": patient.cholesterol_level
+    }
+
+    try:
+        result = predict_expanded_diseases(patient_data)
+
+        return {
+            "message": "Expanded disease prediction completed",
+            "prediction_result": result,
+            "notice": result["notice"]
+        }
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        )
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to generate expanded disease prediction."
+        )
