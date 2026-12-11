@@ -16,17 +16,20 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
 
 import os
 import json
 
-from backend.database.models import PatientSymptom, User
-from backend.services.security import get_current_user
+from backend.database.models import DiseasePrediction, PatientSymptom, User
+from backend.services.security import get_current_user, get_db
 from backend.routes.auth import router as auth_router
 from backend.routes.admin import router as admin_router
 from backend.routes.doctor import router as doctor_router
 from backend.routes.clinic import router as clinic_router
+from module6.health_reports.backend.routes.health_reports import (
+    router as health_reports_router,
+)
 
 # --------------------------------------------------
 # 1. DATABASE CONFIGURATION
@@ -65,6 +68,7 @@ app.include_router(profile_router)
 app.include_router(admin_router)
 app.include_router(doctor_router)
 app.include_router(clinic_router)
+app.include_router(health_reports_router)
 
 # --------------------------------------------------
 # 3. CORS CONFIGURATION
@@ -190,6 +194,8 @@ class SymptomRequest(BaseModel):
 
         return symptoms
 class ExpandedPredictionRequest(BaseModel):
+    patient_symptom_id: Optional[int] = Field(default=None, ge=1)
+
     patient_name: Optional[str] = Field(default=None, max_length=100)
 
     age: int = Field(ge=0, le=120)
@@ -600,8 +606,27 @@ def predict_patient_outcome(
 @app.post("/predict-diseases")
 def predict_expanded_patient_diseases(
     patient: ExpandedPredictionRequest,
+    db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
+
+    linked_symptom = None
+    if patient.patient_symptom_id is not None:
+        linked_symptom = (
+            db.query(PatientSymptom)
+            .filter(PatientSymptom.id == patient.patient_symptom_id)
+            .first()
+        )
+        if linked_symptom is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Patient symptom record not found."
+            )
+        if linked_symptom.user_id != current_user.id:
+            raise HTTPException(
+                status_code=403,
+                detail="You are not authorized to attach a prediction to another patient's assessment."
+            )
 
     patient_data = {
         "patient_name": patient.patient_name,
@@ -615,19 +640,44 @@ def predict_expanded_patient_diseases(
     try:
         result = predict_expanded_diseases(patient_data)
 
+        saved_prediction = DiseasePrediction(
+            user_id=current_user.id,
+            patient_symptom_id=linked_symptom.id if linked_symptom else None,
+            predicted_disease=str(
+                result.get("predicted_disease")
+                or result.get("prediction")
+                or "Unknown"
+            ),
+            confidence_tier=result.get("confidence"),
+            category=result.get("category"),
+            top_predictions_json=json.dumps(result.get("top_predictions") or []),
+            notice=result.get("notice"),
+            prediction_payload_json=json.dumps(result),
+        )
+        db.add(saved_prediction)
+        db.commit()
+        db.refresh(saved_prediction)
+
         return {
             "message": "Expanded disease prediction completed",
+            "prediction_id": saved_prediction.id,
+            "patient_symptom_id": saved_prediction.patient_symptom_id,
             "prediction_result": result,
             "notice": result["notice"]
         }
 
+    except HTTPException:
+        raise
+
     except ValueError as error:
+        db.rollback()
         raise HTTPException(
             status_code=422,
             detail=str(error)
         )
 
     except Exception:
+        db.rollback()
         raise HTTPException(
             status_code=500,
             detail="Unable to generate expanded disease prediction."

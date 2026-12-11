@@ -1,15 +1,23 @@
 import { useState } from 'react'
-import { predictExpandedDiseases, getPatients, savePatient, logoutUser } from './services/api'
+import {
+  predictExpandedDiseases,
+  getPatients,
+  savePatient,
+  logoutUser,
+  generateHealthReport
+} from './services/api'
 import './App.css'
 import Auth from './components/Auth'
 import AdminDashboard from './pages/AdminDashboard'
 import DoctorDashboard from './pages/DoctorDashboard'
 import ClinicDashboard from './pages/ClinicDashboard'
+import HealthSummaryPage from '../../module6/health_reports/frontend/components/HealthSummaryPage'
 
 function App() {
 const [user, setUser] = useState(null)
 const [token, setToken] = useState(null)
 const [adminPage, setAdminPage] = useState('Dashboard')
+const [activeTab, setActiveTab] = useState('assessment')
 
 const handleLogout = async () => {
   try {
@@ -24,6 +32,8 @@ const handleLogout = async () => {
     setPatients([])
     setPrediction(null)
     setError('')
+    setReportsRefreshTrigger(0)
+    setActiveTab('assessment')
   }
 }
 
@@ -40,6 +50,7 @@ const [prediction, setPrediction] = useState(null)
 const [loading, setLoading] = useState(false)
 const [error, setError] = useState('')
 const [patients, setPatients] = useState([])
+const [reportsRefreshTrigger, setReportsRefreshTrigger] = useState(0)
 
 
 const symptomOptions = [
@@ -140,10 +151,33 @@ try {
   setLoading(true)
 
   // Save patient details
-  await savePatient(patientData, token)
+  const savedPatient = await savePatient(patientData, token)
 
-  // Get disease prediction
-   setPrediction(await predictExpandedDiseases(patientData, token))
+  // Get disease prediction (linked to saved symptom record ID for Module 3 persistence)
+  const predictionResult = await predictExpandedDiseases(
+    {
+      ...patientData,
+      patient_symptom_id: savedPatient?.patient_id ?? null,
+    },
+    token
+  )
+  setPrediction(predictionResult)
+
+  // Generate / persist Module 6 Health Report linking this assessment & Module 3 output
+  if (savedPatient?.patient_id) {
+    try {
+      await generateHealthReport(
+        {
+          assessment_id: savedPatient.patient_id,
+          prediction_result: predictionResult,
+        },
+        token
+      )
+      setReportsRefreshTrigger((c) => c + 1)
+    } catch (repErr) {
+      console.error('Health Report Sync Error:', repErr.message)
+    }
+  }
 
   // Refresh patient records
 const data = await getPatients(token)
@@ -217,6 +251,23 @@ if (user.role?.toLowerCase() === 'clinic') {
           </div>
         </div>
 
+        <nav className="nav-tabs">
+          <button
+            type="button"
+            className={`nav-tab-btn ${activeTab === 'assessment' ? 'active' : ''}`}
+            onClick={() => setActiveTab('assessment')}
+          >
+            🩺 Assessment &amp; Records
+          </button>
+          <button
+            type="button"
+            className={`nav-tab-btn ${activeTab === 'health-reports' ? 'active' : ''}`}
+            onClick={() => setActiveTab('health-reports')}
+          >
+            📋 Health Summary &amp; History
+          </button>
+        </nav>
+
         <div className="nav-status">
           <span className="status-dot"></span>
           System Online
@@ -226,6 +277,9 @@ if (user.role?.toLowerCase() === 'clinic') {
         </div>
       </header>
 
+      {activeTab === 'health-reports' ? (
+        <HealthSummaryPage token={token} refreshTrigger={reportsRefreshTrigger} />
+      ) : (
       <main className="main-content">
 
         <section className="welcome-section">
@@ -528,6 +582,7 @@ if (user.role?.toLowerCase() === 'clinic') {
         </footer>
 
       </main>
+      )}
     </div>
   )
 }
