@@ -1,5 +1,7 @@
-﻿const navItems = [
+﻿
+const navItems = [
   { label: 'Dashboard', icon: '▦' },
+  { label: 'Analytics Dashboard', icon: '📊' },
   { label: 'Manage Users', icon: '♙' },
   { label: 'Manage Patients', icon: '♡' },
   { label: 'Manage Doctors', icon: '⚕' },
@@ -15,7 +17,7 @@ export default function AdminSidebar({
   onLogout,
 }) {
   return (
-    <aside style={{
+    <aside className="admin-sidebar" style={{
       width: '260px',
       backgroundColor: '#FFFFFF',
       borderRight: '1px solid var(--border-color)',
@@ -24,7 +26,7 @@ export default function AdminSidebar({
       flexShrink: 0,
       minHeight: '100vh',
     }}>
-      <div style={{
+      <div className="admin-sidebar-brand" style={{
         padding: '1.5rem',
         borderBottom: '1px solid var(--border-color)',
         display: 'flex',
@@ -34,6 +36,7 @@ export default function AdminSidebar({
         <div style={{
           width: '36px',
           height: '36px',
+          flexShrink: 0,
           borderRadius: '8px',
           backgroundColor: 'var(--primary-green)',
           display: 'flex',
@@ -45,7 +48,8 @@ export default function AdminSidebar({
         }}>
           +
         </div>
-        <div>
+
+        <div className="admin-sidebar-brand-text">
           <h1 style={{ fontSize: '1.15rem', fontWeight: 700 }}>
             MedAssist AI
           </h1>
@@ -59,7 +63,7 @@ export default function AdminSidebar({
         </div>
       </div>
 
-      <nav style={{
+      <nav className="admin-sidebar-nav" style={{
         padding: '1rem 0.75rem',
         flex: 1,
         display: 'flex',
@@ -70,6 +74,8 @@ export default function AdminSidebar({
           <button
             key={item.label}
             type="button"
+            title={item.label}
+            aria-label={item.label}
             onClick={() => onNavigate(item.label)}
             style={{
               display: 'flex',
@@ -91,22 +97,25 @@ export default function AdminSidebar({
                 : '3px solid transparent',
               textAlign: 'left',
               cursor: 'pointer',
+              width: '100%',
             }}
           >
-            <span>{item.icon}</span>
-            <span>{item.label}</span>
+            <span className="admin-sidebar-icon">{item.icon}</span>
+            <span className="admin-sidebar-label">{item.label}</span>
           </button>
         ))}
       </nav>
 
-      <div style={{
+      <div className="admin-sidebar-footer" style={{
         padding: '1rem',
         borderTop: '1px solid var(--border-color)',
       }}>
         <button
           type="button"
           onClick={onLogout}
-          className="btn btn-outline-danger"
+          className="btn btn-outline-danger admin-sidebar-logout"
+          aria-label="Sign Out"
+          title="Sign Out"
           style={{ width: '100%' }}
         >
           Sign Out

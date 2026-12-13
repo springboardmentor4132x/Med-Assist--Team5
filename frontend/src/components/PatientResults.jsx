@@ -1,7 +1,35 @@
-﻿import './PatientResults.css'
+﻿import { useState } from 'react'
+import { downloadHealthReport } from '../services/api'
+import './PatientResults.css'
 
-function PatientResults({ patient, prediction, riskAssessment, riskAssessmentError, onBack, onLogout }) {
+function PatientResults({ patient, prediction, riskAssessment, riskAssessmentError, recommendations, recommendationsError, healthReport, healthReportError, token, onBack, onLogout }) {
   const topPredictions = prediction?.prediction_result?.top_predictions || []
+  const [isDownloading, setIsDownloading] = useState(false)
+  const [downloadError, setDownloadError] = useState('')
+
+  const handleDownloadReport = async () => {
+    if (!healthReport?.report_id) return
+
+    try {
+      setIsDownloading(true)
+      setDownloadError('')
+
+      const pdfBlob = await downloadHealthReport(healthReport.report_id, token)
+      const fileUrl = window.URL.createObjectURL(pdfBlob)
+      const link = document.createElement('a')
+
+      link.href = fileUrl
+      link.download = `MedAssist_Health_Report_${healthReport.report_id}.pdf`
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      window.URL.revokeObjectURL(fileUrl)
+    } catch (error) {
+      setDownloadError(error.message || 'Unable to download the report.')
+    } finally {
+      setIsDownloading(false)
+    }
+  }
 
   const getScore = (value) => {
     const score = Number.parseFloat(String(value ?? '0'))
@@ -10,6 +38,28 @@ function PatientResults({ patient, prediction, riskAssessment, riskAssessmentErr
 
   const severity = riskAssessment?.severity_level || 'Not available'
   const emergencyDetected = Boolean(riskAssessment?.emergency_detected)
+
+  const riskScore = riskAssessment?.risk_score
+  const riskCategory = riskAssessment?.risk_category
+  const riskScoreBreakdown =
+  riskAssessment?.risk_score_breakdown ||
+  riskAssessment?.score_breakdown ||
+  {}
+
+
+  const healthcareData = recommendations?.healthcare_recommendations
+  const healthcareItems = healthcareData?.recommendations || []
+  const preventiveData = recommendations?.preventive_care
+  const preventiveItems = preventiveData?.suggestions || []
+  const lifestyleCategories = recommendations?.lifestyle_advice?.categories || {}
+
+  const displayRecommendation = (item) => {
+    if (typeof item === 'string') return item
+    if (!item || typeof item !== 'object') return String(item ?? '')
+    return item.recommendation_text || item.recommendation ||
+      item.description || item.title || JSON.stringify(item)
+  }
+
 
   return (
     <main className="patient-results-page">
@@ -164,43 +214,186 @@ function PatientResults({ patient, prediction, riskAssessment, riskAssessmentErr
         )}
       </section>
 
-      <section className="results-panel">
-        <div className="results-panel-heading">
-          <div>
-            <p className="results-eyebrow">MODULE 4</p>
-            <h2>Risk and Emergency Assessment</h2>
-          </div>
+
+<section className="results-panel">
+  <div className="results-panel-heading">
+    <div>
+      <p className="results-eyebrow">MODULE 4</p>
+      <h2>Risk and Emergency Assessment</h2>
+    </div>
+  </div>
+
+  {riskAssessment ? (
+    <>
+      <div className="results-assessment-grid">
+        <div>
+          <span>Severity</span>
+          <strong>{riskAssessment.severity_level || 'Not available'}</strong>
         </div>
 
-        {riskAssessment ? (
-          <div className="results-assessment-grid">
-            <div>
-              <span>Severity</span>
-              <strong>{riskAssessment.severity_level || 'Not available'}</strong>
+        <div>
+          <span>Symptom count</span>
+          <strong>{riskAssessment.symptom_count ?? 'Not available'}</strong>
+        </div>
+
+        <div>
+          <span>Emergency level</span>
+          <strong>{riskAssessment.emergency_level || 'Not available'}</strong>
+        </div>
+
+        <div>
+          <span>Risk score</span>
+          <strong>
+            {riskScore != null ? `${riskScore}/100` : 'Not calculated'}
+          </strong>
+        </div>
+
+        <div>
+          <span>Risk category</span>
+          <strong>{riskCategory || 'Not calculated'}</strong>
+        </div>
+      </div>
+
+      <h3>Risk Score Breakdown</h3>
+
+      {Object.keys(riskScoreBreakdown).length > 0 ? (
+        <div className="results-assessment-grid">
+          {Object.entries(riskScoreBreakdown).map(([key, value]) => (
+            <div key={key}>
+              <span>
+                {key
+                  .replace(/_points$/, '')
+                  .replaceAll('_', ' ')
+                  .replace(/\b\w/g, (letter) => letter.toUpperCase())}
+              </span>
+              <strong>{value} points</strong>
             </div>
+          ))}
+        </div>
+      ) : (
+        <p>Risk score breakdown is not available.</p>
+      )}
+    </>
+  ) : (
+    <p>Risk assessment details are not available.</p>
+  )}
+
+  {riskAssessment?.assessment_notice && (
+    <p className="results-disclaimer">
+      {riskAssessment.assessment_notice}
+    </p>
+  )}
+</section>
+
+
+
+      <section className="results-panel">
+        <p className="results-eyebrow">MODULE 5</p>
+        <h2>Healthcare Recommendations</h2>
+
+        {recommendationsError ? (
+          <p role="alert">{recommendationsError}</p>
+        ) : recommendations ? (
+          <>
+            {healthcareData?.message && <p>{healthcareData.message}</p>}
+            {healthcareItems.length > 0 ? (
+              <ul>
+                {healthcareItems.map((item, index) => (
+                  <li key={`healthcare-${index}`}>{displayRecommendation(item)}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>{healthcareData?.status || 'No healthcare recommendations returned.'}</p>
+            )}
+
+            <h3>Preventive Care Suggestions</h3>
+            {preventiveData?.message && <p>{preventiveData.message}</p>}
+            {preventiveItems.length > 0 ? (
+              <ul>
+                {preventiveItems.map((item, index) => (
+                  <li key={`preventive-${item.recommendation_id ?? index}`}>
+                    <strong>{item.condition_name || 'General'}:</strong>{' '}
+                    {displayRecommendation(item)}
+                    {item.source && <span> (Source: {item.source})</span>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>No preventive care suggestions returned.</p>
+            )}
+
+
+<h3>Lifestyle Advice</h3>
+{emergencyDetected ? (
+  <p role="alert">
+    Routine lifestyle advice is suppressed due to emergency priority.
+    Please seek immediate medical attention or contact local emergency services.
+  </p>
+) : Object.keys(lifestyleCategories).length > 0 ? (
+  <div className="lifestyle-grid">
+    {Object.entries(lifestyleCategories).map(([category, items]) => {
+      const lifestyleInfo = {
+        diet_nutrition: {
+          icon: '🥗',
+          title: 'Diet & Nutrition',
+          description: 'Healthy food and nutrition habits',
+        },
+        physical_activity: {
+          icon: '🏃',
+          title: 'Physical Activity',
+          description: 'Movement and daily activity',
+        },
+        sleep_rest: {
+          icon: '😴',
+          title: 'Sleep & Rest',
+          description: 'Healthy sleep and recovery habits',
+        },
+        general_wellness: {
+          icon: '🌿',
+          title: 'General Wellness',
+          description: 'Everyday healthy lifestyle habits',
+        },
+      }
+
+      const info = lifestyleInfo[category] || {
+        icon: '💚',
+        title: category.replaceAll('_', ' '),
+        description: 'Lifestyle suggestions',
+      }
+
+      const adviceItems = Array.isArray(items) ? items : [items]
+
+      return (
+        <div className="lifestyle-card" key={category}>
+          <div className="lifestyle-card-heading">
+            <span className="lifestyle-icon">{info.icon}</span>
             <div>
-              <span>Symptom count</span>
-              <strong>{riskAssessment.symptom_count ?? 'Not available'}</strong>
-            </div>
-            <div>
-              <span>Emergency level</span>
-              <strong>{riskAssessment.emergency_level || 'Not available'}</strong>
-            </div>
-            <div>
-              <span>Risk score</span>
-              <strong>Pending integration</strong>
-            </div>
-            <div>
-              <span>Risk category</span>
-              <strong>Pending integration</strong>
+              <h4>{info.title}</h4>
+              <p>{info.description}</p>
             </div>
           </div>
-        ) : (
-          <p>Risk assessment details are not available.</p>
-        )}
 
-        {riskAssessment?.assessment_notice && (
-          <p className="results-disclaimer">{riskAssessment.assessment_notice}</p>
+          <ul>
+            {adviceItems.map((item, index) => (
+              <li key={`${category}-${index}`}>
+                {displayRecommendation(item)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    })}
+  </div>
+) : (
+  <p>Lifestyle advice is not available.</p>
+)}
+
+            {recommendations.medical_disclaimer && (
+              <p className="results-disclaimer">{recommendations.medical_disclaimer}</p>
+            )}
+          </>
+        ) : (
+          <p>Module 5 recommendations are not available yet.</p>
         )}
       </section>
 
@@ -222,6 +415,34 @@ function PatientResults({ patient, prediction, riskAssessment, riskAssessmentErr
         </div>
       </section>
 
+      <section className="results-panel health-report-panel">
+        <h2>Health Report</h2>
+
+        {healthReport ? (
+          <>
+            <p className="health-report-success">
+              Your health assessment report has been saved successfully.
+            </p>
+            <p><strong>Report ID:</strong> {healthReport.report_id}</p>
+            <p><strong>Report title:</strong> {healthReport.report_title}</p>
+            <button
+              className="health-report-download-button"
+              onClick={handleDownloadReport}
+              disabled={isDownloading}
+            >
+              {isDownloading ? 'Preparing PDF...' : 'Download Health Report (PDF)'}
+            </button>
+            {downloadError && (
+              <p className="health-report-error">{downloadError}</p>
+            )}
+          </>
+        ) : (
+          <p className="health-report-error">
+            {healthReportError || 'Health report is not available.'}
+          </p>
+        )}
+      </section>
+
       <p className="results-medical-disclaimer">
         Educational decision-support demonstration only. Model predictions and
         prototype assessment rules are not medical diagnoses or validated triage.
@@ -236,5 +457,3 @@ function PatientResults({ patient, prediction, riskAssessment, riskAssessmentErr
 }
 
 export default PatientResults
-
-

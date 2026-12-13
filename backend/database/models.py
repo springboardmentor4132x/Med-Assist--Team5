@@ -1,4 +1,4 @@
-﻿
+
 from sqlalchemy import (
     Column,
     Integer,
@@ -11,7 +11,7 @@ from sqlalchemy import (
     UniqueConstraint,
 )
 from sqlalchemy.orm import declarative_base
-from datetime import datetime
+from datetime import datetime, timezone
 
 Base = declarative_base()
 
@@ -160,3 +160,96 @@ class RiskAssessment(Base):
     emergency_flag = Column(Boolean, nullable=False)
     assessment_details = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+class RecommendationKnowledgeBase(Base):
+    """Structured knowledge base for Module 5 recommendations."""
+
+    __tablename__ = "recommendation_knowledge_base"
+
+    recommendation_id = Column(Integer, primary_key=True, index=True)
+    condition_name = Column(String(120), nullable=False, index=True)
+    recommendation_type = Column(
+        String(40),
+        nullable=False,
+        default="preventive_care",
+        index=True,
+    )
+    recommendation_text = Column(Text, nullable=False)
+    relevance_reason = Column(Text, nullable=False)
+    source = Column(String(255), nullable=False)
+    is_active = Column(Boolean, nullable=False, default=True, index=True)
+    created_at = Column(
+        DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "condition_name",
+            "recommendation_type",
+            "recommendation_text",
+            name="uq_kb_condition_type_text",
+        ),
+    )
+
+
+class PreventiveCareRecord(Base):
+    """Stores generated preventive care suggestions for a user assessment."""
+
+    __tablename__ = "preventive_care_assessments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True,
+    )
+    assessment_id = Column(
+        Integer,
+        ForeignKey("patient_symptoms.id"),
+        nullable=True,
+        index=True,
+    )
+    identified_concerns = Column(Text, nullable=False, default="[]")
+    prediction_status = Column(String(50), nullable=False)
+    emergency_detected = Column(Boolean, nullable=False, default=False)
+    suggestions_json = Column(Text, nullable=False, default="[]")
+    status_message = Column(Text, nullable=False)
+    created_at = Column(
+        DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
+
+
+class HealthReport(Base):
+    """Stores generated patient health report snapshots for Module 6."""
+
+    __tablename__ = "health_reports"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True,
+    )
+
+    patient_symptom_id = Column(
+        Integer,
+        ForeignKey("patient_symptoms.id"),
+        nullable=False,
+        index=True,
+    )
+
+    report_title = Column(String(150), nullable=False)
+    report_data = Column(Text, nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )

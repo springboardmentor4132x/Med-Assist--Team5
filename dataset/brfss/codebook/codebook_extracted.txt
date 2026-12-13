@@ -1,0 +1,11962 @@
+LLCP 2025 Codebook Report Overall version data weighted with _LLCPWT Behavioral Risk Factor Surveillance System (BRFSS)
+* {margin:0; padding:0; text-indent:0; }
+ p { color: black; font-family:Arial, sans-serif; font-style: normal; font-weight: bold; text-decoration: none; font-size: 16pt; margin:0pt; }
+ .s1 { color: black; font-family:Arial, sans-serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 14pt; }
+ h1 { color: #00008A; font-family:Arial, sans-serif; font-style: italic; font-weight: bold; text-decoration: none; font-size: 16pt; }
+ .s2 { color: black; font-family:Calibri, sans-serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 10.5pt; }
+ .s3 { color: black; font-family:"Courier New", monospace; font-style: normal; font-weight: normal; text-decoration: none; font-size: 9.5pt; }
+ .s4 { color: black; font-family:"Times New Roman", serif; font-style: normal; font-weight: normal; text-decoration: underline; font-size: 10.5pt; }
+ .s5 { color: black; font-family:Calibri, sans-serif; font-style: normal; font-weight: normal; text-decoration: none; font-size: 10.5pt; vertical-align: 1pt; }
+ table, tbody {vertical-align: top; overflow: visible; }
+‌
+LLCP 2025 Codebook Report Overall version data
+weighted with _LLCPWT
+Behavioral Risk Factor Surveillance System
+August 20, 2026
+‌
+Label: State FIPS Code
+Section Name: Record Identiﬁcation Section Number: 0
+Question Number: 1
+Column: 1-2
+Type of Variable: Num
+SAS Variable Name: _STATE Question Prologue: Question: State FIPS Code
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Alabama
+4,171
+1.17
+1.72
+2
+Alaska
+5,537
+1.55
+0.24
+4
+Arizona
+5,374
+1.51
+2.57
+5
+Arkansas
+5,119
+1.44
+1.02
+8
+Colorado
+9,437
+2.65
+2.02
+9
+Connecticut
+7,444
+2.09
+1.26
+10
+Delaware
+4,202
+1.18
+0.36
+11
+District of Columbia
+2,622
+0.74
+0.25
+12
+Florida
+13,458
+3.78
+8.19
+13
+Georgia
+6,191
+1.74
+3.71
+15
+Hawaii
+7,371
+2.07
+0.49
+16
+Idaho
+3,588
+1.01
+0.66
+17
+Illinois
+11,219
+3.15
+4.24
+18
+Indiana
+6,550
+1.84
+2.27
+19
+Iowa
+8,051
+2.26
+1.07
+20
+Kansas
+9,912
+2.78
+0.97
+21
+Kentucky
+7,459
+2.09
+1.52
+22
+Louisiana
+4,899
+1.38
+1.50
+23
+Maine
+12,206
+3.43
+0.49
+24
+Maryland
+12,943
+3.63
+2.08
+25
+Massachusetts
+9,497
+2.67
+2.46
+26
+Michigan
+10,173
+2.86
+3.40
+27
+Minnesota
+14,632
+4.11
+1.91
+29
+Missouri
+5,939
+1.67
+2.07
+30
+Montana
+5,853
+1.64
+0.39
+31
+Nebraska
+6,968
+1.96
+0.65
+33
+New Hampshire
+5,997
+1.68
+0.49
+34
+New Jersey
+6,739
+1.89
+3.19
+35
+New Mexico
+3,413
+0.96
+0.71
+Label: State FIPS Code
+Section Name: Record Identiﬁcation Section Number: 0
+Question Number: 1
+Column: 1-2
+Type of Variable: Num
+SAS Variable Name: _STATE Question Prologue: Question: State FIPS Code
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+36
+New York
+14,876
+4.18
+6.72
+37
+North Carolina
+3,529
+0.99
+3.74
+38
+North Dakota
+5,729
+1.61
+0.26
+39
+Ohio
+9,000
+2.53
+3.95
+40
+Oklahoma
+4,196
+1.18
+1.34
+41
+Oregon
+4,732
+1.33
+1.46
+42
+Pennsylvania
+3,017
+0.85
+4.42
+44
+Rhode Island
+5,435
+1.53
+0.38
+45
+South Carolina
+4,137
+1.16
+1.87
+46
+South Dakota
+4,135
+1.16
+0.30
+47
+Tennessee
+5,731
+1.61
+2.42
+48
+Texas
+6,250
+1.75
+10.25
+49
+Utah
+11,232
+3.15
+1.11
+50
+Vermont
+6,468
+1.82
+0.23
+51
+Virginia
+5,017
+1.41
+2.95
+53
+Washington
+19,499
+5.47
+2.69
+54
+West Virginia
+4,215
+1.18
+0.60
+55
+Wisconsin
+11,687
+3.28
+2.00
+56
+Wyoming
+4,537
+1.27
+0.20
+66
+Guam
+1,928
+0.54
+0.05
+72
+Puerto Rico
+3,844
+1.08
+1.14
+‌
+Label: File Month
+Section Name: Record Identiﬁcation Section Number: 0
+Question Number: 8
+Column: 17-18
+Type of Variable: Num
+SAS Variable Name: FMONTH Question Prologue: Question: File Month
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+January
+33,526
+9.41
+9.29
+2
+February
+32,381
+9.09
+8.28
+3
+March
+27,862
+7.82
+8.06
+4
+April
+27,428
+7.70
+8.09
+5
+May
+28,000
+7.86
+7.95
+6
+June
+34,049
+9.56
+9.10
+7
+July
+30,806
+8.65
+10.27
+8
+August
+26,934
+7.56
+7.93
+9
+September
+26,967
+7.57
+7.39
+10
+October
+28,081
+7.88
+7.96
+11
+November
+30,398
+8.53
+8.00
+12
+December
+29,726
+8.35
+7.67
+Label: Interview Date
+Section Name: Record Identiﬁcation Section Number: 0
+Question Number: 9
+Column: 19-26
+Type of Variable: Char SAS Variable Name: IDATE Question Prologue:
+Question: Interview Date
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+Notes: Due to the nature of the data or the size of the table for display, this information is not printed for this report
+356,158
+100.00
+100.00
+‌
+Label: Interview Month
+Section Name: Record Identiﬁcation Section Number: 0
+Question Number: 10
+Column: 19-20
+Type of Variable: Char
+SAS Variable Name: IMONTH Question Prologue: Question: Interview Month
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+January
+17,353
+4.87
+4.54
+2
+February
+13,197
+3.71
+2.75
+3
+March
+35,055
+9.84
+8.95
+4
+April
+36,993
+10.39
+11.09
+5
+May
+38,710
+10.87
+10.70
+6
+June
+32,720
+9.19
+9.06
+7
+July
+29,865
+8.39
+9.54
+8
+August
+27,101
+7.61
+7.92
+9
+September
+30,485
+8.56
+8.29
+10
+October
+33,985
+9.54
+9.81
+11
+November
+30,602
+8.59
+9.17
+12
+December
+30,092
+8.45
+8.18
+‌
+Label: Interview Day
+Section Name: Record Identiﬁcation Section Number: 0
+Question Number: 11
+Column: 21-22
+Type of Variable: Char SAS Variable Name: IDAY Question Prologue: Question: Interview Day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Interview Day
+9,630
+2.70
+2.73
+2
+11,486
+3.22
+3.40
+3
+11,270
+3.16
+3.34
+4
+10,779
+3.03
+3.02
+5
+11,864
+3.33
+3.38
+6
+11,144
+3.13
+3.26
+7
+10,942
+3.07
+3.17
+8
+11,411
+3.20
+3.31
+9
+10,989
+3.09
+3.07
+10
+11,981
+3.36
+3.43
+11
+11,371
+3.19
+3.28
+12
+12,025
+3.38
+3.46
+13
+11,629
+3.27
+3.27
+14
+11,722
+3.29
+3.24
+15
+12,284
+3.45
+3.44
+16
+12,184
+3.42
+3.25
+17
+12,735
+3.58
+3.32
+18
+12,571
+3.53
+3.24
+19
+12,053
+3.38
+3.10
+20
+11,948
+3.35
+3.04
+21
+12,469
+3.50
+3.60
+22
+12,505
+3.51
+3.69
+23
+11,837
+3.32
+3.39
+24
+12,552
+3.52
+3.58
+25
+12,214
+3.43
+3.38
+26
+11,384
+3.20
+3.07
+27
+11,879
+3.34
+3.31
+28
+11,940
+3.35
+3.42
+29
+11,533
+3.24
+3.17
+Label: Interview Day
+Section Name: Record Identiﬁcation Section Number: 0
+Question Number: 11
+Column: 21-22
+Type of Variable: Char SAS Variable Name: IDAY Question Prologue: Question: Interview Day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+30
+10,622
+2.98
+3.07
+31
+5,205
+1.46
+1.55
+Label: Interview Year
+Section Name: Record Identiﬁcation Section Number: 0
+Question Number: 12
+Column: 23-26
+Type of Variable: Char SAS Variable Name: IYEAR Question Prologue:
+Question: Interview Year
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+2025
+334,912
+94.03
+94.43
+2026
+21,246
+5.97
+5.57
+Label: Final Disposition
+Section Name: Record Identiﬁcation Section Number: 0
+Question Number: 14
+Column: 32-35
+Type of Variable: Num
+SAS Variable Name: DISPCODE
+Question Prologue:
+Question: Final Disposition
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1100
+Completed Interview
+292,138
+82.02
+75.40
+1200
+Partial Complete Interview
+64,020
+17.98
+24.60
+‌
+Label: Annual Sequence Number Section Name: Record Identiﬁcation Section Number: 0
+‌
+Question Number: 15
+Column: 36-45
+Type of Variable: Char
+SAS Variable Name: SEQNO
+Question Prologue:
+Question: Annual Sequence Number
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+356,158
+100.00
+100.00
+Label: Primary Sampling Unit Section Name: Record Identiﬁcation Section Number: 0
+Question Number: 16
+Column: 36-45
+Type of Variable: Num SAS Variable Name: _PSU Question Prologue:
+Question:  Primary Sampling Unit (Equal to Annual Sequence Number)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+Notes: Value should be unique for a state for a year. Due to the nature of the data or the size of the table for display, this information is not printed for this report
+356,158
+100.00
+100.00
+Label: Correct telephone number? Section Name: Land Line Introduction Section Number: 0
+Question Number: 1
+Column: 63
+Type of Variable: Num
+SAS Variable Name: CTELENM1
+Question Prologue: Variable only on the land line survey Question:  Is this    (phone number)    ?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to LL.02, PVTRESD1
+65,510
+100.00
+100.00
+BLANK
+Missing
+Notes: QSTVER > = 20
+290,648
+.
+.
+‌
+Label: Private Residence?
+‌
+Section Name: Land Line Introduction Section Number: 0
+Question Number: 2
+Column: 64
+Type of Variable: Num
+SAS Variable Name: PVTRESD1
+Question Prologue: Variable only on the land line survey
+Question: Is this a private residence?  [READ ONLY IF NECESSARY: “By private residence, we mean someplace like a house or apartment.”]
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to LL.04, STATERE1
+65,505
+99.99
+99.98
+2
+No—Go to LL.03, COLGHOUS
+5
+0.01
+0.02
+BLANK
+Missing
+Notes: QSTVER >= 20
+290,648
+.
+.
+Label: Do you live in college housing? Section Name: Land Line Introduction Section Number: 0
+Question Number: 3
+Column: 65
+Type of Variable: Num
+SAS Variable Name: COLGHOUS
+Question Prologue: Variable only on the land line survey Question:  Do you live in college housing?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to LL.04, STATERE1
+5
+100.00
+100.00
+BLANK
+Missing
+Notes: QSTVER >= 20; or LL.02, PVTRESD1, is
+coded 1
+356,153
+.
+.
+‌
+Label: Resident of State
+‌
+Section Name: Land Line Introduction Section Number: 0
+Question Number: 4
+Column: 66
+Type of Variable: Num
+SAS Variable Name: STATERE1
+Question Prologue: Variable only on the land line survey Question:  Do you currently live in
+(state)
+?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to LL.05, CELPHON1
+65,510
+100.00
+100.00
+BLANK
+Not asked or Missing Notes: QSTVER >= 20
+290,648
+.
+.
+Label: Cellular Telephone
+Section Name: Land Line Introduction Section Number: 0
+Question Number: 5
+Column: 67
+Type of Variable: Num
+SAS Variable Name: CELPHON1
+Question Prologue: Variable only on the land line survey Question:  Is this a cell telephone?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+2
+Not a cell phone—Go to LL.06, LADULT1
+65,510
+100.00
+100.00
+BLANK
+Missing or Cell Phone Interview Notes: QSTVER >= 20
+290,648
+.
+.
+‌
+Label: Are you 18 years of age or older? Section Name: Land Line Introduction Section Number: 0
+‌
+Question Number: 6
+Column: 68
+Type of Variable: Num
+SAS Variable Name: LADULT1
+Question Prologue: Variable only on the land line survey Question:  Are you 18 years of age or older?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—If LL.03, COLGHOUS, is 1 go to LL.09, LANDSEX4; else go to LL.07, NUMADULT
+65,400
+99.83
+99.80
+2
+No—If LL.03, COLGHOUS, is 1 Terminate Phone Call, else go to LL.07, NUMADULT
+110
+0.17
+0.20
+BLANK
+Not asked or Missing Notes: QSTVER >= 20
+290,648
+.
+.
+Label: Number of Adults in Household Section Name: Land Line Introduction Section Number: 0
+Question Number: 7
+Column: 69-70
+Type of Variable: Num
+SAS Variable Name: NUMADULT
+Question Prologue: Variable only on the land line survey
+Question: I need to randomly select one adult who lives in your household to be interviewed. Excluding adults living away from home, such as students away at college, how many members of your household, including yourself, are 18 years of age or older?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Number of adults in the household—Go to LL.09, LANDSEX4
+28,429
+43.40
+26.30
+2
+Number of adults in the household—Go to LL.08, RESPSLC1
+30,126
+45.99
+51.71
+3
+Number of adults in the household—Go to LL.08, RESPSLC1
+4,746
+7.25
+13.86
+4
+Number of adults in the household—Go to LL.08, RESPSLC1
+1,494
+2.28
+5.55
+5
+Number of adults in the household—Go to LL.08, RESPSLC1
+479
+0.73
+1.79
+6 - 99
+6 or more—Go to LL.08, RESPSLC1
+231
+0.35
+0.78
+BLANK
+Missing
+Notes: QSTVER >= 20
+290,653
+.
+.
+‌
+Label: Respondent selection
+‌
+Section Name: Land Line Introduction Section Number: 0
+Question Number: 8
+Column: 71
+Type of Variable: Num
+SAS Variable Name: RESPSLC1
+Question Prologue: Variable only on the land line survey
+Question:  The person in your household that I need to speak with is the adult with the most recent birthday. Are you the
+adult with the most recent birthday?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+35,676
+96.23
+96.87
+2
+No—Ask for correct respondent
+1,397
+3.77
+3.13
+BLANK
+Not asked or Missing
+Notes: QSTVER >= 20; or if LL.07, NUMADULT,
+is equal to 1
+319,085
+.
+.
+Label: Are you male or female? Section Name: Land Line Introduction Section Number: 0
+Question Number: 9
+Column: 72
+Type of Variable: Num
+SAS Variable Name: LANDSEX4
+Question Prologue: Variable only on the land line survey Question: Are you?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Male
+23,642
+36.09
+37.37
+2
+Female
+41,868
+63.91
+62.63
+BLANK
+Not asked or Missing—Terminate Phone Call
+290,648
+.
+.
+Label: Safe time to talk
+Section Name: Cell Phone Introduction Section Number: 0
+Question Number: 1
+Column: 73
+Type of Variable: Num
+SAS Variable Name: SAFETIME
+Question Prologue: Variable only on the cell phone survey Question:  Is this a safe time to talk with you?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to CP.02, CTELNUM1
+290,648
+100.00
+100.00
+BLANK
+Not asked or Missing Notes: QSTVER < 20
+65,510
+.
+.
+Label: Correct Phone Number?
+Section Name: Cell Phone Introduction Section Number: 0
+Question Number: 2
+Column: 74
+Type of Variable: Num
+SAS Variable Name: CTELNUM1
+Question Prologue: Variable only on the cell phone survey Question:  Is this    (phone number)    ?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to CP.03, CELLFON5
+290,648
+100.00
+100.00
+BLANK
+Not asked or Missing Notes: QSTVER < = 20
+65,510
+.
+.
+Label: Is this a cell phone?
+Section Name: Cell Phone Introduction Section Number: 0
+Question Number: 3
+Column: 75
+Type of Variable: Num
+SAS Variable Name: CELLFON5
+Question Prologue: Variable only on the cell phone survey Question:  Is this a cell phone?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to CP.04, CADULT1
+290,648
+100.00
+100.00
+BLANK
+Not asked or Missing
+Notes: QSTVER < 20; or CP.02, CTELNUM1, is
+coded 2
+65,510
+.
+.
+Label: Are you 18 years of age or older? Section Name: Cell Phone Introduction Section Number: 0
+Question Number: 4
+Column: 76
+Type of Variable: Num
+SAS Variable Name: CADULT1
+Question Prologue: Variable only on the cell phone survey Question:  Are you 18 years of age or older?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to CP.05, CELLSEX4
+290,648
+100.00
+100.00
+BLANK
+Not asked or Missing
+Notes: QSTVER < 20; or CP.03, CELLLFON5, is
+coded 2
+65,510
+.
+.
+Label: Are you male or female? Section Name: Cell Phone Introduction Section Number: 0
+Question Number: 5
+Column: 77
+Type of Variable: Num
+SAS Variable Name: CELLSEX4
+Question Prologue: Variable only on the cell phone survey Question: Are you?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Male—Go to CP.06, PVTRESD3
+144,815
+49.83
+50.12
+2
+Female—Go to CP.06, PVTRESD3
+145,827
+50.17
+49.88
+BLANK
+Not asked or Missing—Terminate Phone Call
+65,516
+.
+.
+Label: Do you live in a private residence? Section Name: Cell Phone Introduction Section Number: 0
+Question Number: 6
+Column: 78
+Type of Variable: Num
+SAS Variable Name: PVTRESD3
+Question Prologue: Variable only on the cell phone survey
+Question:  Do you live in a private residence?  (By private residence, we mean someplace like a house or apartment.)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to CP.08, CSTATE1
+289,637
+99.65
+99.48
+2
+No—Go to CP.07, CCLGHOUS
+1,010
+0.35
+0.52
+BLANK
+Not asked or Missing
+Notes: QSTVER < 20; or CP.05, CELLSEX4, is
+coded 7 or 9
+65,511
+.
+.
+Label: Do you live in college housing? Section Name: Cell Phone Introduction Section Number: 0
+Question Number: 7
+Column: 79
+Type of Variable: Num
+SAS Variable Name: CCLGHOUS
+Question Prologue: Variable only on the cell phone survey Question:  Do you live in college housing?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to CP.08, CSTATE1
+1,011
+100.00
+100.00
+BLANK
+Missing
+Notes: QSTVER < 20; or CP.07, PVTRESD3, is
+coded 1
+355,147
+.
+.
+Label: Do you currently live in
+(state)
+? Section Name: Cell Phone Introduction
+Section Number: 0
+Question Number: 8
+Column: 80
+Type of Variable: Num
+SAS Variable Name: CSTATE1
+Question Prologue: Variable only on the cell phone survey Question:  Do you currently live in
+(state)
+?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to CP.10, LANDLINE
+275,391
+94.75
+89.03
+2
+No—Go to CP.09, RSPSTAT1
+15,255
+5.25
+10.97
+BLANK
+Not asked or Missing
+Notes: QSTVER < 20; or CP.07, CCLGHOUS, is
+coded 2
+65,512
+.
+.
+Label: Do you also have a landline telephone? Section Name: Cell Phone Introduction Section Number: 0
+Question Number: 10
+Column: 83
+Type of Variable: Num
+SAS Variable Name: LANDLINE
+Question Prologue: Variable only on the cell phone survey
+Question:  Do you also have a landline telephone in your home that is used to make and receive calls?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+45,980
+15.82
+16.84
+2
+No
+243,812
+83.89
+82.89
+7
+Don’t know/Not sure
+489
+0.17
+0.15
+9
+Refused
+364
+0.13
+0.12
+BLANK
+Not asked or Missing
+Notes: QSTVER < 20; or CP.09, RSPSTAT1, is
+coded 77 or 99
+65,513
+.
+.
+Label: Number of Adults in Household Section Name: Cell Phone Introduction Section Number: 0
+Question Number: 11
+Column: 84-85
+Type of Variable: Num
+SAS Variable Name: HHADULT
+Question Prologue: Variable only on the cell phone survey
+Question:  How many members of your household, including yourself, are 18 years of age or older?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 76
+Number of adults
+287,756
+99.01
+98.60
+77
+Don’t know/Not sure
+893
+0.31
+0.46
+99
+Refused
+1,994
+0.69
+0.94
+BLANK
+Not asked or Missing
+Notes: QSTVER < 20; or CP.10, RSPSTAT1, is
+coded 77 or 99
+65,515
+.
+.
+Label: Sex of Respondent Section Name: Respondent Sex Section Number: 0
+Question Number: 1
+Column: 86
+Type of Variable: Num
+SAS Variable Name: SEXVAR
+Question Prologue:
+Question: Sex of Respondent
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Male—Code=1 if LANDSEX4=1 or CELLSEX4=1
+168,462
+47.30
+48.91
+2
+Female—Code=2 if LANDSEX4=2 or CELLSEX4=2
+187,696
+52.70
+51.09
+Label: General Health Section Name: Health Status Core Section Number: 1 Question Number: 1
+Column: 101
+Type of Variable: Num
+SAS Variable Name: GENHLTH
+Question Prologue:
+Question:  Would you say that in general your health is:
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Excellent
+48,860
+13.72
+15.44
+2
+Very good
+114,578
+32.17
+31.15
+3
+Good
+120,795
+33.92
+33.73
+4
+Fair
+53,372
+14.99
+14.91
+5
+Poor
+17,589
+4.94
+4.51
+7
+Don’t know/Not Sure
+685
+0.19
+0.18
+9
+Refused
+274
+0.08
+0.08
+BLANK
+Not asked or Missing
+5
+.
+.
+Label: Number of Days Physical Health Not Good
+Section Name: Healthy Days Core Section Number: 2 Question Number: 1
+Column: 102-103 Type of Variable: Num
+SAS Variable Name: PHYSHLTH
+Question Prologue:
+Question: Now thinking about your physical health, which includes physical illness and injury, for how many days during the past 30 days was your physical health not good?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 30
+Number of days
+139,914
+39.28
+38.29
+88
+None
+207,881
+58.37
+59.19
+77
+Don’t know/Not sure
+6,809
+1.91
+2.06
+99
+Refused
+1,551
+0.44
+0.46
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: Number of Days Mental Health Not Good
+Section Name: Healthy Days Core Section Number: 2 Question Number: 2
+Column: 104-105 Type of Variable: Num
+SAS Variable Name: MENTHLTH
+Question Prologue:
+Question: Now thinking about your mental health, which includes stress, depression, and problems with emotions, for how many days during the past 30 days was your mental health not good?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 30
+Number of days
+Notes: _ _ Number of days
+141,614
+39.76
+43.43
+88
+None
+208,060
+58.42
+54.56
+77
+Don’t know/Not sure
+4,496
+1.26
+1.43
+99
+Refused
+1,986
+0.56
+0.58
+BLANK
+Not asked or Missing
+2
+.
+.
+Label: Poor Physical or Mental Health Section Name: Healthy Days
+Core Section Number: 2
+Question Number: 3
+Column: 106-107 Type of Variable: Num
+SAS Variable Name: POORHLTH
+Question Prologue:
+Question:  During the past 30 days, for about how many days did poor physical or mental health keep you from doing your
+usual activities, such as self-care, work, or recreation?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 30
+Number of days
+Notes: _ _ Number of days
+98,691
+46.92
+47.16
+88
+None
+107,297
+51.02
+50.80
+77
+Don’t know/Not sure
+3,310
+1.57
+1.58
+99
+Refused
+1,022
+0.49
+0.46
+BLANK
+Not asked or Missing
+Notes: Section 02.01, PHYSHLTH, is 88 and Section 2.02, MENTHLTH, is 88
+145,838
+.
+.
+Label: What is Your Current Primary Source of Health Care Coverage? Section Name: Health Care Access
+Core Section Number: 3
+Question Number: 1
+Column: 108-109 Type of Variable: Num
+SAS Variable Name: PRIMINS2
+Question Prologue:
+Question:  What is the current primary source of your health care coverage?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+A plan purchased through an employer or union (including plans purchased through another person´s employer)
+116,895
+32.82
+37.64
+2
+A private nongovernmental plan that you or another family member buys on your own
+30,073
+8.44
+9.65
+3
+Medicare
+117,118
+32.88
+21.28
+4
+Medigap
+290
+0.08
+0.06
+5
+Medicaid
+26,732
+7.51
+8.74
+6
+Children´s Health Insurance Program (CHIP)
+118
+0.03
+0.06
+7
+Military related health care: TRICARE (CHAMPUS) / VA health care / CHAMP- VA
+14,087
+3.96
+4.05
+8
+Indian Health Service
+1,049
+0.29
+0.15
+9
+State sponsored health plan
+8,524
+2.39
+2.45
+10
+Other government program
+6,852
+1.92
+2.30
+88
+No coverage of any type
+18,958
+5.32
+7.99
+77
+Don’t know/Not Sure
+10,548
+2.96
+4.13
+99
+Refused
+4,912
+1.38
+1.49
+BLANK
+Not asked or Missing
+2
+.
+.
+Label: Have Personal Health Care Provider? Section Name: Health Care Access
+Core Section Number: 3
+Question Number: 2
+Column: 110
+Type of Variable: Num
+SAS Variable Name: PERSDOC3
+Question Prologue:
+Question:  Do you have one person or a group of doctors that you think of as your personal health care provider?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes, only one
+189,048
+53.08
+50.13
+2
+More than one
+121,392
+34.08
+32.70
+3
+No
+42,222
+11.85
+15.84
+7
+Don’t know/Not Sure
+2,635
+0.74
+0.98
+9
+Refused
+859
+0.24
+0.34
+BLANK
+Not asked or Missing
+2
+.
+.
+Label: Could Not Aﬀord To See Doctor Section Name: Health Care Access Core Section Number: 3
+Question Number: 3
+Column: 111
+Type of Variable: Num
+SAS Variable Name: MEDCOST1
+Question Prologue:
+Question: Was there a time in the past 12 months when you needed to see a doctor but could not because you could not aﬀord it?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+34,602
+9.72
+12.69
+2
+No
+320,314
+89.94
+86.90
+7
+Don’t know/Not sure
+945
+0.27
+0.31
+9
+Refused
+295
+0.08
+0.10
+BLANK
+Not asked or Missing
+2
+.
+.
+Label: Length of time since last routine checkup Section Name: Health Care Access
+Core Section Number: 3
+Question Number: 4
+Column: 112
+Type of Variable: Num
+SAS Variable Name: CHECKUP1
+Question Prologue:
+Question:  About how long has it been since you last visited a doctor for a routine checkup?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Within past year (anytime less than 12 months ago)
+291,456
+81.83
+78.39
+2
+Within past 2 years (1 year but less than 2 years ago)
+29,081
+8.17
+9.47
+3
+Within past 5 years (2 years but less than 5 years ago)
+15,354
+4.31
+5.37
+4
+5 or more years ago
+14,318
+4.02
+4.72
+7
+Don’t know/Not sure
+3,474
+0.98
+1.19
+8
+Never
+1,967
+0.55
+0.69
+9
+Refused
+506
+0.14
+0.18
+BLANK
+Not asked or Missing
+2
+.
+.
+Label: Exercise in Past 30 Days
+Section Name: Exercise (Physical Activity)
+Core Section Number: 4
+Question Number: 1
+Column: 113
+Type of Variable: Num
+SAS Variable Name: EXERANY2
+Question Prologue:
+Question: During the past month, other than your regular job, did you participate in any physical activities or exercises such as running, calisthenics, golf, gardening, or walking for exercise?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+272,901
+76.62
+77.29
+2
+No
+82,283
+23.10
+22.46
+7
+Don’t know/Not Sure
+653
+0.18
+0.17
+9
+Refused
+319
+0.09
+0.08
+BLANK
+Not asked or Missing
+2
+.
+.
+Label: Ever Told Blood Pressure High Section Name: Hypertension Awareness Core Section Number: 5
+Question Number: 1
+Column: 114
+Type of Variable: Num
+SAS Variable Name: BPHIGH6 Question Prologue:
+Question:  Have you ever been told by a doctor, nurse or other health professional that you have high blood pressure?
+(If ´Yes´ and respondent is female, ask ´Was this only when you were pregnant?´.)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+147,056
+41.60
+34.99
+2
+Yes, but female told only during pregnancy—Go to Section 06.01 CHOLCHK3
+2,810
+0.79
+1.01
+3
+No—Go to Section 06.01 CHOLCHK3
+198,836
+56.24
+62.76
+4
+Told borderline high or pre-hypertensive or elevated blood pressure—Go to Section 06.01 CHOLCHK3
+3,208
+0.91
+0.77
+7
+Don´t know/Not Sure—Go to Section 06.01 CHOLCHK3
+1,113
+0.31
+0.31
+9
+Refused—Go to Section 06.01 CHOLCHK3
+518
+0.15
+0.16
+BLANK
+Not asked or Missing
+2,617
+.
+.
+Label: Currently Taking Prescription Blood Pressure Medication Section Name: Hypertension Awareness
+Core Section Number: 5
+Question Number: 2
+Column: 115
+Type of Variable: Num
+SAS Variable Name: BPMEDS1 Question Prologue:
+Question:  Are you currently taking prescription medicine for your high blood pressure?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+119,167
+81.04
+76.25
+2
+No
+27,483
+18.69
+23.46
+7
+Don’t know/Not Sure
+284
+0.19
+0.17
+9
+Refused
+122
+0.08
+0.12
+BLANK
+Not asked or Missing
+Notes: Section 05.01, BPHIGH6, is coded 2, 3,
+4, 7, 9, or Missing
+209,102
+.
+.
+Label: How Long since Cholesterol Checked Section Name: Cholesterol Awareness Core Section Number: 6
+Question Number: 1
+Column: 116
+Type of Variable: Num
+SAS Variable Name: CHOLCHK3
+Question Prologue: Cholesterol is a fatty substance found in the blood.
+Question:  About how long has it been since you last had your cholesterol checked?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never—Go to Section 07.01 CVDINFR4
+18,912
+5.35
+7.32
+2
+Within the past year (anytime less than one year ago)
+257,114
+72.73
+68.04
+3
+Within the past 2 years (1 year but less than 2 years ago)
+30,221
+8.55
+9.14
+4
+Within the past 3 years (2 years but less than 3 years ago)
+9,280
+2.62
+3.05
+5
+Within the past 4 years (3 years but less than 4 years ago)
+3,794
+1.07
+1.28
+6
+Within the past 5 years (4 years but less than 5 years ago)
+3,265
+0.92
+1.11
+7
+Don’t know/Not Sure—Go to Section 07.01 CVDINFR4
+19,840
+5.61
+6.60
+8
+5 or more years ago
+10,521
+2.98
+3.26
+9
+Refused—Go to Section 07.01 CVDINFR4
+594
+0.17
+0.21
+BLANK
+Not asked or Missing
+2,617
+.
+.
+Label: Ever Told Cholesterol Is High Section Name: Cholesterol Awareness Core Section Number: 6
+Question Number: 2
+Column: 117
+Type of Variable: Num
+SAS Variable Name: TOLDHI3
+Question Prologue:
+Question:  Have you ever been told by a doctor, nurse or other health professional that your cholesterol is high?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+134,859
+42.92
+38.36
+2
+No
+176,467
+56.17
+60.78
+7
+Don’t know/Not Sure
+2,473
+0.79
+0.73
+9
+Refused
+393
+0.13
+0.12
+BLANK
+Not asked or Missing
+Notes: Section 06.01, CHOLCHK3, is coded 1, 7, 9, or Missing
+41,966
+.
+.
+Label: Currently taking medicine for high cholesterol Section Name: Cholesterol Awareness
+Core Section Number: 6
+Question Number: 3
+Column: 118
+Type of Variable: Num
+SAS Variable Name: CHOLMED3
+Question Prologue:
+Question:  Are you currently taking medicine prescribed by your doctor or other health professional for your cholesterol?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+104,365
+34.84
+28.21
+2
+No
+193,428
+64.58
+71.33
+7
+Don’t know/Not Sure
+1,419
+0.47
+0.34
+9
+Refused
+322
+0.11
+0.12
+BLANK
+Not asked or Missing
+Notes: Section 06.01, CHOLCHK3, is coded 1, 7, 9, or Missing
+56,624
+.
+.
+Label: Ever Diagnosed with Heart Attack Section Name: Chronic Health Conditions Core Section Number: 7
+Question Number: 1
+Column: 119
+Type of Variable: Num
+SAS Variable Name: CVDINFR4
+Question Prologue:
+Question:  (Ever told) you had a heart attack, also called a myocardial infarction?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+20,106
+5.65
+4.27
+2
+No
+333,818
+93.73
+95.14
+7
+Don’t know/Not sure
+2,050
+0.58
+0.54
+9
+Refused
+181
+0.05
+0.06
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: Ever Diagnosed with Angina or Coronary Heart Disease
+Section Name: Chronic Health Conditions
+Core Section Number: 7
+Question Number: 2
+Column: 120
+Type of Variable: Num
+SAS Variable Name: CVDCRHD4
+Question Prologue:
+Question:  (Ever told) (you had) angina or coronary heart disease?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+20,700
+5.81
+4.25
+2
+No
+331,782
+93.16
+94.89
+7
+Don’t know/Not sure
+3,471
+0.97
+0.80
+9
+Refused
+202
+0.06
+0.06
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: Ever Diagnosed with a Stroke Section Name: Chronic Health Conditions Core Section Number: 7
+Question Number: 3
+Column: 121
+Type of Variable: Num
+SAS Variable Name: CVDSTRK3
+Question Prologue:
+Question:  (Ever told) (you had) a stroke.
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+16,353
+4.59
+3.65
+2
+No
+338,597
+95.07
+96.04
+7
+Don’t know/Not sure
+1,041
+0.29
+0.27
+9
+Refused
+164
+0.05
+0.04
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: Ever Told Had Asthma
+Section Name: Chronic Health Conditions
+Core Section Number: 7
+Question Number: 4
+Column: 122
+Type of Variable: Num
+SAS Variable Name: ASTHMA3
+Question Prologue:
+Question:  (Ever told) (you had) asthma?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+56,011
+15.73
+15.95
+2
+No—Go to Section 07.06 CHCSCNC1
+298,883
+83.92
+83.71
+7
+Don’t know/Not Sure—Go to Section 07.06 CHCSCNC1
+1,103
+0.31
+0.29
+9
+Refused—Go to Section 07.06 CHCSCNC1
+158
+0.04
+0.05
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: Still Have Asthma
+Section Name: Chronic Health Conditions
+Core Section Number: 7
+Question Number: 5
+Column: 123
+Type of Variable: Num
+SAS Variable Name: ASTHNOW
+Question Prologue:
+Question:  Do you still have asthma?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+37,657
+67.23
+63.96
+2
+No
+16,679
+29.78
+33.00
+7
+Don’t know/Not Sure
+1,624
+2.90
+2.96
+9
+Refused
+51
+0.09
+0.08
+BLANK
+Not asked or Missing
+Notes: Section 07.04, ASTHMA3 is coded 2, 7,
+9, or Missing
+300,147
+.
+.
+Label: (Ever told) (you had) skin cancer that is not melanoma? Section Name: Chronic Health Conditions
+Core Section Number: 7
+Question Number: 6
+Column: 124
+Type of Variable: Num
+SAS Variable Name: CHCSCNC1
+Question Prologue:
+Question:  (Ever told) (you had) skin cancer that is not melanoma?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+31,826
+8.94
+5.75
+2
+No
+321,815
+90.36
+93.78
+7
+Don’t know / Not sure
+2,320
+0.65
+0.42
+9
+Refused
+194
+0.05
+0.05
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: (Ever told) (you had) melanoma or any other types of cancer? Section Name: Chronic Health Conditions
+Core Section Number: 7
+Question Number: 7
+Column: 125
+Type of Variable: Num
+SAS Variable Name: CHCOCNC1
+Question Prologue:
+Question:  (Ever told) (you had) melanoma or any other types of cancer?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+44,574
+12.52
+8.56
+2
+No
+309,608
+86.93
+91.00
+7
+Don’t know / Not sure
+1,699
+0.48
+0.37
+9
+Refused
+274
+0.08
+0.06
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: Ever told you had C.O.P.D. emphysema or chronic bronchitis? Section Name: Chronic Health Conditions
+Core Section Number: 7
+Question Number: 8
+Column: 126
+Type of Variable: Num
+SAS Variable Name: CHCCOPD3
+Question Prologue:
+Question:  (Ever told) (you had) C.O.P.D. (chronic obstructive pulmonary disease), emphysema or chronic bronchitis?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+28,533
+8.01
+6.34
+2
+No
+326,003
+91.53
+93.25
+7
+Don’t know / Not sure
+1,438
+0.40
+0.36
+9
+Refused
+181
+0.05
+0.05
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: (Ever told) you had a depressive disorder
+Section Name: Chronic Health Conditions
+Core Section Number: 7
+Question Number: 9
+Column: 127
+Type of Variable: Num
+SAS Variable Name: ADDEPEV3
+Question Prologue:
+Question: (Ever told) (you had) a depressive disorder (including depression, major depression, dysthymia, or minor depression)?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+74,716
+20.98
+21.33
+2
+No
+279,220
+78.40
+78.00
+7
+Don’t know/Not sure
+1,704
+0.48
+0.53
+9
+Refused
+515
+0.14
+0.15
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: Ever told you have kidney disease? Section Name: Chronic Health Conditions Core Section Number: 7
+Question Number: 10
+Column: 128
+Type of Variable: Num
+SAS Variable Name: CHCKDNY2
+Question Prologue:
+Question:  Not including kidney stones, bladder infection or incontinence, were you ever told you had kidney disease?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+19,215
+5.40
+4.20
+2
+No
+335,462
+94.19
+95.44
+7
+Don’t know / Not sure
+1,293
+0.36
+0.31
+9
+Refused
+185
+0.05
+0.05
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: Told Had Arthritis
+Section Name: Chronic Health Conditions
+Core Section Number: 7
+Question Number: 11
+Column: 129
+Type of Variable: Num
+SAS Variable Name: HAVARTH4
+Question Prologue:
+Question:  (Ever told) (you had) some form of arthritis, rheumatoid arthritis, gout, lupus, or ﬁbromyalgia?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+121,857
+34.21
+26.43
+2
+No
+232,184
+65.19
+72.96
+7
+Don’t know/Not Sure
+1,871
+0.53
+0.55
+9
+Refused
+243
+0.07
+0.07
+BLANK
+Not asked or Missing
+3
+.
+.
+Label: (Ever told) you had diabetes Section Name: Chronic Health Conditions Core Section Number: 7
+Question Number: 12
+Column: 130
+Type of Variable: Num
+SAS Variable Name: DIABETE4 Question Prologue:
+Question: (Ever told) (you had) diabetes? (If ´Yes´ and respondent is female, ask ´Was this only when you were pregnant?´. If Respondent says pre-diabetes or borderline diabetes, use response code 4.)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+51,827
+14.55
+12.51
+2
+Yes, but female told only during pregnancy—Go to Section 08.01 AGE
+2,671
+0.75
+0.92
+3
+No—Go to Section 08.01 AGE
+290,712
+81.63
+83.61
+4
+No, pre-diabetes or borderline diabetes—Go to Section 08.01 AGE
+10,166
+2.85
+2.73
+7
+Don’t know/Not Sure—Go to Section 08.01 AGE
+580
+0.16
+0.17
+9
+Refused—Go to Section 08.01 AGE
+196
+0.06
+0.06
+BLANK
+Not asked or Missing
+6
+.
+.
+Label: Age When First Told You Had Diabetes Section Name: Chronic Health Conditions Core Section Number: 7
+Question Number: 13
+Column: 131-132 Type of Variable: Num
+SAS Variable Name: DIABAGE4 Question Prologue:
+Question:  How old were you when you were ﬁrst told you had diabetes?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 97
+Age in years [97 = 97 and older]
+Notes: _ _ Code age in years, 97 = 97 or older
+47,811
+92.25
+92.40
+98
+Don’t know/Not sure
+3,751
+7.24
+7.01
+99
+Refused
+265
+0.51
+0.59
+BLANK
+Not asked or Missing
+Notes: Section 07.12, DIABETE4, is coded 2, 3, 4, 7, 9, or Missing
+304,331
+.
+.
+Label: Marital Status
+Section Name: Demographics Core Section Number: 8 Question Number: 4
+Column: 167
+Type of Variable: Num
+SAS Variable Name: MARITAL
+Question Prologue:
+Question:  Are you: (marital status)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Married
+176,955
+49.69
+49.29
+2
+Divorced
+45,343
+12.73
+10.22
+3
+Widowed
+40,081
+11.25
+6.78
+4
+Separated
+6,881
+1.93
+2.33
+5
+Never married
+66,944
+18.80
+24.58
+6
+A member of an unmarried couple
+16,045
+4.51
+5.55
+9
+Refused
+3,904
+1.10
+1.26
+BLANK
+Not asked or Missing
+5
+.
+.
+Label: Education Level Section Name: Demographics Core Section Number: 8 Question Number: 5
+Column: 168
+Type of Variable: Num
+SAS Variable Name: EDUCA
+Question Prologue:
+Question:  What is the highest grade or year of school you completed?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never attended school or only kindergarten
+491
+0.14
+0.27
+2
+Grades 1 through 8 (Elementary)
+6,529
+1.83
+3.42
+3
+Grades 9 through 11 (Some high school)
+13,026
+3.66
+6.56
+4
+Grade 12 or GED (High school graduate)
+92,036
+25.84
+27.79
+5
+College 1 year to 3 years (Some college or technical school)
+93,958
+26.38
+28.93
+6
+College 4 years or more (College graduate)
+147,966
+41.55
+32.24
+9
+Refused
+2,147
+0.60
+0.79
+BLANK
+Not asked or Missing
+5
+.
+.
+Label: Own or Rent Home Section Name: Demographics Core Section Number: 8 Question Number: 6
+Column: 169
+Type of Variable: Num
+SAS Variable Name: RENTHOM1
+Question Prologue:
+Question:  Do you own or rent your home?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Own
+244,237
+68.58
+68.83
+2
+Rent
+89,957
+25.26
+24.08
+3
+Other arrangement
+18,341
+5.15
+5.59
+7
+Don’t know/Not Sure
+899
+0.25
+0.52
+9
+Refused
+2,716
+0.76
+0.98
+BLANK
+Not asked or Missing
+8
+.
+.
+Label: Household Landline Telephones Section Name: Demographics
+Core Section Number: 8
+Question Number: 9
+Column: 178
+Type of Variable: Num
+SAS Variable Name: NUMHHOL4
+Question Prologue:
+Question: Not including cell phones or numbers used for computers, fax machines or security systems, do you have more than one landline telephone number in your household?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+3,812
+5.82
+5.15
+2
+No—Go to Section 08.11 CPDEMO1C
+61,262
+93.52
+93.91
+7
+Don’t know/Not sure—Go to Section 08.11 CPDEMO1C
+122
+0.19
+0.23
+9
+Refused—Go to Section 08.11 CPDEMO1C
+314
+0.48
+0.71
+BLANK
+Not asked or Missing Notes: QSTVER >= 20
+290,648
+.
+.
+Label: Residential Landline Phones Section Name: Demographics Core Section Number: 8
+Question Number: 10
+Column: 179
+Type of Variable: Num
+SAS Variable Name: NUMPHON4
+Question Prologue:
+Question:  How many of these landline telephone numbers are residential numbers?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 5
+Residential telephone number(s)
+3,600
+94.44
+90.08
+6
+Residential telephone numbers Notes: 6 = 6 or more
+13
+0.34
+0.29
+7
+Don’t know/Not Sure
+90
+2.36
+3.04
+8
+None
+39
+1.02
+2.33
+9
+Refused
+70
+1.84
+4.26
+BLANK
+Not asked or Missing
+Notes: Section 08.10, NUMHHOL4, is coded 2, 7, 9, or Missing; or QSTVER >= 20
+352,346
+.
+.
+Label: Do you have a cell phone for your personal use? Section Name: Demographics
+Core Section Number: 8
+Question Number: 11
+Column: 180
+Type of Variable: Num
+SAS Variable Name: CPDEMO1C
+Question Prologue:
+Question:  How many cell phones do you have for your personal use?
+(Last question needed for partial complete.)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 5
+Enter number (1-5)
+Notes: Last question needed for partial complete.
+343,704
+96.51
+96.72
+6
+Six or more
+255
+0.07
+0.09
+7
+Don’t know/Not sure
+334
+0.09
+0.12
+8
+None
+8,401
+2.36
+1.90
+9
+Refused
+3,450
+0.97
+1.17
+BLANK
+Not asked or Missing
+14
+.
+.
+Label: Are You A Veteran Section Name: Demographics Core Section Number: 8 Question Number: 12
+Column: 181
+Type of Variable: Num
+SAS Variable Name: VETERAN3
+Question Prologue:
+Question: Have you ever served on active duty in the United States Armed Forces, either in the regular military or in a National Guard or military reserve unit?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+40,958
+11.53
+9.91
+2
+No
+313,001
+88.13
+89.70
+7
+Don’t know/Not Sure
+160
+0.05
+0.06
+9
+Refused
+1,042
+0.29
+0.32
+BLANK
+Not asked or Missing
+997
+.
+.
+Label: Employment Status Section Name: Demographics Core Section Number: 8 Question Number: 13
+Column: 182
+Type of Variable: Num
+SAS Variable Name: EMPLOY1
+Question Prologue:
+Question: Are you currently…?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Employed for wages
+139,020
+39.33
+46.08
+2
+Self-employed
+30,119
+8.52
+9.25
+3
+Out of work for 1 year or more
+6,973
+1.97
+2.54
+4
+Out of work for less than 1 year
+8,335
+2.36
+3.08
+5
+A homemaker
+13,896
+3.93
+4.99
+6
+A student
+9,200
+2.60
+4.80
+7
+Retired
+119,837
+33.90
+21.43
+8
+Unable to work
+21,724
+6.15
+6.17
+9
+Refused
+4,364
+1.23
+1.66
+BLANK
+Not asked or Missing
+2,690
+.
+.
+Label: Number of Children in Household Section Name: Demographics
+Core Section Number: 8
+Question Number: 14
+Column: 183-184 Type of Variable: Num
+SAS Variable Name: CHILDREN
+Question Prologue:
+Question:  How many children less than 18 years of age live in your household?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 87
+Number of children
+Notes: _ _ = Number of children
+84,630
+24.07
+32.76
+88
+None
+263,693
+74.99
+65.97
+99
+Refused
+3,312
+0.94
+1.27
+BLANK
+Not asked or Missing
+4,523
+.
+.
+Label: Income Level
+Section Name: Demographics Core Section Number: 8 Question Number: 15
+Column: 185-186 Type of Variable: Num
+SAS Variable Name: INCOME3
+Question Prologue:
+Question:  Is your annual household income from all sources:  (If respondent refuses at any income level, code ´Refused.
+´)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Less than $10,000
+7,723
+2.21
+2.68
+2
+Less than $15,000 ($10,000 to < $15,000)
+7,971
+2.28
+2.09
+3
+Less than $20,000 ($15,000 to < $20,000)
+10,285
+2.95
+2.85
+4
+Less than $25,000 ($20,000 to < $25,000)
+15,257
+4.37
+4.17
+5
+Less than $35,000 ($25,000 to < $35,000)
+31,691
+9.08
+8.84
+6
+Less than $50,000 ($35,000 to < $50,000)
+37,977
+10.88
+10.41
+7
+Less than $75,000 ($50,000 to < $75,000)
+46,329
+13.27
+12.38
+8
+Less than $100,000 ($75,000 to < $100,000)
+39,932
+11.44
+10.99
+9
+Less than $150,000 ($100,000 to < $150,000)
+43,403
+12.44
+12.40
+10
+Less than $200,000 ($150,000 to < $200,000)
+21,174
+6.07
+6.58
+11
+$200,000 or more
+23,366
+6.69
+7.72
+77
+Don’t know/Not sure
+29,831
+8.55
+9.63
+99
+Refused
+34,081
+9.76
+9.26
+BLANK
+Not asked or Missing
+7,138
+.
+.
+Label: Pregnancy Status Section Name: Demographics Core Section Number: 8 Question Number: 16
+Column: 187
+Type of Variable: Num
+SAS Variable Name: PREGNANT
+Question Prologue:
+Question:  To your knowledge, are you now pregnant?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+1,933
+3.15
+3.65
+2
+No
+59,100
+96.26
+95.71
+7
+Don’t know/Not Sure
+151
+0.25
+0.30
+9
+Refused
+212
+0.35
+0.33
+BLANK
+Not asked or Missing
+Notes: respondent sex, SEXVAR, is coded 1; or Section 07.01, AGE, is greater than 49
+294,762
+.
+.
+Label: Reported Weight in Pounds Section Name: Demographics Core Section Number: 8
+Question Number: 17
+Column: 188-191 Type of Variable: Num
+SAS Variable Name: WEIGHT2
+Question Prologue:
+Question: About how much do you weigh without shoes? (If respondent answers in metrics, put a 9 in the ﬁrst column)[Round fractions up.]
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+50 -
+0776
+Weight (pounds)
+Notes: 0 _ _ _ = weight in pounds
+325,659
+93.96
+93.52
+7777
+Don’t know/Not sure
+5,756
+1.66
+2.03
+9023 -
+9352
+Weight (kilograms)
+Notes: The initial ´9´ indicates this was a metric value.
+2,816
+0.81
+1.18
+9999
+Refused
+12,357
+3.57
+3.27
+BLANK
+Not asked or Missing
+9,570
+.
+.
+Label: Reported Height in Feet and Inches Section Name: Demographics
+Core Section Number: 8
+Question Number: 18
+Column: 192-195 Type of Variable: Num
+SAS Variable Name: HEIGHT3
+Question Prologue:
+Question: About how tall are you without shoes? (If respondent answers in metrics, put a 9 in the ﬁrst column)[Round fractions down.]
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+200 -
+711
+Height (ft/inches)
+Notes: 0 _ / _ _ = feet / inches
+332,528
+96.20
+94.78
+7777
+Don’t know/Not sure
+3,004
+0.87
+1.35
+9061 -
+9998
+Height (meters/centimeters)
+Notes: The initial ´9 ´ indicates this was a metric value.
+5,232
+1.51
+2.34
+9999
+Refused
+4,912
+1.42
+1.54
+BLANK
+Not asked or Missing
+10,482
+.
+.
+Label: Are you deaf or do you have serious diﬃculty hearing? Section Name: Disability
+Core Section Number: 9
+Question Number: 1
+Column: 196
+Type of Variable: Num SAS Variable Name: DEAF Question Prologue:
+Question:  Are you deaf or do you have serious diﬃculty hearing?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+32,830
+9.53
+6.99
+2
+No
+310,131
+90.03
+92.59
+7
+Don’t know/Not Sure
+1,007
+0.29
+0.25
+9
+Refused
+516
+0.15
+0.17
+BLANK
+Not asked or Missing
+11,674
+.
+.
+Label: Blind or Diﬃculty seeing Section Name: Disability
+Core Section Number: 9
+Question Number: 2
+Column: 197
+Type of Variable: Num SAS Variable Name: BLIND Question Prologue:
+Question:  Are you blind or do you have serious diﬃculty seeing, even when wearing glasses?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+18,584
+5.41
+5.51
+2
+No
+323,622
+94.21
+94.08
+7
+Don’t know/Not Sure
+861
+0.25
+0.26
+9
+Refused
+455
+0.13
+0.15
+BLANK
+Not asked or Missing
+12,636
+.
+.
+Label: Diﬃculty Concentrating or Remembering Section Name: Disability
+Core Section Number: 9
+Question Number: 3
+Column: 198
+Type of Variable: Num
+SAS Variable Name: DECIDE
+Question Prologue:
+Question: Because of a physical, mental, or emotional condition, do you have serious diﬃculty concentrating, remembering, or making decisions?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+41,650
+12.16
+13.44
+2
+No
+298,339
+87.08
+85.81
+7
+Don’t know/Not Sure
+1,836
+0.54
+0.52
+9
+Refused
+767
+0.22
+0.22
+BLANK
+Not asked or Missing
+13,566
+.
+.
+Label: Diﬃculty Walking or Climbing Stairs
+Section Name: Disability Core Section Number: 9 Question Number: 4
+Column: 199
+Type of Variable: Num
+SAS Variable Name: DIFFWALK
+Question Prologue:
+Question:  Do you have serious diﬃculty walking or climbing stairs?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+56,696
+16.60
+13.66
+2
+No
+283,461
+82.97
+85.96
+7
+Don’t know/Not Sure
+1,022
+0.30
+0.25
+9
+Refused
+446
+0.13
+0.12
+BLANK
+Not asked or Missing
+14,533
+.
+.
+Label: Diﬃculty Dressing or Bathing Section Name: Disability
+Core Section Number: 9
+Question Number: 5
+Column: 200
+Type of Variable: Num
+SAS Variable Name: DIFFDRES
+Question Prologue:
+Question:  Do you have diﬃculty dressing or bathing?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+14,358
+4.21
+3.90
+2
+No
+325,995
+95.60
+95.92
+7
+Don’t know/Not Sure
+343
+0.10
+0.09
+9
+Refused
+301
+0.09
+0.10
+BLANK
+Not asked or Missing
+15,161
+.
+.
+Label: Diﬃculty Doing Errands Alone Section Name: Disability
+Core Section Number: 9
+Question Number: 6
+Column: 201
+Type of Variable: Num
+SAS Variable Name: DIFFALON
+Question Prologue:
+Question: Because of a physical, mental, or emotional condition, do you have diﬃculty doing errands alone such as visiting a doctor´s oﬃce or shopping?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+27,868
+8.19
+7.76
+2
+No
+310,982
+91.43
+91.87
+7
+Don’t know/Not Sure
+823
+0.24
+0.22
+9
+Refused
+459
+0.13
+0.15
+BLANK
+Not asked or Missing
+16,026
+.
+.
+Label: How Much Time Do You Sleep Section Name: Inadequate Sleep Core Section Number: 10
+Question Number: 1
+Column: 202-203 Type of Variable: Num
+SAS Variable Name: SLEPTIM1
+Question Prologue:
+Question:  On average, how many hours of sleep do you get in a 24-hour period?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 24
+Number of hours [1-24]
+328,873
+98.64
+98.56
+77
+Don’t know/Not Sure
+3,571
+1.07
+1.11
+99
+Refused
+964
+0.29
+0.34
+BLANK
+Missing
+22,750
+.
+.
+Label: Smoked at Least 100 Cigarettes Section Name: Tobacco Use
+Core Section Number: 11
+Question Number: 1
+Column: 204
+Type of Variable: Num
+SAS Variable Name: SMOKE100
+Question Prologue:
+Question:  Have you smoked at least 100 cigarettes in your entire life?
+[Note: 5 packs = 100 cigarettes]
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+130,943
+38.75
+34.97
+2
+No—Go to Section 11.03 USENOW3
+204,951
+60.65
+64.40
+7
+Don’t know/Not Sure—Go to Section 11.03 USENOW3
+1,513
+0.45
+0.46
+9
+Refused—Go to Section 11.03 USENOW3
+497
+0.15
+0.17
+BLANK
+Not asked or Missing
+18,254
+.
+.
+Label: Frequency of Days Now Smoking Section Name: Tobacco Use
+Core Section Number: 11
+Question Number: 2
+Column: 205
+Type of Variable: Num
+SAS Variable Name: SMOKDAY2
+Question Prologue:
+Question:  Do you now smoke cigarettes every day, some days, or not at all?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Every day
+24,020
+18.36
+19.48
+2
+Some days
+10,454
+7.99
+9.82
+3
+Not at all
+96,080
+73.44
+70.49
+7
+Don´t Know/Not Sure
+109
+0.08
+0.11
+9
+Refused
+160
+0.12
+0.11
+BLANK
+Not asked or Missing
+Notes: Section 11.01, SMOKE100, is coded 2, 7, 9, or Missing
+225,335
+.
+.
+Label: Use of Smokeless Tobacco Products
+Section Name: Tobacco Use Core Section Number: 11 Question Number: 3
+Column: 206
+Type of Variable: Num
+SAS Variable Name: USENOW3
+Question Prologue:
+Question: Do you currently use chewing tobacco, snuﬀ, or snus every day, some days, or not at all? (Snus (Swedish for snuﬀ) is a moist smokeless tobacco, usually sold in small pouches that are placed under the lip against the gum.)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Every day
+5,767
+1.71
+1.68
+2
+Some days
+3,804
+1.13
+1.32
+3
+Not at all
+326,930
+96.93
+96.69
+7
+Don’t know/Not Sure
+323
+0.10
+0.15
+9
+Refused
+453
+0.13
+0.16
+BLANK
+Not asked or Missing
+18,881
+.
+.
+Label: Do you now use e-cigarettes, or vaping products every day, some days, or not at all? Section Name: Tobacco Use
+Core Section Number: 11
+Question Number: 4
+Column: 207
+Type of Variable: Num
+SAS Variable Name: ECIGNOW3
+Question Prologue:
+Question:  Would you say you have never used e-cigarettes or other electronic vaping products in your entire life or now
+use them every day, use them some days, or used them in the past but do not currently use them at all?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never used e-cigarettes in your entire life
+270,504
+80.46
+75.74
+2
+Use them every day
+10,893
+3.24
+4.39
+3
+Use them some days
+8,290
+2.47
+3.28
+4
+Used them in the past but do not currently use them at all
+44,824
+13.33
+16.03
+7
+Don’t know / Not sure
+932
+0.28
+0.33
+9
+Refused
+749
+0.22
+0.24
+BLANK
+Not asked or Missing
+19,966
+.
+.
+Label: Days in past 30 had alcoholic beverage Section Name: Alcohol Consumption
+Core Section Number: 12
+Question Number: 1
+Column: 208-210 Type of Variable: Num
+SAS Variable Name: ALCDAY4
+Question Prologue:
+Question: During the past 30 days, how many days per week or per month did you have at least one drink of any alcoholic beverage?  (A 40 ounce beer would count as 3 drinks, or a cocktail drink with 2 shots would count as 2 drinks.)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+101 -
+107
+Days per week
+Notes: 1_ _ = Days per week
+46,125
+13.87
+13.45
+201 -
+230
+Days in past 30 days
+Notes: 2_ _ = Days in past 30
+114,401
+34.40
+34.84
+777
+Don’t know/Not sure—Go to Section 13.01 FLUSHOT7
+1,864
+0.56
+0.65
+888
+No drinks in past 30 days—Go to Section 13.01 FLUSHOT7
+168,774
+50.75
+50.60
+999
+Refused—Go to Section 13.01 FLUSHOT7
+1,396
+0.42
+0.45
+BLANK
+Not asked or Missing
+23,598
+.
+.
+Label: Avg alcoholic drinks per day in past 30
+Section Name: Alcohol Consumption
+Core Section Number: 12
+Question Number: 2
+Column: 211-212 Type of Variable: Num
+SAS Variable Name: AVEDRNK4
+Question Prologue:
+Question:  During the past 30 days, on the days when you drank, about how many drinks did you drink on the average?
+(A 40 ounce beer would count as 3 drinks, or a cocktail drink with 2 shots would count as 2 drinks.)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 76
+Number of drinks
+Notes: _ _ Number of drinks
+158,282
+98.84
+98.65
+88
+None
+318
+0.20
+0.16
+77
+Don’t know/Not sure
+1,233
+0.77
+0.99
+99
+Refused
+306
+0.19
+0.19
+BLANK
+Not asked or Missing
+Notes: Section 12.01, ALCDAY4, is coded 888, 777, or 999, or Missing;
+196,019
+.
+.
+Label: Binge Drinking
+Section Name: Alcohol Consumption
+Core Section Number: 12
+Question Number: 3
+Column: 213-214 Type of Variable: Num
+SAS Variable Name: DRNK3GE5
+Question Prologue:
+Question: Considering all types of alcoholic beverages, how many times during the past 30 days did you have 5 or more drinks for men or 4 or more drinks for women on an occasion?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 76
+Number of Times
+38,638
+24.18
+28.36
+88
+None
+119,348
+74.70
+70.22
+77
+Don’t know/Not Sure
+1,451
+0.91
+1.18
+99
+Refused
+331
+0.21
+0.24
+BLANK
+Not asked or Missing
+Notes: Section 12.01, ALCDAY4, is coded 888, 777, or 999 or Missing
+196,390
+.
+.
+Label: Most drinks on single occasion past 30 days
+Section Name: Alcohol Consumption
+Core Section Number: 12
+Question Number: 4
+Column: 215-216 Type of Variable: Num
+SAS Variable Name: MAXDRNKS
+Question Prologue:
+Question:  During the past 30 days, what is the largest number of drinks you had on any occasion?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 76
+Number of drinks
+155,644
+97.65
+97.09
+77
+Don’t know/Not sure
+3,074
+1.93
+2.45
+99
+Refused
+678
+0.43
+0.45
+BLANK
+Not asked or Missing
+Notes: Section 12.01, ALCDAY4, is coded 888, 777, or 999 or Missing
+196,762
+.
+.
+Label: Adult ﬂu shot/spray past 12 mos
+Section Name: Immunization Core Section Number: 13 Question Number: 1
+Column: 217
+Type of Variable: Num
+SAS Variable Name: FLUSHOT7
+Question Prologue:
+Question: During the past 12 months, have you had either a ﬂu vaccine that was sprayed in your nose or a ﬂu shot injected into your arm?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+147,002
+44.47
+37.34
+2
+No—Go to Section 13.03 PNEUVAC4
+181,001
+54.75
+61.76
+7
+Don’t know/Not Sure—Go to Section 13.03 PNEUVAC4
+2,149
+0.65
+0.72
+9
+Refused—Go to Section 13.03 PNEUVAC4
+440
+0.13
+0.18
+BLANK
+25,566
+.
+.
+Label: When did you receive your most recent seasonal ﬂu shot/spray? Section Name: Immunization
+Core Section Number: 13
+Question Number: 2
+Column: 218-223 Type of Variable: Num
+SAS Variable Name: FLSHTMY3
+Question Prologue:
+Question: During what month and year did you receive your most recent ﬂu vaccine that was sprayed in your nose or ﬂu shot injected into your arm?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+12024 -
+122025
+Month / Year
+135,023
+92.01
+91.15
+777777
+Don’t know/Not Sure
+11,376
+7.75
+8.60
+999999
+Refused
+356
+0.24
+0.25
+BLANK
+Not asked or Missing
+Notes: Section 13.01, FLUSHOT7, is coded 2, 7, or 9 or Missing
+209,403
+.
+.
+Label: Pneumonia shot ever Section Name: Immunization Core Section Number: 13 Question Number: 3
+Column: 224
+Type of Variable: Num
+SAS Variable Name: PNEUVAC4
+Question Prologue:
+Question:  Have you ever had a pneumonia shot also known as a pneumococcal vaccine?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+139,601
+42.34
+33.30
+2
+No
+161,717
+49.05
+56.41
+7
+Don’t know/Not Sure
+27,929
+8.47
+10.07
+9
+Refused
+457
+0.14
+0.22
+BLANK
+Not asked or Missing
+26,454
+.
+.
+Label: Received Tetanus Shot Since 2005? Section Name: Immunization
+Core Section Number: 13
+Question Number: 4
+Column: 225
+Type of Variable: Num
+SAS Variable Name: TETANUS1
+Question Prologue:
+Question:  Have you received a tetanus shot in the past 10 years?  (If yes, ask: “Was this Tdap, the tetanus shot that also has pertussis or whooping cough vaccine?”)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes, received Tdap
+80,937
+24.98
+24.87
+2
+Yes, received tetanus shot, but not Tdap
+24,091
+7.44
+6.85
+3
+Yes, received tetanus shot but not sure what type
+94,780
+29.25
+27.39
+4
+No, did not receive any tetanus shot in the past 10 years
+96,690
+29.84
+32.18
+7
+Don’t know/Not Sure
+27,011
+8.34
+8.51
+9
+Refused
+484
+0.15
+0.20
+BLANK
+Not asked or Missing
+32,165
+.
+.
+Label: How many times did you eat fruit? Section Name: Fruits and Vegetables Core Section Number: 14
+Question Number: 1
+Column: 226-228 Type of Variable: Num
+SAS Variable Name: FRUIT2
+Question Prologue:
+Question:  Not including juices, how often did you eat fruit?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+101 -
+199
+Days
+155,257
+48.34
+45.59
+201 -
+299
+Weeks
+102,811
+32.01
+34.39
+300
+Less than once a month
+2,066
+0.64
+0.74
+301 -
+399
+Month / Year
+46,291
+14.41
+14.44
+555
+Never
+8,237
+2.56
+2.66
+777
+Don’t know/Not sure
+5,495
+1.71
+1.84
+999
+Refused
+997
+0.31
+0.34
+BLANK
+Not asked or Missing
+35,004
+.
+.
+Label: How many times did you drink 100 percent PURE fruit juices? Section Name: Fruits and Vegetables
+Core Section Number: 14
+Question Number: 2
+Column: 229-231 Type of Variable: Num
+SAS Variable Name: FRUITJU2
+Question Prologue:
+Question: Not including fruit-ﬂavored drinks or fruit juices with added sugar, how often did you drink 100% fruit juice such as apple or orange juice?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+101 -
+199
+Days
+35,595
+11.12
+10.60
+201 -
+299
+Weeks
+58,337
+18.23
+20.88
+300
+Less than once a month
+14,286
+4.46
+4.60
+301 -
+399
+Month / Year
+64,558
+20.17
+20.40
+555
+Never
+141,785
+44.30
+41.62
+777
+Don’t know/Not sure
+4,879
+1.52
+1.67
+999
+Refused
+651
+0.20
+0.24
+BLANK
+Not asked or Missing
+36,067
+.
+.
+Label: How many times did you eat dark green vegetables? Section Name: Fruits and Vegetables
+Core Section Number: 14
+Question Number: 3
+Column: 232-234 Type of Variable: Num
+SAS Variable Name: FVGREEN1
+Question Prologue:
+Question:  How often did you eat a green leafy or lettuce salad, with or without other vegetables?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+101 -
+199
+Days
+55,091
+17.26
+17.01
+201 -
+299
+Weeks
+156,481
+49.02
+48.85
+300
+Less than once a month
+4,194
+1.31
+1.53
+301 -
+399
+Month / Year
+73,592
+23.06
+22.50
+555
+Never
+24,997
+7.83
+8.53
+777
+Don’t know/Not sure
+4,177
+1.31
+1.31
+999
+Refused
+664
+0.21
+0.27
+BLANK
+Not asked or Missing
+36,962
+.
+.
+Label: How often do you eat french fries or fried potatoes? Section Name: Fruits and Vegetables
+Core Section Number: 14
+Question Number: 4
+Column: 235-237 Type of Variable: Num
+SAS Variable Name: FRENCHF1
+Question Prologue:
+Question:  How often did you eat any kind of fried potatoes, including french fries, home fries, or hash browns?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+101 -
+199
+Days
+9,401
+2.95
+3.33
+201 -
+299
+Weeks
+126,987
+39.88
+43.32
+300
+Less than once a month
+7,859
+2.47
+2.43
+301 -
+399
+Month / Year
+127,428
+40.02
+37.47
+555
+Never
+42,514
+13.35
+12.02
+777
+Don’t know/Not sure
+3,594
+1.13
+1.18
+999
+Refused
+618
+0.19
+0.24
+BLANK
+Not asked or Missing
+37,757
+.
+.
+Label: How Often Do You Eat Potatoes Section Name: Fruits and Vegetables Core Section Number: 14
+Question Number: 5
+Column: 238-240 Type of Variable: Num
+SAS Variable Name: POTATOE1
+Question Prologue:
+Question:  How often did you eat any other kind of potatoes, or sweet potatoes, such as baked, boiled, mashed potatoes,
+or potato salad?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+101 -
+199
+Days
+10,603
+3.34
+3.26
+201 -
+299
+Weeks
+135,963
+42.82
+43.04
+300
+Less than once a month
+6,654
+2.10
+2.40
+301 -
+399
+Month / Year
+123,067
+38.76
+36.97
+555
+Never
+35,428
+11.16
+12.37
+777
+Don’t know/Not sure
+5,073
+1.60
+1.69
+999
+Refused
+709
+0.22
+0.26
+BLANK
+Not asked or Missing
+38,661
+.
+.
+Label: How many times did you eat OTHER vegetables? Section Name: Fruits and Vegetables
+Core Section Number: 14
+Question Number: 6
+Column: 241-243 Type of Variable: Num
+SAS Variable Name: VEGETAB2 Question Prologue:
+Question:  Not including lettuce salads and potatoes, how often did you eat other vegetables?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+101 -
+199
+Days
+119,261
+37.67
+35.51
+201 -
+299
+Weeks
+121,890
+38.50
+40.33
+300
+Less than once a month
+2,079
+0.66
+0.78
+301 -
+399
+Month / Year
+58,480
+18.47
+18.12
+555
+Never
+9,251
+2.92
+3.35
+777
+Don’t know/Not sure
+4,774
+1.51
+1.58
+999
+Refused
+822
+0.26
+0.33
+BLANK
+Not asked or Missing
+39,601
+.
+.
+Label: Ever tested H.I.V. Section Name: HIV/AIDS Core Section Number: 15 Question Number: 1
+Column: 244
+Type of Variable: Num
+SAS Variable Name: HIVTST7
+Question Prologue:
+Question: Including ﬂuid testing from your mouth, but not including tests you may have had for blood donation, have you ever been tested for H.I.V?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+114,859
+35.79
+40.24
+2
+No—Go to Modules or Closing Statement
+189,300
+58.98
+55.02
+7
+Don’t know/Not Sure—Go to Modules or Closing Statement
+16,348
+5.09
+4.56
+9
+Refused—Go to Modules or Closing Statement
+461
+0.14
+0.18
+BLANK
+Not asked or Missing
+35,190
+.
+.
+Label: Month and Year of Last HIV Test
+Section Name: HIV/AIDS Core Section Number: 15 Question Number: 2
+Column: 245-250 Type of Variable: Num
+SAS Variable Name: HIVTSTD3
+Question Prologue:
+Question: Not including blood donations, in what month and year was your last H.I.V. test? (If response is before January 1985, code ´777777´.)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+11985 -
+122026
+Code month and year
+Notes: _ _/_ _ _ _ month and year
+84,717
+73.89
+76.55
+777777
+Don’t know/Not sure
+29,428
+25.67
+22.94
+999999
+Refused
+513
+0.45
+0.51
+BLANK
+Not asked or Missing
+Notes: Section 15.01, HIVTST7, is coded 2, 7,
+9, or Missing
+241,500
+.
+.
+Label: When was your last blood test for high blood sugar? Section Name: Pre-Diabetes
+Module Number: 1
+Question Number: 1
+Column: 251
+Type of Variable: Num
+SAS Variable Name: PDIABTS1 Question Prologue:
+Question: When was the last time you had a blood test for high blood sugar or diabetes by a doctor, nurse, or other health professional?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Within the past year (anytime less than 12 months ago)
+72,439
+67.29
+64.12
+2
+Within the past 2 years (1 year but less than 2 years)
+9,829
+9.13
+9.88
+3
+Within the past 3 years (2 years but less than 3 years)
+3,282
+3.05
+3.81
+4
+Within the past 5 years (3 to 4 years but less than 5 years ago)
+2,818
+2.62
+3.01
+5
+Within the past 10 years (5 to 9 years but less than 10 years ago)
+2,145
+1.99
+2.18
+6
+10 years ago or more
+1,780
+1.65
+1.58
+7
+Don’t know / Not sure
+6,777
+6.30
+5.84
+8
+Never
+8,433
+7.83
+9.44
+9
+Refused
+145
+0.13
+0.14
+BLANK
+Not asked or Missing
+Notes: Section 07.12, DIABETE4, is coded 1
+248,510
+.
+.
+Label: Ever been told by a doctor or other health professional that you have pre-diabetes or borderline diabetes? Section Name: Pre-Diabetes
+Module Number: 1
+Question Number: 2
+Column: 252
+Type of Variable: Num
+SAS Variable Name: PREDIAB2 Question Prologue:
+Question: Has a doctor or other health professional ever told you that you had prediabetes or borderline diabetes? (If “Yes” and respondent is female, ask: “Was this only when you were pregnant?”)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+18,612
+17.29
+15.96
+2
+Yes, during pregnancy
+982
+0.91
+1.12
+3
+No
+87,410
+81.21
+82.38
+7
+Don’t know/Not Sure
+543
+0.50
+0.47
+9
+Refused
+81
+0.08
+0.08
+BLANK
+Not asked or Missing
+Notes: Section 07.12, DIABETE4, is coded 1; If Section 07.12, DIABETE4, is coded 4 automatically code Module 01.02, PREDIAB2, equal to 1 (yes);
+248,530
+.
+.
+Label: What type of diabetes do you have? Section Name: Diabetes
+Module Number: 2
+Question Number: 1
+Column: 253
+Type of Variable: Num
+SAS Variable Name: DIABTYPE Question Prologue:
+Question:  According to your doctor or other health professional, what type of diabetes do you have?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Type 1
+1,717
+8.05
+9.89
+2
+Type 2
+17,734
+83.18
+80.65
+7
+Don’t know/Not Sure
+1,818
+8.53
+9.13
+9
+Refused
+50
+0.23
+0.33
+BLANK
+Not asked or Missing
+Notes: Section 07.12, DIABETE4, is coded 2, 3, 4, 7, 9, or Missing
+334,839
+.
+.
+Label: Now Taking Insulin Section Name: Diabetes Module Number: 2
+Question Number: 2
+Column: 254
+Type of Variable: Num
+SAS Variable Name: INSULIN1
+Question Prologue:
+Question:  Are you now taking insulin?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+6,608
+31.00
+30.03
+2
+No
+14,629
+68.63
+69.60
+7
+Don’t know/Not Sure
+73
+0.34
+0.36
+9
+Refused
+6
+0.03
+0.01
+BLANK
+Not asked or Missing
+Notes: Section 07.12, DIABETE4, is coded 2, 3, 4, 7, 9, or Missing
+334,842
+.
+.
+Label: Times Checked for Glycosylated Hemoglobin Section Name: Diabetes
+Module Number: 2
+Question Number: 3
+Column: 255-256 Type of Variable: Num
+SAS Variable Name: CHKHEMO3
+Question Prologue:
+Question:  About how many times in the past 12 months has a doctor, nurse, or other health professional checked you for
+A-one-C?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 76
+Number of times [76=76 or more]
+Notes: _ _ Number of times, 76 = 76 or more
+19,238
+90.28
+87.25
+88
+None
+794
+3.73
+4.69
+98
+Never heard of “A one C” test
+120
+0.56
+1.23
+77
+Don’t know/Not sure
+1,050
+4.93
+6.19
+99
+Refused
+108
+0.51
+0.65
+BLANK
+Not asked or Missing
+Notes: Section 07.12, DIABETE4, is coded 2, 3, 4, 7, 9, or Missing
+334,848
+.
+.
+Label: Last Eye Exam Where Pupils Were Dilated
+Section Name: Diabetes Module Number: 2
+Question Number: 4
+Column: 257
+Type of Variable: Num
+SAS Variable Name: EYEEXAM1
+Question Prologue:
+Question: When was the last time you had an eye exam in which the pupils were dilated, making you temporarily sensitive to bright light?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Within the past month (anytime less than 1 month ago)
+3,883
+18.23
+17.94
+2
+Within the past year (1 month but less than 12 months ago)
+11,055
+51.89
+48.89
+3
+Within the past 2 years (1 year but less than 2 years ago)
+2,524
+11.85
+11.97
+4
+2 or more years ago
+2,498
+11.73
+12.40
+7
+Don’t know/Not sure
+466
+2.19
+2.42
+8
+Never
+844
+3.96
+6.21
+9
+Refused
+33
+0.15
+0.16
+BLANK
+Not asked or Missing
+Notes: Section 07.12, DIABETE4, is coded 2, 3, 4, 7, 9, or Missing
+334,855
+.
+.
+Label: When was the last time they took a photo of the back of your eye? Section Name: Diabetes
+Module Number: 2
+Question Number: 5
+Column: 258
+Type of Variable: Num
+SAS Variable Name: DIABEYE1 Question Prologue:
+Question: When was the last time doctor, nurse or other health professional took a photo of the back of your eye with a specialized camera?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Within the past month (anytime less than 1 month ago)
+3,143
+14.76
+14.55
+2
+Within the past year (1 month but less than 12 months ago)
+9,715
+45.62
+44.30
+3
+Within the past 2 years (1 year but less than 2 years ago)
+2,209
+10.37
+10.97
+4
+2 or more years ago
+2,099
+9.86
+9.89
+7
+Don’t know/Not sure
+2,285
+10.73
+9.49
+8
+Never
+1,806
+8.48
+10.71
+9
+Refused
+37
+0.17
+0.08
+BLANK
+Not asked or Missing
+Notes: Section 07.12, DIABETE4, is coded 2, 3, 4, 7, 9, or Missing
+334,864
+.
+.
+Label: When was the last time you took a course or class in how to manage your diabetes? Section Name: Diabetes
+Module Number: 2
+Question Number: 6
+Column: 259
+Type of Variable: Num
+SAS Variable Name: DIABEDU1 Question Prologue:
+Question:  When was the last time you took a course or class in how to manage your diabetes yourself?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Within the past year (anytime less than 12 months ago)
+2,167
+10.18
+10.46
+2
+Within the last 2 years (1 year but less than 2 years ago)
+1,010
+4.74
+4.52
+3
+Within the last 3 years (2 years but less than 3 years ago)
+783
+3.68
+3.43
+4
+Within the last 5 years (3 to 4 years but less than 5 years ago)
+1,057
+4.97
+4.92
+5
+Within the last 10 years (5 to 9 years but less than 10 years ago)
+1,332
+6.26
+5.92
+6
+10 years ago or more
+3,075
+14.44
+11.48
+7
+Don’t know/Not sure
+818
+3.84
+3.59
+8
+Never
+10,987
+51.61
+55.44
+9
+Refused
+60
+0.28
+0.24
+BLANK
+Not asked or Missing
+Notes: Section 07.12, DIABETE4, is coded 2, 3, 4, 7, 9, or Missing
+334,869
+.
+.
+Label: Ever Had Feet Sores or Irritations Lasting More Than Four Weeks Section Name: Diabetes
+Module Number: 2
+Question Number: 7
+Column: 260
+Type of Variable: Num
+SAS Variable Name: FEETSORE
+Question Prologue:
+Question:  Have you ever had any sores or irritations on your feet that took more than four weeks to heal?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+2,102
+9.88
+10.51
+2
+No
+19,115
+89.83
+89.24
+7
+Don’t know/Not sure
+56
+0.26
+0.24
+9
+Refused
+7
+0.03
+0.01
+BLANK
+Not asked or Missing
+Notes: Section 07.12, DIABETE4, is coded 2, 3, 4, 7, 9, or Missing
+334,878
+.
+.
+Label: Dr. Suggest Use of Physical Activity or Exercise for Arthritis or Joint Symptoms
+Section Name: Arthritis
+Module Number: 3
+Question Number: 1
+Column: 261
+Type of Variable: Num
+SAS Variable Name: ARTHEXER
+Question Prologue:
+Question: Has a doctor or other health professional ever suggested physical activity or exercise to help your arthritis or joint symptoms? (If the respondent is unclear about whether this means an increase or decrease in physical activity, this means increase.)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+10,711
+67.69
+67.34
+2
+No
+4,872
+30.79
+31.07
+7
+Don´t know/Not Sure
+225
+1.42
+1.30
+9
+Refused
+15
+0.09
+0.29
+BLANK
+Not asked or Missing
+Notes: Section 07.11, HAVARTH4, is coded 2, 7, 9, or Missing
+340,335
+.
+.
+Label: Ever Taken Class in Managing Arthritis or Joint Symptoms
+Section Name: Arthritis
+Module Number: 3
+Question Number: 2
+Column: 262
+Type of Variable: Num
+SAS Variable Name: ARTHEDU
+Question Prologue:
+Question:  Have you ever taken an educational course or class to teach you how to manage problems related to your
+arthritis or joint symptoms?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+2,524
+15.96
+16.32
+2
+No
+13,212
+83.54
+83.02
+7
+Don´t know/Not Sure
+71
+0.45
+0.41
+9
+Refused
+9
+0.06
+0.25
+BLANK
+Not asked or Missing
+Notes: Section 07.11, HAVARTH4, is coded 2, 7, 9, or Missing
+340,342
+.
+.
+Label: Limited Because of Joint Symptoms
+Section Name: Arthritis
+Module Number: 3
+Question Number: 3
+Column: 263
+Type of Variable: Num
+SAS Variable Name: LMTJOIN3
+Question Prologue:
+Question:  Are you now limited in any way in any of your usual activities because of arthritis or joint symptoms?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+6,847
+43.34
+45.39
+2
+No
+8,791
+55.65
+53.54
+7
+Don’t know/Not sure
+149
+0.94
+1.01
+9
+Refused
+10
+0.06
+0.07
+BLANK
+Not asked or Missing
+Notes: Section 07.11, HAVARTH4, is coded 2, 7, 9, or Missing
+340,361
+.
+.
+Label: Does Arthritis Aﬀect Whether You Work Section Name: Arthritis
+Module Number: 3
+Question Number: 4
+Column: 264
+Type of Variable: Num
+SAS Variable Name: ARTHDIS2
+Question Prologue: In this next question we are referring to work for pay.
+Question: Do arthritis or joint symptoms now aﬀect whether you work, the type of work you do or the amount of work you do?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+4,266
+27.05
+32.11
+2
+No
+10,993
+69.70
+64.75
+7
+Don’t know/Not Sure
+418
+2.65
+2.65
+9
+Refused
+96
+0.61
+0.49
+BLANK
+Missing
+Notes: Section 07.11, HAVARTH4, is coded 2, 7, 9, or Missing
+340,385
+.
+.
+Label: How Bad Was Joint Pain Section Name: Arthritis Module Number: 3
+Question Number: 5
+Column: 265-266 Type of Variable: Num
+SAS Variable Name: JOINPAI2
+Question Prologue: Please think about the past 30 days, keeping in mind all of your joint pain or aching and whether or not
+you have taken medication.
+Question:  During the past 30 days, how bad was your joint pain on average on a scale of 0 to 10 where 0 is no pain and 10
+is pain or aching as bad as it can be?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0 - 10
+Enter number [0-10]
+15,475
+98.29
+98.33
+77
+Don’t know/Not Sure
+231
+1.47
+1.34
+99
+Refused
+39
+0.25
+0.33
+BLANK
+Missing
+Notes: Section 07.11, HAVARTH4, is coded 2, 7, 9, or Missing
+340,413
+.
+.
+Label: Ever Had PSA Test
+Section Name: Prostate Cancer Screening
+Module Number: 4
+Question Number: 1
+Column: 267
+Type of Variable: Num
+SAS Variable Name: PSATEST1
+Question Prologue:
+Question:  Have you ever had a P.S.A. test?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+4,231
+57.52
+53.95
+2
+No—Go to Module 04.05 PCSTALK2
+2,617
+35.58
+39.94
+7
+Don’t know/Not Sure—Go to Module 04.05 PCSTALK2
+499
+6.78
+6.03
+9
+Refused—Go to Module 04.05 PCSTALK2
+9
+0.12
+0.08
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 40; or respondent sex, SEXVAR, is coded 2;
+348,802
+.
+.
+Label: Time Since Most Recent PSA Test Section Name: Prostate Cancer Screening Module Number: 4
+Question Number: 2
+Column: 268
+Type of Variable: Num
+SAS Variable Name: PSATIME1
+Question Prologue:
+Question:  About how long has it been since your most recent P.S.A. test?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Within the past year (anytime less than 12 months ago)
+2,906
+68.78
+68.47
+2
+Within the past 2 years (1 year but less than 2 years ago)
+510
+12.07
+12.11
+3
+Within the past 3 years (2 years but less than 3 years ago)
+242
+5.73
+5.94
+4
+Within the past 5 years (3 years but less than 5 years ago)
+191
+4.52
+5.08
+5
+5 or more years ago
+281
+6.65
+6.21
+7
+Don’t know/Not Sure
+95
+2.25
+2.19
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 40; or respondent sex, SEXVAR, is coded 2; or Module 04.01, PSATEST1, is coded, 2, 7, 9, or Missing
+351,933
+.
+.
+Label: What was the MAIN reason you had this PSA test? Section Name: Prostate Cancer Screening
+Module Number: 4
+Question Number: 3
+Column: 269
+Type of Variable: Num
+SAS Variable Name: PCPSARS2
+Question Prologue:
+Question:  What was the main reason you had this P.S.A. test – was it …?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Part of a routine exam
+3,387
+80.26
+81.37
+2
+Because of a problem
+489
+11.59
+10.69
+3
+Other reason
+293
+6.94
+6.63
+7
+Don’t know/Not Sure
+41
+0.97
+1.06
+9
+Refused
+10
+0.24
+0.25
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 40; or respondent sex, SEXVAR, is coded 2; or Module 04.01, PSATEST1, is coded, 2, 7, 9, or Missing
+351,938
+.
+.
+Label: Who ﬁrst suggested this P.S.A. test? Section Name: Prostate Cancer Screening Module Number: 4
+Question Number: 4
+Column: 270
+Type of Variable: Num
+SAS Variable Name: PSASUGS1
+Question Prologue:
+Question:  Who ﬁrst suggested (a or this) P.S.A. test: you, your doctor, or someone else?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Self
+392
+9.30
+10.46
+2
+Doctor, nurse, health care professional
+3,592
+85.26
+83.58
+3
+Someone else
+137
+3.25
+3.68
+7
+Don’t know/Not sure
+87
+2.07
+2.10
+9
+Refused
+5
+0.12
+0.17
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 40; or respondent sex, SEXVAR, is coded 2; or Module 04.01, PSATEST1, is coded, 2, 7, 9, or Missing
+351,945
+.
+.
+Label: Did you talk about the advantages or disadvantages of P.S.A. test
+Section Name: Prostate Cancer Screening
+Module Number: 4
+Question Number: 5
+Column: 271
+Type of Variable: Num
+SAS Variable Name: PCSTALK2
+Question Prologue:
+Question: When you met with a doctor, nurse, or other health professional, did they ever talk about the advantages, the disadvantages, or both advantages and disadvantages of the prostate-speciﬁc antigen or P.S.A. test?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Advantages
+897
+12.26
+11.59
+2
+Disadvantages
+41
+0.56
+0.73
+3
+Both Advantages and Disadvantages
+2,004
+27.40
+26.25
+4
+Neither
+3,472
+47.47
+49.38
+7
+Don’t know/Not Sure
+851
+11.64
+11.35
+9
+Refused
+49
+0.67
+0.71
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 40; or respondent sex, SEXVAR, is coded 2;
+348,844
+.
+.
+Label: How Many Types of Cancer?
+Section Name: Cancer Survivorship: Type of Cancer
+Module Number: 5
+Question Number: 1
+Column: 272
+Type of Variable: Num
+SAS Variable Name: CNCRDIFF
+Question Prologue:
+Question:  How many diﬀerent types of cancer have you had?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Only one
+5,389
+72.96
+75.03
+2
+Two
+1,382
+18.71
+17.17
+3
+Three or more
+429
+5.81
+5.10
+7
+Don’t know/Not Sure—Go to next module
+122
+1.65
+1.67
+9
+Refused—Go to next module
+64
+0.87
+1.02
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;
+348,772
+.
+.
+Label: Age Told Had Cancer
+Section Name: Cancer Survivorship: Type of Cancer
+Module Number: 5
+Question Number: 2
+Column: 273-274 Type of Variable: Num
+SAS Variable Name: CNCRAGE
+Question Prologue:
+Question:  At what age were you told that you had cancer?  (If Response = 2 (Two) or 3 (Three or more), ask: “At what age was your ﬁrst diagnosis of cancer?”)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 97
+Age in years (97=97 and older) Notes: 97 = 97 and older
+6,915
+96.07
+95.24
+98
+Don’t know/Not Sure
+256
+3.56
+4.23
+99
+Refused
+27
+0.38
+0.52
+BLANK
+Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;or Module 05.01, CNCRDIFF, is coded 7, 9 or Missing
+348,960
+.
+.
+Label: Type of Cancer
+Section Name: Cancer Survivorship: Type of Cancer
+Module Number: 5
+Question Number: 3
+Column: 275-276 Type of Variable: Num
+SAS Variable Name: CNCRTYP2
+Question Prologue:
+Question:  What kind of cancer is it?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Bladder
+138
+1.92
+1.76
+2
+Blood
+48
+0.67
+0.77
+3
+Bone
+23
+0.32
+0.23
+4
+Brain
+17
+0.24
+0.12
+5
+Breast
+952
+13.24
+13.48
+6
+Cervix/Cervical
+101
+1.41
+2.22
+7
+Colon
+208
+2.89
+2.84
+8
+Esophagus/Esophageal
+14
+0.19
+0.18
+9
+Gallbladder
+2
+0.03
+0.01
+10
+Kidney
+114
+1.59
+1.85
+11
+Larynx-trachea
+2
+0.03
+0.00
+12
+Leukemia
+84
+1.17
+1.35
+13
+Liver
+23
+0.32
+0.32
+14
+Lung
+169
+2.35
+2.78
+15
+Lymphoma
+139
+1.93
+2.38
+16
+Melanoma
+814
+11.32
+11.57
+17
+Mouth/tongue/lip
+14
+0.19
+0.10
+18
+Ovary/Ovarian
+70
+0.97
+1.00
+19
+Pancreas/Pancreatic
+25
+0.35
+0.17
+20
+Prostate
+581
+8.08
+7.80
+21
+Rectum/Rectal
+30
+0.42
+0.26
+22
+Skin (non-melanoma)
+2,223
+30.93
+30.14
+23
+Skin (don´t know what kind)
+576
+8.01
+6.51
+24
+Soft tissue (muscle or fat)
+6
+0.08
+0.13
+25
+Stomach
+15
+0.21
+0.32
+26
+Testis/Testicular
+28
+0.39
+0.48
+27
+Throat - pharynx
+18
+0.25
+0.17
+28
+Thyroid
+111
+1.54
+1.93
+29
+Uterus/Uterine
+137
+1.91
+1.55
+Label: Type of Cancer
+Section Name: Cancer Survivorship: Type of Cancer
+Module Number: 5
+Question Number: 3
+Column: 275-276 Type of Variable: Num
+SAS Variable Name: CNCRTYP2
+Question Prologue:
+Question:  What kind of cancer is it?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+30
+Other
+372
+5.18
+5.39
+77
+Don’t know/Not sure
+119
+1.66
+1.95
+99
+Refused
+15
+0.21
+0.23
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;or Module 05.01, CNCRDIFF, is coded 7, 9 or Missing
+348,970
+.
+.
+Label: Currently Receiving Treatment for Cancer
+Section Name: Cancer Survivorship: Course of Treatment
+Module Number: 6
+Question Number: 1
+Column: 277
+Type of Variable: Num
+SAS Variable Name: CSRVTRT3
+Question Prologue:
+Question:  Are you currently receiving treatment for cancer?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes—Go to next module
+670
+14.16
+14.20
+2
+No, I’ve completed treatment
+2,778
+58.71
+55.22
+3
+No, I’ve refused treatment—Go to next module
+39
+0.82
+0.54
+4
+No, I haven’t started treatment—Go to next module
+157
+3.32
+3.69
+5
+Treatment was not necessary—Go to next module
+993
+20.98
+24.17
+7
+Don’t know/Not Sure—Go to next module
+59
+1.25
+1.33
+9
+Refused—Go to next module
+36
+0.76
+0.84
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;
+351,426
+.
+.
+Label: What Type of Doctor Provides Majority of Your Care Section Name: Cancer Survivorship: Course of Treatment Module Number: 6
+Question Number: 2
+Column: 278-279 Type of Variable: Num
+SAS Variable Name: CSRVDOC1
+Question Prologue:
+Question:  What type of doctor provides the majority of your health care? Is it a….
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Cancer Surgeon
+52
+1.88
+1.66
+2
+Family Practitioner
+1,048
+37.83
+34.95
+3
+General Surgeon
+50
+1.81
+1.59
+4
+Gynecologic Oncologist
+46
+1.66
+2.43
+5
+General Practitioner, Internist
+885
+31.95
+30.08
+6
+Plastic Surgeon, Reconstructive Surgeon
+14
+0.51
+0.81
+7
+Medical Oncologist
+139
+5.02
+5.61
+8
+Radiation Oncologist
+28
+1.01
+0.74
+9
+Urologist
+42
+1.52
+1.69
+10
+Other
+411
+14.84
+17.08
+77
+Don’t know/Not Sure
+54
+1.95
+3.35
+99
+Refused
+1
+0.04
+0.01
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;or Module 06.01,
+CSRVTRT3, is coded 1, 3, 4, 5, 7, 9 or Missing;
+353,388
+.
+.
+Label: Did You Receive a Summary of Cancer Treatments Received Section Name: Cancer Survivorship: Course of Treatment
+Module Number: 6
+Question Number: 3
+Column: 280
+Type of Variable: Num
+SAS Variable Name: CSRVSUM
+Question Prologue:
+Question: Did any doctor, nurse, or other health professional ever give you a written summary of all the cancer treatments that you received?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+1,279
+46.24
+47.66
+2
+No
+1,328
+48.01
+47.33
+7
+Don’t know/Not Sure
+158
+5.71
+5.01
+9
+Refused
+1
+0.04
+0.00
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;or Module 06.01,
+CSRVTRT3, is coded 1, 3, 4, 5, 7, 9 or Missing;
+353,392
+.
+.
+Label: Ever Receive Instructions From A Doctor For Follow-Up Check-Ups Section Name: Cancer Survivorship: Course of Treatment
+Module Number: 6
+Question Number: 4
+Column: 281
+Type of Variable: Num
+SAS Variable Name: CSRVRTRN
+Question Prologue:
+Question: Have you ever received instructions from a doctor, nurse, or other health professional about where you should return or who you should see for routine cancer check-ups after completing treatment for cancer?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+2,067
+74.84
+75.29
+2
+No—Go to Module 06.06 CSRVINSR
+657
+23.79
+23.66
+7
+Don’t know/Not Sure—Go to Module 06.06 CSRVINSR
+30
+1.09
+0.76
+9
+Refused—Go to Module 06.06 CSRVINSR
+8
+0.29
+0.29
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;or Module 06.01,
+CSRVTRT3, is coded 1, 3, 4, 5, 7, 9 or Missing;
+353,396
+.
+.
+Label: Instructions Written or Printed
+Section Name: Cancer Survivorship: Course of Treatment
+Module Number: 6
+Question Number: 5
+Column: 282
+Type of Variable: Num
+SAS Variable Name: CSRVINST
+Question Prologue:
+Question:  Were these instructions written down or printed on paper for you?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+1,496
+72.45
+74.52
+2
+No
+445
+21.55
+19.64
+7
+Don’t know/Not Sure
+122
+5.91
+5.68
+9
+Refused
+2
+0.10
+0.16
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing; or Module 06.01,
+CSRVTRT3, is coded 1, 3, 4, 5, 7, 9 or Missing;
+354,093
+.
+.
+Label: Did Health Insurance Pay For All Of Your Cancer Treatment Section Name: Cancer Survivorship: Course of Treatment
+Module Number: 6
+Question Number: 6
+Column: 283
+Type of Variable: Num
+SAS Variable Name: CSRVINSR
+Question Prologue:
+Question: With your most recent diagnosis of cancer, did you have health insurance that paid for all or part of your cancer treatment?  (“Health insurance” also includes Medicare, Medicaid, or other types of state health programs.)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+2,617
+94.99
+94.81
+2
+No
+100
+3.63
+3.76
+7
+Don’t know/Not Sure
+35
+1.27
+1.17
+9
+Refused
+3
+0.11
+0.26
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;or Module 06.01,
+CSRVTRT3, is coded 1, 3, 4, 5, 7, 9 or Missing;
+353,403
+.
+.
+Label: Ever Denied Insurance Coverage Because Of Your Cancer? Section Name: Cancer Survivorship: Course of Treatment Module Number: 6
+Question Number: 7
+Column: 284
+Type of Variable: Num
+SAS Variable Name: CSRVDEIN
+Question Prologue:
+Question:  Were you ever denied health insurance or life insurance coverage because of your cancer?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+124
+4.51
+5.88
+2
+No
+2,611
+94.88
+92.66
+7
+Don’t know/Not Sure
+14
+0.51
+1.15
+9
+Refused
+3
+0.11
+0.30
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;or Module 06.01,
+CSRVTRT3, is coded 1, 3, 4, 5, 7, 9 or Missing;
+353,406
+.
+.
+Label: Participate In Clinical Trial As Part Of Cancer Treatment? Section Name: Cancer Survivorship: Course of Treatment Module Number: 6
+Question Number: 8
+Column: 285
+Type of Variable: Num
+SAS Variable Name: CSRVCLIN
+Question Prologue:
+Question:  Did you participate in a clinical trial as part of your cancer treatment?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+112
+4.08
+3.50
+2
+No
+2,599
+94.58
+94.35
+7
+Don’t know/Not Sure
+34
+1.24
+1.88
+9
+Refused
+3
+0.11
+0.26
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;or Module 06.01,
+CSRVTRT3, is coded 1, 3, 4, 5, 7, 9 or Missing;
+353,410
+.
+.
+Label: Currently Have Physical Pain From Cancer Or Treatment? Section Name: Cancer Survivorship: Pain Management
+Module Number: 7
+Question Number: 1
+Column: 286
+Type of Variable: Num
+SAS Variable Name: CSRVPAIN
+Question Prologue:
+Question:  Do you currently have physical pain caused by your cancer or cancer treatment?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+532
+9.37
+11.10
+2
+No—Go to next module
+5,074
+89.41
+87.21
+7
+Don’t know/Not Sure—Go to next module
+38
+0.67
+0.98
+9
+Refused—Go to next module
+31
+0.55
+0.70
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing;
+350,483
+.
+.
+Label: Is Pain Under Control?
+Section Name: Cancer Survivorship: Pain Management
+Module Number: 7
+Question Number: 2
+Column: 287
+Type of Variable: Num
+SAS Variable Name: CSRVCTL2
+Question Prologue:
+Question:  Would you say your pain is currently under control…?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+With medication (or treatment)
+212
+40.00
+42.07
+2
+Without medication (or treatment)
+159
+30.00
+24.69
+3
+Not under control, with medication (or treatment)
+55
+10.38
+16.56
+4
+Not under control, without medication (or treatment)
+88
+16.60
+13.57
+7
+Don’t know/Not Sure
+15
+2.83
+3.10
+9
+Refused
+1
+0.19
+0.01
+BLANK
+Not asked or Missing
+Notes: Section 07.06, CHCSCNC1, is coded 2, 7, 9 or Missing and Section 07.07, CHCOCNC1,
+is coded 2, 7, 9 or Missing; or Module 07.01,
+CSRVPAIN, is coded 2, 7, 9 or Missing;
+355,628
+.
+.
+Label: Have you experienced diﬃculties with thinking or memory that is happening more often or is getting worse? Section Name: Cognitive Decline
+Module Number: 8
+Question Number: 1
+Column: 288
+Type of Variable: Num
+SAS Variable Name: CIMEMLO1
+Question Prologue:
+Question: During the past 12 months, have you experienced diﬃculties with thinking or memory that are happening more often or are getting worse?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+15,184
+20.30
+19.19
+2
+No—Go to next module
+58,382
+78.07
+79.34
+7
+Don’t know/Not sure—Go to next module
+1,006
+1.35
+1.19
+9
+Refused—Go to next module
+208
+0.28
+0.27
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 45;
+281,378
+.
+.
+Label: Are you worried about these diﬃculties with thinking or memory? Section Name: Cognitive Decline
+Module Number: 8
+Question Number: 2
+Column: 289
+Type of Variable: Num
+SAS Variable Name: CDWORRY
+Question Prologue:
+Question:  Are you worried about these diﬃculties with thinking or memory?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+8,377
+55.22
+57.30
+2
+No
+6,665
+43.94
+41.65
+7
+Don’t know/Not sure
+113
+0.74
+0.87
+9
+Refused
+14
+0.09
+0.17
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 45; or Module 08.01, CIMEMLO1, is coded 2, 7, 9, or Missing
+340,989
+.
+.
+Label: Have you discussed your diﬃculties with thinking with a health care provider? Section Name: Cognitive Decline
+Module Number: 8
+Question Number: 3
+Column: 290
+Type of Variable: Num
+SAS Variable Name: CDDISCU1
+Question Prologue:
+Question:  Have you or anyone else discussed your diﬃculties with thinking or memory with a health care provider?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+6,690
+44.12
+42.64
+2
+No
+8,391
+55.34
+56.92
+7
+Don’t know/Not Sure
+75
+0.49
+0.34
+9
+Refused
+7
+0.05
+0.11
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 45; or Module 08.01, CIMEMLO1, is coded 2, 7, 9, or Missing
+340,995
+.
+.
+Label: Given up day-to-day chores due to diﬃculties with thinking or memory
+Section Name: Cognitive Decline
+Module Number: 8
+Question Number: 4
+Column: 291
+Type of Variable: Num
+SAS Variable Name: CDHOUS1
+Question Prologue:
+Question: During the past 12 months, have your diﬃculties with thinking or memory interfered with day-to-day activities, such as managing medications, paying bills, or keeping track of appointments?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+4,945
+32.65
+36.53
+2
+No
+10,098
+66.67
+62.84
+7
+Don’t know/Not Sure
+90
+0.59
+0.57
+9
+Refused
+13
+0.09
+0.05
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 45; or Module 08.01, CIMEMLO1, is coded 2, 7, 9, or Missing
+341,012
+.
+.
+Label: Does diﬃculties with thinking or memory interfere with work or social activities Section Name: Cognitive Decline
+Module Number: 8
+Question Number: 5
+Column: 292
+Type of Variable: Num
+SAS Variable Name: CDSOCIA1
+Question Prologue:
+Question:  During the past 12 months, have your diﬃculties with thinking or memory interfered with your ability to work or volunteer?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+3,219
+21.27
+23.68
+2
+No
+11,718
+77.44
+75.33
+7
+Don’t know/Not Sure
+167
+1.10
+0.85
+9
+Refused
+27
+0.18
+0.13
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 45; or Module 08.01, CIMEMLO1, is coded 2, 7, 9, or Missing
+341,027
+.
+.
+Label: Provided regular care for family or friend Section Name: Caregiver
+Module Number: 9
+Question Number: 1
+Column: 293
+Type of Variable: Num
+SAS Variable Name: CAREGIV1
+Question Prologue:
+Question: During the past 30 days, did you provide regular care or assistance to a friend or family member who has a health problem or disability?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+37,131
+24.01
+23.40
+2
+No—Go to next module
+116,606
+75.41
+75.96
+7
+Don’t know/Not Sure—Go to next module
+387
+0.25
+0.32
+8
+Caregiving recipient died in past 30 days—Go to next module
+298
+0.19
+0.15
+9
+Refused—Go to next module
+210
+0.14
+0.16
+BLANK
+Not asked or Missing
+201,526
+.
+.
+Label: Relationship Of Person To Whom You Are Giving Care? Section Name: Caregiver
+Module Number: 9
+Question Number: 2
+Column: 294-295 Type of Variable: Num
+SAS Variable Name: CRGVREL5
+Question Prologue:
+Question:  What is their relationship to you?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Parent, stepparent, or parent-in-law
+10,748
+28.98
+32.80
+2
+Grandparent, step grandparent or grandparent-in-law
+1,392
+3.75
+6.52
+3
+Spouse or partner
+8,582
+23.14
+18.78
+4
+Child or stepchild
+3,575
+9.64
+9.87
+5
+Grandchild or step grandchild
+393
+1.06
+0.82
+6
+Sibling, stepsibling, or sibling-in-law
+2,878
+7.76
+7.05
+7
+Other relative
+1,958
+5.28
+6.27
+8
+Friend or non-relative
+7,173
+19.34
+16.62
+77
+Don’t know/Not Sure
+73
+0.20
+0.24
+99
+Refused
+313
+0.84
+1.02
+BLANK
+Not asked or Missing
+Notes: Module 09.01, CAREGIV1, is coded 2, 8,
+7, or 9
+319,073
+.
+.
+Label: What Is The Main Health Problem, Illness, Disability For Care For Person? Section Name: Caregiver
+Module Number: 9
+Question Number: 3
+Column: 296-297 Type of Variable: Num
+SAS Variable Name: CRGVPRB4 Question Prologue:
+Question:  What is the main health problem or disability that the person you care for has?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Alzheimer´s disease, dementia, or other cognitive impairment—Go to Module 09.05 CRGVNURS
+4,410
+11.92
+11.26
+2
+Heart disease, hypertension, or stroke
+3,009
+8.13
+8.68
+3
+Cancer
+2,692
+7.28
+7.19
+4
+Diabetes
+1,516
+4.10
+4.80
+5
+Injuries including broken bones or traumatic brain injury
+1,914
+5.17
+5.22
+6
+Mental illness such as depression, anxiety, or schizophrenia
+1,547
+4.18
+4.26
+7
+Developmental disorders such as autism, Down syndrome, or spina bifida
+1,460
+3.95
+4.57
+8
+Respiratory conditions such as asthma, emphysema, or chronic obstructive pulmonary disease
+1,104
+2.98
+3.05
+9
+Arthritis/rheumatism
+1,101
+2.98
+2.92
+10
+Hearing or vision loss
+847
+2.29
+2.14
+11
+Movement disorders such as Parkinson’s, spinal cord injury, multiple sclerosis or cerebral palsy
+2,390
+6.46
+6.32
+12
+Old age, infirmity, or frailty
+4,896
+13.23
+12.20
+13
+Other
+8,322
+22.50
+22.17
+77
+Don’t know/Not Sure
+680
+1.84
+1.93
+99
+Refused
+1,105
+2.99
+3.30
+BLANK
+Not asked or Missing
+Notes: Module 09.01, CAREGIV1, is coded 2, 8,
+7, or 9
+319,165
+.
+.
+Label: Does Person Being Cared For Have Alzheimer´s Disease? Section Name: Caregiver
+Module Number: 9
+Question Number: 4
+Column: 298
+Type of Variable: Num
+SAS Variable Name: CRGVALZD
+Question Prologue:
+Question:  Does the person you care for also have Alzheimer´s disease, dementia or other cognitive impairment disorder?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+4,630
+14.24
+14.48
+2
+No
+26,849
+82.59
+82.53
+7
+Don’t know/Not Sure
+731
+2.25
+2.12
+9
+Refused
+300
+0.92
+0.88
+BLANK
+Not asked or Missing
+Notes: Module 09.01, CAREGIV1, is coded 2, 8,
+7, or 9; or Module 09.03, CRGVPRB4, is coded
+1
+323,648
+.
+.
+Label: Help with Nursing or Medical Tasks Section Name: Caregiver
+Module Number: 9
+Question Number: 5
+Column: 299
+Type of Variable: Num
+SAS Variable Name: CRGVNURS
+Question Prologue:
+Question:  In the past 30 days, did you provide regular care for this person by helping with nursing or medical tasks such as injections, wound care, or tube feedings?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+6,233
+16.91
+20.03
+2
+No
+30,415
+82.52
+79.40
+7
+Don’t know/Not Sure
+65
+0.18
+0.19
+9
+Refused
+144
+0.39
+0.38
+BLANK
+Not asked or Missing
+Notes: Module 09.01, CAREGIV1, is coded 2, 8,
+7, or 9
+319,301
+.
+.
+Label: Managed personal care Section Name: Caregiver Module Number: 9
+Question Number: 6
+Column: 300
+Type of Variable: Num
+SAS Variable Name: CRGVPER2
+Question Prologue:
+Question: In the past 30 days, did you provide regular care for this person by managing personal care such as bathing, getting to the bathroom, or helping to eat?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+12,919
+35.10
+39.70
+2
+No
+23,671
+64.31
+59.75
+7
+Don’t know/Not Sure
+68
+0.18
+0.19
+9
+Refused
+151
+0.41
+0.35
+BLANK
+Not asked or Missing
+Notes: Module 09.01, CAREGIV1, is coded 2, 8,
+7, or 9
+319,349
+.
+.
+Label: Managed household tasks Section Name: Caregiver Module Number: 9
+Question Number: 7
+Column: 301
+Type of Variable: Num
+SAS Variable Name: CRGVHOU2
+Question Prologue:
+Question: In the past 30 days, did you provide regular care for this person by managing household tasks such as help with transportation, shopping, or managing money?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+29,426
+80.04
+79.92
+2
+No
+7,120
+19.37
+19.48
+7
+Don’t know/Not Sure
+61
+0.17
+0.20
+9
+Refused
+158
+0.43
+0.40
+BLANK
+Not asked or Missing
+Notes: Module 09.01, CAREGIV1, is coded 2, 8,
+7, or 9
+319,393
+.
+.
+Label: How Many Hours Do You Provide Care For Person? Section Name: Caregiver
+Module Number: 9
+Question Number: 8
+Column: 302
+Type of Variable: Num
+SAS Variable Name: CRGVHRS2
+Question Prologue:
+Question:  In an average week, how many hours do you provide regular care or assistance? Would you say…
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Less than 20 hours per week (19 hours or less)
+24,735
+67.41
+63.96
+2
+Less than 40 hours per week (more than 19 hours, but less than 40 hours)
+4,866
+13.26
+15.11
+3
+40 hours or more per week
+6,150
+16.76
+18.16
+7
+Don’t know/Not sure
+635
+1.73
+1.81
+9
+Refused
+309
+0.84
+0.97
+BLANK
+Not asked or Missing
+Notes: Module 09.01, CAREGIV1, is coded 2, 8,
+7, or 9
+319,463
+.
+.
+Label: How Long Provided Care For Person. Section Name: Caregiver
+Module Number: 9
+Question Number: 9
+Column: 303
+Type of Variable: Num
+SAS Variable Name: CRGVLNG2
+Question Prologue:
+Question:  For how long have you provided regular care to this person?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Within the past 30 days (anytime less than 30 days ago)
+4,572
+12.49
+12.42
+2
+Within the past 2 years (more than 30 days but less than 2 years ago)
+13,373
+36.52
+36.64
+3
+Within the past 5 years (more than 2 years but less than 5 years ago)
+7,194
+19.65
+19.16
+4
+5 years or more
+10,346
+28.26
+28.60
+7
+Don’t know/Not sure
+705
+1.93
+1.92
+9
+Refused
+425
+1.16
+1.27
+BLANK
+Not asked or Missing
+Notes: Module 09.01, CAREGIV1, is coded 2, 8,
+7, or 9
+319,543
+.
+.
+Label: Interval Since Last Smoked Section Name: Tobacco Cessation Module Number: 10
+Question Number: 1
+Column: 304-305 Type of Variable: Num
+SAS Variable Name: LASTSMK2
+Question Prologue:
+Question:  How long has it been since you last smoked a cigarette, even one or two puﬀs?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Within the past month (less than 1 month ago)—Go to next module
+882
+2.30
+2.86
+2
+Within the past 3 months (1 month but less than 3 months ago)—Go to next module
+789
+2.06
+2.60
+3
+Within the past 6 months (3 months but less than 6 months ago)—Go to next module
+764
+2.00
+2.73
+4
+Within the past year (6 months but less than 1 year ago)—Go to next module
+1,210
+3.16
+4.18
+5
+Within the past 5 years (1 year but less than 5 years ago)—Go to next module
+5,050
+13.19
+17.06
+6
+Within the past 10 years (5 years but less than 10 years ago)—Go to next module
+3,821
+9.98
+11.36
+7
+10 years or more—Go to next module
+25,268
+65.99
+57.57
+8
+Never smoked regularly—Go to next module
+177
+0.46
+0.60
+77
+Don’t know/Not sure—Go to next module
+294
+0.77
+0.93
+99
+Refused—Go to next module
+37
+0.10
+0.13
+BLANK
+Not asked or Missing
+Notes: Section 11.01, SMOKE100, is coded 2, 7, 9, or Missing; or Section 11.02, SMOKDAY2,
+is coded 1, 2, 7, 9, or Missing;
+317,866
+.
+.
+Label: Stopped Smoking in past 12 months Section Name: Tobacco Cessation
+Module Number: 10
+Question Number: 2
+Column: 306
+Type of Variable: Num
+SAS Variable Name: STOPSMK2
+Question Prologue:
+Question: During the past 12 months, have you stopped smoking for one day or longer because you were trying to quit smoking?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+6,607
+50.73
+52.95
+2
+No
+6,359
+48.83
+46.52
+7
+Don’t know/Not Sure
+41
+0.31
+0.45
+9
+Refused
+16
+0.12
+0.08
+BLANK
+Not asked or Missing
+Notes: Section 11.01, SMOKE100, is coded 2, 7, 9, or Missing; or Section 11.02, SMOKDAY2,
+is coded 3, 7, 9, or Missing; or Module 10.01, LASTSMK2 is not missing
+343,135
+.
+.
+Label: Do you usually smoke menthol cigarettes? Section Name: Other Tobacco Use
+Module Number: 11
+Question Number: 1
+Column: 307
+Type of Variable: Num
+SAS Variable Name: MENTCIGS
+Question Prologue:
+Question:  Currently, when you smoke cigarettes, do you usually smoke menthol cigarettes?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+2,808
+35.84
+38.53
+2
+No
+5,005
+63.89
+61.15
+7
+Don’t know/Not Sure
+16
+0.20
+0.29
+9
+Refused
+5
+0.06
+0.03
+BLANK
+Not asked or Missing
+Notes: Section 11.02, SMOKDAY2, is coded 3, 7, 9 or Missing;
+348,324
+.
+.
+Label: Do you usually use menthol e-cigarettes? Section Name: Other Tobacco Use
+Module Number: 11
+Question Number: 2
+Column: 308
+Type of Variable: Num
+SAS Variable Name: MENTECIG
+Question Prologue:
+Question:  Currently, when you use e-cigarettes, do you usually use menthol e-cigarettes?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+1,250
+27.81
+25.01
+2
+No
+3,157
+70.25
+73.05
+7
+Don’t know/Not Sure
+74
+1.65
+1.76
+9
+Refused
+13
+0.29
+0.17
+BLANK
+Not asked or Missing
+Notes: Section 11.04, ECIGNOW2, is coded 1, 4, 7, 9 or Missing
+351,664
+.
+.
+Label: Have you heard of heated tobacco products? Section Name: Other Tobacco Use
+Module Number: 11
+Question Number: 3
+Column: 309
+Type of Variable: Num
+SAS Variable Name: HEATTBCO Question Prologue:
+Question:  Before today, have you heard of heated tobacco products?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+8,952
+11.71
+11.25
+2
+No
+67,054
+87.71
+88.24
+7
+Don’t know/Not Sure
+325
+0.43
+0.37
+9
+Refused
+121
+0.16
+0.14
+BLANK
+Not asked or Missing
+279,706
+.
+.
+Label: Any Firearms in Home Section Name: Firearm Safety Module Number: 12
+Question Number: 1
+Column: 310
+Type of Variable: Num
+SAS Variable Name: FIREARM5
+Question Prologue:
+Question:  Are any ﬁrearms now kept in or around your home?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+17,896
+41.55
+38.96
+2
+No—Go to Next Module
+21,793
+50.60
+53.48
+7
+Don’t know/Not Sure—Go to Next Module
+232
+0.54
+0.62
+9
+Refused—Go to Next Module
+3,146
+7.30
+6.94
+BLANK
+Missing
+313,091
+.
+.
+Label: Any Firearms Loaded Section Name: Firearm Safety Module Number: 12
+Question Number: 2
+Column: 311
+Type of Variable: Num
+SAS Variable Name: GUNLOAD
+Question Prologue:
+Question:  Are any of these ﬁrearms now loaded?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+5,595
+31.30
+37.17
+2
+No—Go to Next Module
+11,749
+65.72
+59.14
+7
+Don’t know/Not sure—Go to Next Module
+428
+2.39
+2.97
+9
+Refused—Go to Next Module
+105
+0.59
+0.72
+BLANK
+Not asked or Missing
+Notes: Module 12.01, FIREARM5, is coded 2, 7,
+9, or Missing
+338,281
+.
+.
+Label: Any Loaded Firearms Also Unlocked Section Name: Firearm Safety
+Module Number: 12
+Question Number: 3
+Column: 312
+Type of Variable: Num
+SAS Variable Name: LOADULK2
+Question Prologue:
+Question:  Are any of these loaded ﬁrearms also unlocked?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+3,117
+55.74
+48.81
+2
+No
+2,422
+43.31
+49.99
+7
+Don’t know/Not sure
+23
+0.41
+0.63
+9
+Refused
+30
+0.54
+0.57
+BLANK
+Not asked or Missing
+Notes: Module 12.01, FIREARM5, is coded 2, 7, 9, or Missing; or Module 12.02, GUNLOAD, is coded 2, 7, 9, or Missing
+350,566
+.
+.
+Label: Told check blood pressure at home
+Section Name: Home/ Self-measured Blood Pressure Module Number: 14
+Question Number: 1
+Column: 513
+Type of Variable: Num
+SAS Variable Name: HOMBPCHK Question Prologue:
+Question: Has your doctor nurse or other health professional recommended you check your blood pressure outside of the oﬃce or at home?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+32,778
+37.35
+33.37
+2
+No
+54,508
+62.11
+66.24
+7
+Don’t know/Not Sure
+361
+0.41
+0.28
+9
+Refused
+108
+0.12
+0.11
+BLANK
+Not asked or Missing
+268,403
+.
+.
+Label: Regularly check blood pressure at home Section Name: Home/ Self-measured Blood Pressure Module Number: 14
+Question Number: 2
+Column: 514
+Type of Variable: Num
+SAS Variable Name: HOMRGCHK
+Question Prologue:
+Question:  Do you regularly check your blood pressure outside of your healthcare professional’s oﬃce or at home?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+28,459
+32.44
+31.48
+2
+No—Go to Next Module
+58,921
+67.17
+68.19
+7
+Don’t know/Not Sure—Go to Next Module
+238
+0.27
+0.25
+9
+Refused—Go to Next Module
+102
+0.12
+0.08
+BLANK
+Not asked or Missing
+268,438
+.
+.
+Label: Where do you get blood pressure taken Section Name: Home/ Self-measured Blood Pressure Module Number: 14
+Question Number: 3
+Column: 515
+Type of Variable: Num
+SAS Variable Name: WHEREBP Question Prologue:
+Question:  Do you take it mostly at home or on a machine at a pharmacy, grocery or similar location?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+At home
+26,074
+91.63
+88.01
+2
+On a machine at a pharmacy, grocery or similar location
+2,033
+7.14
+10.25
+3
+Do not check it
+129
+0.45
+0.58
+7
+Don’t know/Not Sure
+172
+0.60
+1.02
+9
+Refused
+47
+0.17
+0.15
+BLANK
+Not asked or Missing
+Notes: Module 14.02, HOMRGCHK, is coded 2, 7,
+9 or Missing
+327,703
+.
+.
+Label: How do you share your blood pressure numbers Section Name: Home/ Self-measured Blood Pressure Module Number: 14
+Question Number: 4
+Column: 516
+Type of Variable: Num
+SAS Variable Name: SHAREBP Question Prologue:
+Question:  How do you share your blood pressure numbers that you collected with your health professional? Is it mostly by telephone, other methods such as emails, internet portal or fax, or in person?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Telephone
+1,632
+5.74
+5.45
+2
+Other methods such as email, internet portal, or fax
+4,391
+15.44
+14.91
+3
+In person
+18,178
+63.92
+62.83
+4
+Do not share information
+3,905
+13.73
+15.14
+7
+Don’t know/Not Sure
+260
+0.91
+1.42
+9
+Refused
+73
+0.26
+0.25
+BLANK
+Not asked or Missing
+Notes: Module 14.02, HOMRGCHK, is coded 2, 7,
+9 or Missing
+327,719
+.
+.
+Label: Watching Sodium or Salt Intake
+Section Name: Sodium or Salt-Related Behavior
+Module Number: 15
+Question Number: 1
+Column: 517
+Type of Variable: Num
+SAS Variable Name: WTCHSALT
+Question Prologue:
+Question:  Are you currently watching or reducing your sodium or salt intake?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+4,981
+49.02
+42.30
+2
+No
+5,093
+50.12
+57.16
+7
+Don’t know/Not Sure
+81
+0.80
+0.52
+9
+Refused
+6
+0.06
+0.02
+BLANK
+Not asked or Missing
+345,997
+.
+.
+Label: Doctor Advised Reduced Sodium/Salt Intake Section Name: Sodium or Salt-Related Behavior Module Number: 15
+Question Number: 2
+Column: 518
+Type of Variable: Num
+SAS Variable Name: DRADVISE
+Question Prologue:
+Question:  Has a doctor or other health professional ever advised you to reduce sodium or salt intake?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+2,606
+25.67
+21.32
+2
+No
+7,463
+73.53
+78.09
+7
+Don’t know/Not Sure
+76
+0.75
+0.55
+9
+Refused
+5
+0.05
+0.04
+BLANK
+Not asked or Missing
+346,008
+.
+.
+Label: Sexual orientation
+Section Name: Sexual Orientation
+Module Number: 16
+Question Number: 1
+Column: 519
+Type of Variable: Num
+SAS Variable Name: SOMALE
+Question Prologue:
+Question:  Which of the following best represents how you think of yourself?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Gay
+773
+2.26
+2.43
+2
+Straight, that is, not gay
+31,044
+90.77
+89.99
+3
+Bisexual
+825
+2.41
+2.90
+4
+Something else
+584
+1.71
+1.85
+7
+I don´t know the answer
+305
+0.89
+1.05
+9
+Refused
+668
+1.95
+1.78
+BLANK
+Not asked or Missing
+Notes: respondent sex, SEXVAR, is coded 2;
+321,959
+.
+.
+Label: Sexual orientation
+Section Name: Sexual Orientation
+Module Number: 16
+Question Number: 2
+Column: 520
+Type of Variable: Num
+SAS Variable Name: SOFEMALE
+Question Prologue:
+Question:  Which of the following best represents how you think of yourself?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Lesbian or Gay
+637
+1.68
+1.97
+2
+Straight, that is, not gay
+33,385
+88.11
+84.52
+3
+Bisexual
+1,495
+3.95
+6.12
+4
+Something else
+834
+2.20
+3.13
+7
+I don´t know the answer
+562
+1.48
+1.69
+9
+Refused
+979
+2.58
+2.57
+BLANK
+Not asked or Missing
+Notes: respondent sex, SEXVAR, is coded 1;
+318,266
+.
+.
+Label: During the past 30 days, on how many days did you use marijuana or cannabis? Section Name: Marijuana Use
+Module Number: 17
+Question Number: 1
+Column: 521-522 Type of Variable: Num
+SAS Variable Name: MARIJAN1
+Question Prologue:
+Question:
+During the past 30 days, on how many days did you use marijuana or cannabis?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 30
+Number of Days
+8,985
+14.51
+16.32
+88
+None—Go to next module
+52,376
+84.58
+82.89
+77
+Don’t know/Not Sure—Go to next module
+144
+0.23
+0.20
+99
+Refused—Go to next module
+417
+0.67
+0.59
+BLANK
+Not asked or Missing
+294,236
+.
+.
+Label: Did you smoke marijuana or cannabis? Section Name: Marijuana Use
+Module Number: 17
+Question Number: 2
+Column: 523
+Type of Variable: Num
+SAS Variable Name: MARJSMOK
+Question Prologue:
+Question:  During the past 30 days, did you smoke it (for example, in a joint, bong, pipe, or blunt)?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+6,266
+69.79
+72.61
+2
+No
+2,696
+30.03
+27.15
+7
+Don’t know/Not sure
+6
+0.07
+0.15
+9
+Refused
+10
+0.11
+0.09
+BLANK
+Not asked or Missing
+Notes: Module 17.01, MARIJAN1, is coded 77, 88, 99 or Missing
+347,180
+.
+.
+Label: Did you eat marijuana or cannabis? Section Name: Marijuana Use
+Module Number: 17
+Question Number: 3
+Column: 524
+Type of Variable: Num
+SAS Variable Name: MARJEAT
+Question Prologue:
+Question:  Did you eat it or drink it (for example, in brownies, cakes, cookies, or candy, or in tea, cola, or alcohol)?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+4,294
+47.85
+46.78
+2
+No
+4,659
+51.92
+53.07
+7
+Don’t know/Not sure
+11
+0.12
+0.06
+9
+Refused
+9
+0.10
+0.08
+BLANK
+Not asked or Missing
+Notes: Module 17.01, MARIJAN1, is coded 77, 88, 99 or Missing
+347,185
+.
+.
+Label: Did you vape marijuana or cannabis? Section Name: Marijuana Use
+Module Number: 17
+Question Number: 4
+Column: 525
+Type of Variable: Num
+SAS Variable Name: MARJVAPE
+Question Prologue:
+Question:  Did you vaporize it (for example, in an e-cigarette-like vaporizer or another vaporizing device)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+2,343
+26.14
+32.14
+2
+No
+6,600
+73.63
+67.63
+7
+Don’t know/Not sure
+11
+0.12
+0.14
+9
+Refused
+10
+0.11
+0.09
+BLANK
+Not asked or Missing
+Notes: Module 17.01, MARIJAN1, is coded 77, 88, 99 or Missing
+347,194
+.
+.
+Label: Did you dab marijuana or cannabis? Section Name: Marijuana Use
+Module Number: 17
+Question Number: 5
+Column: 526
+Type of Variable: Num
+SAS Variable Name: MARJDAB Question Prologue:
+Question:  Did you dab it (for example, using a dabbing rig, knife, or dab pen)?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+745
+8.31
+11.38
+2
+No
+8,166
+91.14
+88.23
+7
+Don’t know/Not sure
+42
+0.47
+0.36
+9
+Refused
+7
+0.08
+0.04
+BLANK
+Not asked or Missing
+Notes: Module 17.01, MARIJAN1, is coded 77, 88, 99 or Missing
+347,198
+.
+.
+Label: Did you use marijuana or cannabis some other way? Section Name: Marijuana Use
+Module Number: 17
+Question Number: 6
+Column: 527
+Type of Variable: Num
+SAS Variable Name: MARJOTHR
+Question Prologue:
+Question:  Did you use it in some other way?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+687
+7.67
+6.18
+2
+No
+8,222
+91.80
+93.39
+7
+Don’t know/Not sure
+35
+0.39
+0.38
+9
+Refused
+12
+0.13
+0.05
+BLANK
+Not asked or Missing
+Notes: Module 17.01, MARIJAN1, is coded 77, 88, 99 or Missing
+347,202
+.
+.
+Label: During the past 30 days, how did you primarily use marijuana? Section Name: Marijuana Use
+Module Number: 17
+Question Number: 7
+Column: 528
+Type of Variable: Num
+SAS Variable Name: USEMRJN4
+Question Prologue:
+Question: During the past 30 days, which one of the following ways did you use marijuana the most often? Did you usually…  [Please select one. Did you…]
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Smoke it (for example, in a joint, bong, pipe, or blunt)
+2,061
+53.84
+55.16
+2
+Eat it or drink it (for example, in brownies, cakes, cookies, or candy, or in tea, cola, or alcohol)
+801
+20.92
+16.79
+3
+Vaporize it (for example, in an e-cigarette-like vaporizer or another vaporizing device)
+745
+19.46
+22.74
+4
+Dab it (for example, using a dabbing rig, knife, or dab pen)
+142
+3.71
+4.00
+5
+Use it some other way
+40
+1.04
+0.67
+7
+Don’t know/Not Sure
+29
+0.76
+0.38
+9
+Refused
+10
+0.26
+0.27
+BLANK
+Not asked or Missing
+Notes: Module 17.01, MARIJAN1, is coded 77, 88, 99 or Missing; or if there is only one yes response for questisons M17.02 (MARJSMOK), M17.03 (MARJEAT), M17.04 (MARJVAPE), M17.05 (MARJDAB), M17.06(MARJOTHR);
+352,330
+.
+.
+Label: Live With Anyone Depressed, Mentally Ill, Or Suicidal? Section Name: Adverse Childhood Experiences
+Module Number: 18
+Question Number: 1
+Column: 529
+Type of Variable: Num
+SAS Variable Name: ACEDEPRS
+Question Prologue:
+Question:  Did you live with anyone who was depressed, mentally ill, or suicidal?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+9,995
+20.57
+23.56
+2
+No
+37,554
+77.29
+74.19
+7
+Don’t know/Not Sure
+412
+0.85
+0.86
+9
+Refused
+629
+1.29
+1.39
+BLANK
+Not asked or Missing
+307,568
+.
+.
+Label: Live With a Problem Drinker/Alcoholic? Section Name: Adverse Childhood Experiences Module Number: 18
+Question Number: 2
+Column: 530
+Type of Variable: Num
+SAS Variable Name: ACEDRINK
+Question Prologue:
+Question:  Did you live with anyone who was a problem drinker or alcoholic?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+12,348
+25.45
+26.19
+2
+No
+35,505
+73.18
+72.34
+7
+Don’t know/Not Sure
+136
+0.28
+0.26
+9
+Refused
+527
+1.09
+1.22
+BLANK
+Not asked or Missing
+307,642
+.
+.
+Label: Live With Anyone Who Used Illegal Drugs or Abused Prescriptions? Section Name: Adverse Childhood Experiences
+Module Number: 18
+Question Number: 3
+Column: 531
+Type of Variable: Num
+SAS Variable Name: ACEDRUGS
+Question Prologue:
+Question:  Did you live with anyone who used illegal street drugs or who abused prescription medications?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+5,463
+11.26
+14.07
+2
+No
+42,296
+87.20
+84.30
+7
+Don’t know/Not Sure
+252
+0.52
+0.54
+9
+Refused
+494
+1.02
+1.09
+BLANK
+Not asked or Missing
+307,653
+.
+.
+Label: Live With Anyone Who Served Time in Prison or Jail? Section Name: Adverse Childhood Experiences
+Module Number: 18
+Question Number: 4
+Column: 532
+Type of Variable: Num
+SAS Variable Name: ACEPRISN
+Question Prologue:
+Question: Did you live with anyone who served time or was sentenced to serve time in a prison, jail, or other correctional facility?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+3,909
+8.06
+10.91
+2
+No
+43,973
+90.69
+87.66
+7
+Don’t know/Not Sure
+126
+0.26
+0.35
+9
+Refused
+478
+0.99
+1.08
+BLANK
+Not asked or Missing
+307,672
+.
+.
+Label: Were Your Parents Divorced/Separated? Section Name: Adverse Childhood Experiences Module Number: 18
+Question Number: 5
+Column: 533
+Type of Variable: Num
+SAS Variable Name: ACEDIVRC
+Question Prologue:
+Question:  Were your parents separated or divorced?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+12,675
+26.15
+30.94
+2
+No
+34,338
+70.85
+65.30
+7
+Don’t know/Not Sure
+221
+0.46
+0.54
+8
+Parents not married
+713
+1.47
+2.09
+9
+Refused
+521
+1.07
+1.13
+BLANK
+Not asked or Missing
+307,690
+.
+.
+Label: How Often Did Your Parents Beat Each Other Up? Section Name: Adverse Childhood Experiences
+Module Number: 18
+Question Number: 6
+Column: 534
+Type of Variable: Num
+SAS Variable Name: ACEPUNCH
+Question Prologue:
+Question:  How often did your parents or adults in your home ever slap, hit, kick, punch or beat each other up? Was it—
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never
+38,842
+80.20
+77.46
+2
+Once
+1,957
+4.04
+4.45
+3
+More than once
+6,290
+12.99
+14.98
+7
+Don’t know/Not Sure
+565
+1.17
+1.32
+9
+Refused
+780
+1.61
+1.80
+BLANK
+Not asked or Missing
+307,724
+.
+.
+Label: How Often Did A Parent Physically Hurt You In Any Way? Section Name: Adverse Childhood Experiences
+Module Number: 18
+Question Number: 7
+Column: 535
+Type of Variable: Num
+SAS Variable Name: ACEHURT1
+Question Prologue:
+Question: Not including spanking, (before age 18), how often did a parent or adult in your home ever hit, beat, kick, or physically hurt you in any way? Was it—
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never
+34,693
+71.70
+69.11
+2
+Once
+3,213
+6.64
+6.85
+3
+More than once
+9,358
+19.34
+21.47
+7
+Don’t know/Not Sure
+259
+0.54
+0.55
+9
+Refused
+864
+1.79
+2.02
+BLANK
+Not asked or Missing
+307,771
+.
+.
+Label: How Often Did A Parent Swear At You? Section Name: Adverse Childhood Experiences Module Number: 18
+Question Number: 8
+Column: 536
+Type of Variable: Num
+SAS Variable Name: ACESWEAR
+Question Prologue:
+Question:  How often did a parent or adult in your home ever swear at you, insult you, or put you down? Was it—
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never
+30,105
+62.26
+58.30
+2
+Once
+2,465
+5.10
+5.62
+3
+More than once
+14,558
+30.11
+33.45
+7
+Don’t know/Not Sure
+405
+0.84
+0.79
+9
+Refused
+820
+1.70
+1.85
+BLANK
+Not asked or Missing
+307,805
+.
+.
+Label: How Often Did Anyone Ever Touch You Sexually? Section Name: Adverse Childhood Experiences
+Module Number: 18
+Question Number: 9
+Column: 537
+Type of Variable: Num
+SAS Variable Name: ACETOUCH
+Question Prologue:
+Question:  How often did anyone at least 5 years older than you or an adult, ever touch you sexually? Was it—
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never
+41,291
+85.47
+84.73
+2
+Once
+2,031
+4.20
+4.26
+3
+More than once
+3,794
+7.85
+8.27
+7
+Don’t know/Not Sure
+157
+0.32
+0.30
+9
+Refused
+1,038
+2.15
+2.44
+BLANK
+Not asked or Missing
+307,847
+.
+.
+Label: How Often Did Anyone Make You Touch Them Sexually? Section Name: Adverse Childhood Experiences
+Module Number: 18
+Question Number: 10
+Column: 538
+Type of Variable: Num
+SAS Variable Name: ACETTHEM
+Question Prologue:
+Question:  How often did anyone at least 5 years older than you or an adult, try to make you touch them sexually? Was it
+—
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never
+42,787
+88.62
+87.56
+2
+Once
+1,578
+3.27
+3.45
+3
+More than once
+2,756
+5.71
+6.28
+7
+Don’t know/Not Sure
+161
+0.33
+0.36
+9
+Refused
+999
+2.07
+2.35
+BLANK
+Not asked or Missing
+307,877
+.
+.
+Label: How Often Did Anyone Ever Force You to Have Sex? Section Name: Adverse Childhood Experiences
+Module Number: 18
+Question Number: 11
+Column: 539
+Type of Variable: Num
+SAS Variable Name: ACEHVSEX
+Question Prologue:
+Question:  How often did anyone at least 5 years older than you or an adult, force you to have sex? Was it—
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never
+44,659
+92.60
+91.63
+2
+Once
+838
+1.74
+2.02
+3
+More than once
+1,625
+3.37
+3.82
+7
+Don’t know/Not Sure
+127
+0.26
+0.26
+9
+Refused
+981
+2.03
+2.28
+BLANK
+Not asked or Missing
+307,928
+.
+.
+Label: Did an adult make you feel safe and protected Section Name: Adverse Childhood Experiences Module Number: 18
+Question Number: 12
+Column: 540
+Type of Variable: Num
+SAS Variable Name: ACEADSAF
+Question Prologue:
+Question:  For how much of your childhood was there an adult in your household who made you feel safe and protected?
+Would you say never, a little of the time, some of the time, most of the time, or all of the time?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never
+1,734
+3.60
+4.12
+2
+A little of the time
+1,351
+2.81
+3.24
+3
+Some of the time
+2,798
+5.81
+6.49
+4
+Most of the time
+8,011
+16.63
+17.67
+5
+All of the time
+33,533
+69.63
+66.91
+7
+Don’t know/Not sure
+152
+0.32
+0.33
+9
+Refused
+580
+1.20
+1.25
+BLANK
+Not asked or Missing
+307,999
+.
+.
+Label: Did an adult make sure basic needs were met Section Name: Adverse Childhood Experiences Module Number: 18
+Question Number: 13
+Column: 541
+Type of Variable: Num
+SAS Variable Name: ACEADNED
+Question Prologue:
+Question: For how much of your childhood was there an adult in your household who tried hard to make sure your basic needs were met? Would you say never, a little of the time, some of the time, most of the time, or all of the time?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Never
+675
+1.40
+1.81
+2
+A little of the time
+784
+1.63
+1.77
+3
+Some of the time
+1,541
+3.20
+3.72
+4
+Most of the time
+5,539
+11.51
+12.16
+5
+All of the time
+38,965
+80.98
+79.15
+7
+Don’t know/Not sure
+106
+0.22
+0.26
+9
+Refused
+504
+1.05
+1.13
+BLANK
+Not asked or Missing
+308,044
+.
+.
+Label: Have you had sexual intercourse? Section Name: Family Planning
+Module Number: 19
+Question Number: 1
+Column: 542
+Type of Variable: Num
+SAS Variable Name: HADSEX
+Question Prologue:
+Question:  In the past 12 months, did you have sexual intercourse?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+12,191
+72.02
+72.12
+2
+No—Go to next module
+3,853
+22.76
+22.78
+7
+Don’t know/Not Sure—Go to next module
+40
+0.24
+0.29
+9
+Refused—Go to next module
+843
+4.98
+4.81
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is greater than 49; or Section 08.16, PREGNANT, is coded 1; or SEXVAR is coded 1;
+339,231
+.
+.
+Label: Did you do anything to keep from getting pregnant? Section Name: Family Planning
+Module Number: 19
+Question Number: 2
+Column: 543
+Type of Variable: Num
+SAS Variable Name: PFPPRVN4
+Question Prologue:
+Question: The last time you had sexual intercourse, did you or your partner do anything to keep you from getting pregnant?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+9,432
+77.71
+77.85
+2
+No—Go to Module 19.04 NOBCUSE9
+2,586
+21.31
+20.95
+7
+Don’t know/Not Sure—Go to next module
+30
+0.25
+0.25
+9
+Refused—Go to next module
+89
+0.73
+0.96
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is greater than 49; or Section 08.16, PREGNANT, is coded 1; or SEXVAR is coded 1; or Module 19.01, HADSEX, is coded 2, 7, 9 or Missing;
+344,021
+.
+.
+Label: What did you do to keep you from getting pregnant? Section Name: Family Planning
+Module Number: 19
+Question Number: 3
+Column: 544-545 Type of Variable: Num
+SAS Variable Name: TYPCNT10
+Question Prologue:
+Question:  The last time you had sexual intercourse, what did you or your partner do to keep you from getting pregnant?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Female sterilization (Tubal ligation, Essure, or Adiana)—Go to next module
+1,532
+16.28
+14.92
+2
+Male sterilization (vasectomy)—Go to next module
+1,364
+14.49
+12.18
+3
+Contraceptive implant (Implanon, Nexplanon)—Go to next module
+324
+3.44
+3.21
+4
+Intrauterine device or IUD (Mirena, Liletta, Skyla, Kyleena, Levonorgestrel IUD, ParaGard, copper IUD)—Go to next module
+1,702
+18.09
+17.03
+5
+Shots (Depo-Provera)—Go to next module
+132
+1.40
+1.77
+6
+Prescription birth control pills, Contraceptive Ring (NuvaRing, ElyRyng, Annovera), Contraceptive patch (Ortho Evra, Xulane, Twirla, Zafemy)—Go to next module
+1,319
+14.02
+14.43
+7
+Over the counter birth control pills (Opill)—Go to next module
+181
+1.92
+1.48
+8
+Condoms (male or female)—Go to next module
+1,411
+14.99
+18.66
+9
+Diaphragm, vaginal gel (Phexxi), cervical cap, sponge, foam, jelly, film, or cream—Go to next module
+55
+0.58
+0.58
+10
+Had sex at a time when less likely to get pregnant (rhythm method, natural family planning, apps for contraception)—Go to next module
+176
+1.87
+1.91
+11
+Withdrawal or pulling out—Go to next module
+587
+6.24
+6.79
+12
+Emergency contraception or the morning after pill (such as Plan B or ella)—Go to next module
+78
+0.83
+0.87
+13
+Other method—Go to next module
+357
+3.79
+3.78
+77
+Don’t know/Not sure—Go to next module
+49
+0.52
+0.57
+99
+Refused—Go to next module
+144
+1.53
+1.83
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is greater than 49; or Section 08.16, PREGNANT, is coded 1; or SEXVAR is coded 1; or Module 19.01, HADSEX, is coded 2, 7, 9 or Missing; or
+Module 19.02, PFPPRVN4, is coded 2, 7, 9, or Missing;
+346,747
+.
+.
+Label: What was main reason for not doing anything to keep you from getting pregnant? Section Name: Family Planning
+Module Number: 19
+Question Number: 4
+Column: 546-547 Type of Variable: Num
+SAS Variable Name: NOBCUSE9 Question Prologue:
+Question: What was your main reason for not doing anything to prevent pregnancy the last time you had sexual intercourse?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+You didn´t think you were going to have sex/no regular partner
+63
+2.45
+1.73
+2
+You just didn´t think about it
+123
+4.79
+4.45
+3
+You wanted a pregnancy
+617
+24.04
+24.24
+4
+You didn´t care if you got pregnant
+149
+5.80
+6.09
+5
+You or your partner didn´t want to use birth control (side effects, don´t like birth control)
+30
+1.17
+1.02
+6
+You had trouble getting or paying for birth control
+21
+0.82
+1.00
+8
+Didn´t think you or your partner could get pregnant (infertile or too old)
+455
+17.72
+17.03
+9
+You were using withdrawal or ´pulling out´
+25
+0.97
+1.19
+10
+You had your tubes tied (sterilization)
+297
+11.57
+11.63
+11
+Your partner had a vasectomy (sterilization)
+71
+2.77
+2.08
+12
+You were breast-feeding or you just had a baby
+28
+1.09
+1.19
+14
+Other reasons
+577
+22.48
+24.03
+77
+Don’t know/Not sure
+65
+2.53
+2.79
+99
+Refused
+46
+1.79
+1.53
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is greater than 49; or Section 08.16, PREGNANT, is coded 1; or SEXVAR is coded 1; or Module 19.01, HADSEX, is coded 2, 7, 9 or Missing; or Module 19.03, TYPCNT10, is not missing; or Module 19.02, PFPPRVN4, is coded 7, 9, or Missing;
+353,591
+.
+.
+Label: Have you ever had an H.P.V. vaccination? Section Name: HPV - Vaccination
+Module Number: 20
+Question Number: 1
+Column: 548
+Type of Variable: Num
+SAS Variable Name: HPVADVC4
+Question Prologue:
+Question:  Have you ever had an H.P.V. vaccination?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+3,600
+30.67
+31.21
+2
+No—Go to Next Module
+6,502
+55.40
+54.27
+3
+Doctor refused when asked—Go to Next Module
+1
+0.01
+0.03
+7
+Don’t know/Not Sure—Go to Next Module
+1,608
+13.70
+14.17
+9
+Refused—Go to Next Module
+25
+0.21
+0.32
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is greater than 49;
+344,422
+.
+.
+Label: How many HPV shots did you receive? Section Name: HPV - Vaccination
+Module Number: 20
+Question Number: 2
+Column: 549-550 Type of Variable: Num
+SAS Variable Name: HPVADSHT
+Question Prologue:
+Question:  How many HPV shots did you receive?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 2
+Number of shots
+980
+38.95
+42.91
+3
+All shots
+965
+38.35
+34.42
+4
+1
+0.04
+0.02
+77
+Don’t know/Not Sure
+566
+22.50
+22.54
+99
+Refused
+4
+0.16
+0.11
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE is greater than 49; or Module 20.01, HPVADVC4, is coded 2, 3, 7,
+9 or Missing
+353,642
+.
+.
+Label: Have you ever had the shingles or zoster vaccine? Section Name: Shingles Vaccination
+Module Number: 21
+Question Number: 1
+Column: 551
+Type of Variable: Num
+SAS Variable Name: SHINGLE2
+Question Prologue:
+Question:  Have you ever had the shingles or zoster vaccine?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+9,122
+55.43
+48.03
+2
+No
+7,052
+42.85
+50.13
+7
+Don’t know/Not Sure
+268
+1.63
+1.74
+9
+Refused
+16
+0.10
+0.11
+BLANK
+Not asked or Missing
+Notes: Section 08.01, AGE, is less than 50;
+339,700
+.
+.
+Label: Received at least one COVID-19 vaccination Section Name: COVID Vaccination
+Module Number: 22
+Question Number: 1
+Column: 552
+Type of Variable: Num
+SAS Variable Name: COVIDVA1
+Question Prologue:
+Question:  Have you received at least one dose of a  COVID-19 vaccination?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+16,462
+83.10
+77.80
+2
+No—Go to Next Module
+3,256
+16.44
+21.82
+7
+Don’t know/Not sure—Go to Next Module
+48
+0.24
+0.18
+9
+Refused—Go to Next Module
+45
+0.23
+0.21
+BLANK
+Not asked or Missing
+336,347
+.
+.
+Label: Month/Year of most recent COVID-19 vaccination Section Name: COVID Vaccination
+Module Number: 22
+Question Number: 2
+Column: 553-558 Type of Variable: Num
+SAS Variable Name: COVIDWHN
+Question Prologue:
+Question:  During what month and year did you receive your most recent COVID-19 vaccine?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+12019
+1
+0.01
+0.00
+12020
+47
+0.29
+0.33
+12021
+203
+1.24
+1.38
+12022
+195
+1.19
+1.43
+12023
+120
+0.73
+0.87
+12024
+142
+0.86
+0.85
+12025
+220
+1.34
+1.08
+12026
+4
+0.02
+0.04
+22019
+7
+0.04
+0.05
+22020
+65
+0.40
+0.39
+22021
+183
+1.11
+1.21
+22022
+143
+0.87
+1.00
+22023
+84
+0.51
+0.56
+22024
+93
+0.57
+0.66
+22025
+169
+1.03
+0.88
+32019
+15
+0.09
+0.10
+32020
+95
+0.58
+0.55
+32021
+286
+1.74
+2.11
+32022
+208
+1.27
+1.56
+32023
+141
+0.86
+0.98
+32024
+149
+0.91
+1.00
+32025
+141
+0.86
+0.60
+42019
+9
+0.05
+0.08
+42020
+107
+0.65
+0.68
+42021
+249
+1.52
+1.94
+42022
+144
+0.88
+0.97
+42023
+99
+0.60
+0.63
+42024
+86
+0.52
+0.44
+42025
+102
+0.62
+0.43
+Label: Month/Year of most recent COVID-19 vaccination Section Name: COVID Vaccination
+Module Number: 22
+Question Number: 2
+Column: 553-558 Type of Variable: Num
+SAS Variable Name: COVIDWHN
+Question Prologue:
+Question:  During what month and year did you receive your most recent COVID-19 vaccine?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+52019
+6
+0.04
+0.07
+52020
+106
+0.65
+0.72
+52021
+300
+1.83
+2.41
+52022
+158
+0.96
+1.31
+52023
+95
+0.58
+0.75
+52024
+86
+0.52
+0.62
+52025
+65
+0.40
+0.34
+62019
+8
+0.05
+0.05
+62020
+109
+0.66
+0.86
+62021
+210
+1.28
+1.67
+62022
+168
+1.02
+1.34
+62023
+152
+0.93
+1.08
+62024
+121
+0.74
+0.75
+62025
+53
+0.32
+0.21
+72019
+5
+0.03
+0.03
+72020
+63
+0.38
+0.54
+72021
+133
+0.81
+1.05
+72022
+104
+0.63
+0.88
+72023
+88
+0.54
+0.60
+72024
+71
+0.43
+0.39
+72025
+34
+0.21
+0.14
+82019
+3
+0.02
+0.02
+82020
+76
+0.46
+0.56
+82021
+147
+0.89
+1.33
+82022
+126
+0.77
+1.03
+82023
+112
+0.68
+0.88
+82024
+172
+1.05
+1.10
+82025
+54
+0.33
+0.24
+92019
+4
+0.02
+0.01
+Label: Month/Year of most recent COVID-19 vaccination Section Name: COVID Vaccination
+Module Number: 22
+Question Number: 2
+Column: 553-558 Type of Variable: Num
+SAS Variable Name: COVIDWHN
+Question Prologue:
+Question:  During what month and year did you receive your most recent COVID-19 vaccine?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+92020
+76
+0.46
+0.62
+92021
+170
+1.03
+1.31
+92022
+135
+0.82
+0.94
+92023
+177
+1.08
+1.09
+92024
+760
+4.63
+3.56
+92025
+328
+2.00
+1.43
+102019
+5
+0.03
+0.03
+102020
+83
+0.51
+0.51
+102021
+163
+0.99
+1.12
+102022
+198
+1.21
+1.30
+102023
+312
+1.90
+1.83
+102024
+1,473
+8.96
+6.59
+102025
+380
+2.31
+1.77
+112019
+2
+0.01
+0.01
+112020
+70
+0.43
+0.52
+112021
+162
+0.99
+1.23
+112022
+122
+0.74
+0.92
+112023
+214
+1.30
+1.25
+112024
+739
+4.50
+3.41
+112025
+138
+0.84
+0.69
+122019
+6
+0.04
+0.03
+122020
+70
+0.43
+0.49
+122021
+155
+0.94
+1.10
+122022
+108
+0.66
+0.78
+122023
+144
+0.88
+0.89
+122024
+260
+1.58
+1.46
+122025
+43
+0.26
+0.18
+772019
+3
+0.02
+0.02
+Label: Month/Year of most recent COVID-19 vaccination Section Name: COVID Vaccination
+Module Number: 22
+Question Number: 2
+Column: 553-558 Type of Variable: Num
+SAS Variable Name: COVIDWHN
+Question Prologue:
+Question:  During what month and year did you receive your most recent COVID-19 vaccine?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+772020 -
+77202
+Unknown month and known year
+337
+2.05
+2.20
+772021
+358
+2.18
+2.25
+772022
+323
+1.97
+1.88
+772023
+322
+1.96
+1.66
+772024
+319
+1.94
+1.46
+772025
+29
+0.18
+0.17
+777777
+Don’t know/Not sure
+1,842
+11.21
+11.22
+999999
+Refused
+69
+0.42
+0.29
+BLANK
+Not asked or Missing
+Notes: Module 22.01, COVIDVA1, is coded 2, 7,
+9, or Missing
+339,727
+.
+.
+Label: Satisfaction with life
+Section Name: Social Determinants
+Module Number: 23
+Question Number: 1
+Column: 559
+Type of Variable: Num
+SAS Variable Name: LSATISFY
+Question Prologue:
+Question:  In general, how satisﬁed are you with your life? Are you..
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Very satisfied
+46,041
+42.43
+41.76
+2
+Satisfied
+54,993
+50.68
+50.86
+3
+Dissatisfied
+5,069
+4.67
+4.97
+4
+Very dissatisfied
+1,403
+1.29
+1.39
+7
+Don’t know/Not sure
+703
+0.65
+0.72
+9
+Refused
+305
+0.28
+0.31
+BLANK
+Not asked or Missing
+247,644
+.
+.
+Label: How often get emotional support needed Section Name: Social Determinants
+Module Number: 23
+Question Number: 2
+Column: 560
+Type of Variable: Num
+SAS Variable Name: EMTSUPRT
+Question Prologue:
+Question:  How often do you get the social and emotional support you need? ? Is that…
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Always
+50,954
+47.01
+46.54
+2
+Usually
+32,276
+29.78
+28.70
+3
+Sometimes
+14,484
+13.36
+14.04
+4
+Rarely
+5,061
+4.67
+5.22
+5
+Never
+4,219
+3.89
+4.25
+7
+Don’t know/Not sure
+1,058
+0.98
+0.97
+9
+Refused
+336
+0.31
+0.28
+BLANK
+Not asked or Missing
+247,770
+.
+.
+Label: How often do you feel lonely? Section Name: Social Determinants Module Number: 23
+Question Number: 3
+Column: 561
+Type of Variable: Num
+SAS Variable Name: SDLONELY
+Question Prologue:
+Question:  How often do you feel lonely?  Is it…
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Always
+2,981
+2.75
+3.10
+2
+Usually
+4,160
+3.84
+4.45
+3
+Sometimes
+25,028
+23.11
+23.98
+4
+Rarely
+35,346
+32.64
+30.44
+5
+Never
+40,252
+37.17
+37.52
+7
+Don’t know/Not sure
+318
+0.29
+0.33
+9
+Refused
+198
+0.18
+0.18
+BLANK
+Not asked or Missing
+247,875
+.
+.
+Label: Have you lost employment or had hours reduced? Section Name: Social Determinants
+Module Number: 23
+Question Number: 4
+Column: 562
+Type of Variable: Num
+SAS Variable Name: SDHEMPLY
+Question Prologue:
+Question:  In the past 12 months have you lost employment or had hours reduced?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+10,020
+9.26
+11.43
+2
+No
+97,332
+89.96
+87.55
+7
+Don’t know/Not Sure
+377
+0.35
+0.34
+9
+Refused
+464
+0.43
+0.68
+BLANK
+Not asked or Missing
+247,965
+.
+.
+Label: During the past 12 months have you received food stamps
+Section Name: Social Determinants
+Module Number: 23
+Question Number: 5
+Column: 563
+Type of Variable: Num
+SAS Variable Name: FOODSTMP
+Question Prologue:
+Question: During the past 12 months, have you received food stamps, also called SNAP, the Supplemental Nutrition Assistance Program on an EBT card?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+11,417
+10.56
+12.17
+2
+No
+96,405
+89.18
+87.50
+7
+Don’t know/Not Sure
+164
+0.15
+0.22
+9
+Refused
+117
+0.11
+0.11
+BLANK
+Not asked or Missing
+248,055
+.
+.
+Label: How often did the food that you bought not last, and you didn’t have money to get more? Section Name: Social Determinants
+Module Number: 23
+Question Number: 6
+Column: 564
+Type of Variable: Num
+SAS Variable Name: SDHFOOD1
+Question Prologue:
+Question: During the past 12 months how often did the food that you bought not last, and you didn’t have money to get more? Was that…
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Always
+2,479
+2.30
+2.40
+2
+Usually
+2,198
+2.04
+2.21
+3
+Sometimes
+8,319
+7.71
+9.06
+4
+Rarely
+10,155
+9.41
+10.07
+5
+Never
+84,365
+78.15
+75.84
+7
+Don’t know/Not Sure
+298
+0.28
+0.27
+9
+Refused
+133
+0.12
+0.14
+BLANK
+Not asked or Missing
+248,211
+.
+.
+Label: Were you not able to pay your bills? Section Name: Social Determinants Module Number: 23
+Question Number: 7
+Column: 565
+Type of Variable: Num
+SAS Variable Name: SDHBILLS Question Prologue:
+Question:  During the last 12 months, was there a time when you were not able to pay your mortgage, rent or utility bills?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+9,582
+8.89
+10.87
+2
+No
+97,872
+90.77
+88.66
+7
+Don’t know/Not Sure
+217
+0.20
+0.25
+9
+Refused
+159
+0.15
+0.23
+BLANK
+Not asked or Missing
+248,328
+.
+.
+Label: Were you not able to pay utility bills or threatened to lose service? Section Name: Social Determinants
+Module Number: 23
+Question Number: 8
+Column: 566
+Type of Variable: Num
+SAS Variable Name: SDHUTILS
+Question Prologue:
+Question: During the last 12 months was there a time when an electric, gas, oil, or water company threatened to shut oﬀ services?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+6,692
+6.21
+7.81
+2
+No
+100,742
+93.51
+91.83
+7
+Don’t know/Not Sure
+180
+0.17
+0.22
+9
+Refused
+121
+0.11
+0.13
+BLANK
+Not asked or Missing
+248,423
+.
+.
+Label: Has a lack of reliable transportation kept you from appointments, meetings, work, or getting things needed Section Name: Social Determinants
+Module Number: 23
+Question Number: 9
+Column: 567
+Type of Variable: Num
+SAS Variable Name: SDHTRNSP
+Question Prologue:
+Question: During the past 12 months has a lack of reliable transportation kept you from medical appointments, meetings, work, or from getting things needed for daily living?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+7,314
+6.80
+7.64
+2
+No
+100,090
+93.01
+92.18
+7
+Don’t know/Not Sure
+149
+0.14
+0.11
+9
+Refused
+59
+0.05
+0.06
+BLANK
+Not asked or Missing
+248,546
+.
+.
+Label: Neighborhood Safe From Crime Section Name: Social Determinants Module Number: 23
+Question Number: 10
+Column: 568
+Type of Variable: Num
+SAS Variable Name: HOWSAFE1
+Question Prologue:
+Question:  How safe from crime do you consider your neighborhood to be? Would you say…
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Extremely safe
+45,997
+42.81
+39.23
+2
+Safe
+56,567
+52.65
+55.00
+3
+Unsafe
+3,588
+3.34
+4.23
+4
+Extremely unsafe
+674
+0.63
+0.82
+7
+Don’t know/Not Sure
+504
+0.47
+0.62
+9
+Refused
+117
+0.11
+0.11
+BLANK
+Not asked or Missing
+248,711
+.
+.
+Label: Sex of child
+Section Name: Random Child Selection
+Module Number: 24
+Question Number: 2
+Column: 575
+Type of Variable: Num
+SAS Variable Name: RCSBORG1 Question Prologue:
+Question:  Is the child a boy or a girl?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Boy
+14,254
+51.89
+51.76
+2
+Girl
+13,216
+48.11
+48.24
+BLANK
+Not asked or Missing
+Notes: Section 08.14, CHILDREN, is coded 0, 88, 99, or Missing; or CHILDAGE > 215 months
+328,688
+.
+.
+Label: Relationship to child
+Section Name: Random Child Selection
+Module Number: 24
+Question Number: 5
+Column: 608
+Type of Variable: Num
+SAS Variable Name: RCSRLTN2
+Question Prologue:
+Question:  How are you related to the child? Are you a--
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Parent (include biologic, step, or adoptive parent)
+21,782
+75.82
+76.27
+2
+Grandparent
+2,587
+9.01
+6.69
+3
+Foster parent or guardian
+422
+1.47
+1.20
+4
+Sibling (include biologic, step, and adoptive sibling)
+1,690
+5.88
+8.09
+5
+Other relative
+860
+2.99
+3.30
+6
+Not related in any way
+470
+1.64
+1.51
+7
+Don’t know/Not sure
+32
+0.11
+0.23
+9
+Refused
+884
+3.08
+2.70
+BLANK
+Not asked or Missing
+Notes: Section 08.14, CHILDREN, is coded 0, 88, 99, or Missing; or CHILDAGE > 215 months
+327,431
+.
+.
+Label: Hlth pro ever said child has asthma Section Name: Childhood Asthma Prevalence Module Number: 25
+Question Number: 1
+Column: 609
+Type of Variable: Num
+SAS Variable Name: CASTHDX2
+Question Prologue:
+Question:  Has a doctor, nurse or other health professional EVER said that the child has asthma?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+2,943
+10.25
+9.21
+2
+No—Go to next module
+24,319
+84.70
+85.95
+7
+Don’t know/Not Sure—Go to next module
+464
+1.62
+1.73
+9
+Refused—Go to next module
+986
+3.43
+3.11
+BLANK
+Not asked or Missing
+Notes: Section 08.14, CHILDREN, is coded 0, 88, 99, or Missing
+327,446
+.
+.
+Label: Child still have asthma?
+Section Name: Childhood Asthma Prevalence
+Module Number: 25
+Question Number: 2
+Column: 610
+Type of Variable: Num
+SAS Variable Name: CASTHNO2
+Question Prologue:
+Question:  Does the child still have asthma?
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+2,064
+70.18
+69.31
+2
+No
+817
+27.78
+28.69
+7
+Don’t know/Not Sure
+58
+1.97
+1.94
+9
+Refused
+2
+0.07
+0.06
+BLANK
+Not asked or Missing
+Notes: Section 08.14, CHILDREN, is coded 0, 88, 99, or Missing; or Module 25.01,
+CASTHDX2, is coded 2, 7, 9, or Missing
+353,217
+.
+.
+Label: Questionnaire Version Identiﬁer Section Name: Questionnaire Version Module Number: 1
+Question Number: 1
+Column: 613-614 Type of Variable: Num
+SAS Variable Name: QSTVER
+Question Prologue:
+Question: Questionnaire Version Identiﬁer
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+10
+Landline single questionnaire
+47,226
+13.26
+7.04
+11
+Landline multiple questionnaire version 1
+8,128
+2.28
+1.07
+12
+Landline multiple questionnaire version 2
+7,493
+2.10
+0.87
+13
+Landline multiple questionnaire version 3
+2,663
+0.75
+0.48
+20
+Cell Phone single questionnaire
+205,948
+57.82
+70.21
+21
+Cell Phone multiple questionnaire version 1
+38,670
+10.86
+9.00
+22
+Cell Phone multiple questionnaire version 2
+36,475
+10.24
+7.92
+23
+Cell Phone multiple questionnaire version 3
+9,555
+2.68
+3.41
+Label: Language identiﬁer
+Section Name: Questionnaire Language
+Module Number: 1
+Question Number: 1
+Column: 615-616 Type of Variable: Num
+SAS Variable Name: QSTLANG
+Question Prologue:
+Question: Language identiﬁer
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+English
+340,477
+95.60
+92.83
+2
+Spanish
+15,681
+4.40
+7.17
+Label: Metropolitan Status Section Name: Urban Rural Module Number: 1
+Question Number: 2
+Column: 1402
+Type of Variable: Num
+SAS Variable Name: _METSTAT
+Question Prologue:
+Question: Metropolitan Status
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Metropolitan counties (_URBNRRL = 1,2,3,4)
+251,124
+71.71
+84.50
+2
+Nonmetropolitan counties (_URBNRRL = 5,6)
+99,067
+28.29
+15.50
+BLANK
+Not defined or Missing
+5,967
+.
+.
+Label: Urban/Rural Status Section Name: Urban Rural Module Number: 1
+Question Number: 3
+Column: 1403
+Type of Variable: Num
+SAS Variable Name: _URBSTAT Question Prologue:
+Question: Urban/Rural Status
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Urban counties (_URBNRRL = 1,2,3,4,5)
+303,591
+86.69
+93.59
+2
+Rural counties (_URBNRRL = 6)
+46,600
+13.31
+6.41
+BLANK
+Not defined or Missing
+5,967
+.
+.
+Label: Metropolitan Status Code Section Name: Weighting Variables Module Number: 1
+Question Number: 2
+Column: 1409
+Type of Variable: Num
+SAS Variable Name: MSCODE
+Question Prologue:
+Question: Metropolitan Status Code
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+In the center city of an MSA
+29,044
+45.07
+53.95
+3
+Inside a suburban county of the MSA
+11,876
+18.43
+24.86
+5
+Not in an MSA
+23,516
+36.50
+21.19
+BLANK
+GU, PR, VI, or cell phone
+291,722
+.
+.
+Label: Sample Design Stratiﬁcation Variable Section Name: Weighting Variables Module Number: 1
+Question Number: 3
+Column: 1410-1415 Type of Variable: Num
+SAS Variable Name: _STSTR
+Question Prologue:
+Question:  Sample Design Stratiﬁcation Variable  (Prior to 2011:  _STSTR is a ﬁve digit number that combines the values
+for _STATE (ﬁrst two characters), _GEOSTR (third and fourth character), and _DENSTR2 (ﬁnal character).)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+Notes: Floating Decimal Point. Due to the nature of the data or the size of the table for display, this information is not printed for this report
+356,158
+100.00
+100.00
+Label: Stratum weight
+Section Name: Weighting Variables Module Number: 1
+Question Number: 4
+Column: 1416-1425 Type of Variable: Num
+SAS Variable Name: _STRWT
+Question Prologue:
+Question: Stratum weight (Number of records in a stratum (NRECSTR) divided by the number of records selected (NRECSEL).)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+Notes: Floating Decimal Point. Due to the nature of the data or the size of the table for display, this information is not printed for this report
+356,158
+100.00
+100.00
+Label: Raw weighting factor used in raking Section Name: Weighting Variables Module Number: 1
+Question Number: 7
+Column: 1446-1455 Type of Variable: Num
+SAS Variable Name: _RAWRAKE
+Question Prologue:
+Question:  Raw weighting factor used in raking  (Number of adults in the household (NUMADULT, maximum of 5) divided by the imputed number of phones (_IMPNPH, maximum of 3).)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+Notes: Floating Decimal Point. Due to the nature of the data or the size of the table for display, this information is not printed for this report
+356,158
+100.00
+100.00
+Label: Design weight use in raking Section Name: Weighting Variables Module Number: 1
+Question Number: 8
+Column: 1456-1465 Type of Variable: Num
+SAS Variable Name: _WT2RAKE
+Question Prologue:
+Question:  Design weight used in raking  (Stratum weight (_STRWT) multiplied by the raw weighting factor (_RAWRAKE).)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+Notes: Floating Decimal Point. Due to the nature of the data or the size of the table for display, this information is not printed for this report
+356,158
+100.00
+100.00
+Label: Imputed race/ethnicity value Section Name: Weighting Variables Module Number: 1
+Question Number: 12
+Column: 1471-1472 Type of Variable: Num
+SAS Variable Name: _IMPRACE
+Question Prologue:
+Question: Imputed race/ethnicity value (This value is the reported race/ethnicity or an imputed race/ethnicity, if the respondent refused to give a race/ethnicity. The value of the imputed race/ethnicity will be the most common race/ethnicity response for that region of the state)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+White, Non-Hispanic
+265,196
+74.46
+60.65
+2
+Black, Non-Hispanic
+26,308
+7.39
+12.35
+3
+Asian, Non-Hispanic
+10,075
+2.83
+4.80
+4
+American Indian/Alaskan Native, Non-Hispanic
+5,193
+1.46
+1.14
+5
+Hispanic
+35,296
+9.91
+16.75
+6
+Other race, Non-Hispanic
+14,090
+3.96
+4.32
+Label: Child Hispanic, Latino/a, or Spanish origin calculated variable Section Name: Child Demographic Variables
+Module Number: 1
+Question Number: 01
+Column: 1482
+Type of Variable: Num
+SAS Variable Name: _CHISPNC
+Question Prologue:
+Question:  Child Hispanic, Latino/a, or Spanish origin calculated variable
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Child of Hispanic, Latino/a, or Spanish origin
+6,063
+3.84
+6.07
+2
+Child not of Hispanic, Latino/a, or Spanish origin
+21,345
+13.53
+15.44
+9
+Don’t know/Not Sure/Refused/Missing
+130,359
+82.63
+78.50
+BLANK
+Not asked or Missing
+198,391
+.
+.
+Label: Child Non-Hispanic Race including Multiracial Section Name: Child Demographic Variables Module Number: 1
+Question Number: 04
+Column: 1539-1540 Type of Variable: Num
+SAS Variable Name: _CRACE1
+Question Prologue:
+Question:  Child multiracial race categorization
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+White only
+19,180
+66.05
+64.05
+2
+Black or African American only
+2,830
+9.75
+13.08
+3
+American Indian or Alaskan Native only
+847
+2.92
+1.49
+4
+Asian Only
+1,092
+3.76
+5.39
+5
+Native Hawaiian or other Pacific Islander only
+425
+1.46
+0.52
+6
+Other race only
+691
+2.38
+3.16
+7
+Multiracial
+2,047
+7.05
+5.92
+77
+Don’t know/Not sure
+482
+1.66
+1.61
+99
+Refused
+1,446
+4.98
+4.78
+BLANK
+Missing
+327,118
+.
+.
+Label: Four level child age
+Section Name: Child Weighting Variables Module Number: 1
+Question Number: 04
+Column: 1567
+Type of Variable: Num
+SAS Variable Name: CAGEG
+Question Prologue:
+Question:  Four level child age
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+0 months to < 5 years of age Notes: 0 LE CHILDAGE LT 60
+5,446
+22.72
+25.51
+2
+5 to < 10 years of age Notes: 60 LE CHILDAGE LT 120
+5,616
+23.42
+23.61
+3
+10 to < 15 years of age Notes: 120 LE CHILDAGE LT 180
+7,100
+29.61
+28.65
+4
+15 to < 18 years of age Notes: 180 LE CHILDAGE LT 216
+5,813
+24.25
+22.24
+BLANK
+Not asked or Missing
+332,183
+.
+.
+Label: Final child weight: Land-line and Cell-Phone data
+Section Name: Child Weighting Variables Module Number: 1
+Question Number: 5
+Column: 1583-1592 Type of Variable: Num
+SAS Variable Name: _CLLCPWT
+Question Prologue:
+Question:  Final child weight: Land-line and Cell-Phone data  (Raking derived weight)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+Notes: Floating Decimal Point. Due to the nature of the data or the size of the table for display, this information is not printed for this report
+356,158
+100.00
+100.00
+Label: Dual Phone Use Categories Section Name: Weighting Variables Module Number: 1
+Question Number: 2
+Column: 1680
+Type of Variable: Num
+SAS Variable Name: _DUALUSE
+Question Prologue:
+Question:  Dual Phone Use Categories
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Landline frame with a cell phone
+56,425
+15.84
+7.39
+2
+Cell phone frame with a landline
+45,980
+12.91
+15.24
+9
+No Dual Phone Use
+253,753
+71.25
+77.36
+Label: Dual Phone Use Correction Factor Section Name: Weighting Variables Module Number: 1
+Question Number: 3
+Column: 1681-1690 Type of Variable: Num
+SAS Variable Name: _DUALCOR
+Question Prologue:
+Question:  Dual phone use correction factor
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+Notes: Due to the nature of the data or the size of the table for display, this information is not printed for this report
+356,158
+100.00
+100.00
+Label: Truncated design weight used in adult combined land line and cell phone raking Section Name: Weighting Variables
+Module Number: 1
+Question Number: 4
+Column: 1691-1700 Type of Variable: Num
+SAS Variable Name: _LLCPWT2
+Question Prologue:
+Question:  Truncated design weight used in adult combined land line and cell phone raking
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+Notes: Floating Decimal Point. Due to the nature of the data or the size of the table for display, this information is not printed for this report
+356,158
+100.00
+100.00
+Label: Final weight: Land-line and cell-phone data
+Section Name: Weighting Variables Module Number: 1
+Question Number: 21
+Column: 1749-1758 Type of Variable: Num
+SAS Variable Name: _LLCPWT
+Question Prologue:
+Question:  Final weight assigned to each  respondent: Land-line and cell-phone data
+(Raking derived weight)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+HIDDEN
+Data not displayed
+356,158
+100.00
+100.00
+Label: Adults with good or better health Section Name: Calculated Variables Module Number: 1
+Question Number: 1
+Column: 1897
+Type of Variable: Num
+SAS Variable Name: _RFHLTH
+Question Prologue:
+Question:  Adults with good or better health
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Good or Better Health
+Notes: GENHLTH = 1 or 2 or 3
+284,233
+79.81
+80.32
+2
+Fair or Poor Health Notes: GENHLTH = 4 or 5
+70,961
+19.92
+19.41
+9
+Don’t know/Not Sure Or Refused/Missing Notes: GENHLTH = 7 or 9 or Missing
+964
+0.27
+0.26
+Label: Computed Physical Health Status Section Name: Calculated Variables Module Number: 2
+Question Number: 1
+Column: 1898
+Type of Variable: Num
+SAS Variable Name: _PHYS14D
+Question Prologue:
+Question:  3 level not good physical health status: 0 days, 1-13 days, 14-30 days
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Zero days when physical health not good
+207,881
+58.37
+59.19
+2
+1-13 days when physical health not good
+88,844
+24.95
+25.20
+3
+14+ days when physical health not good
+51,070
+14.34
+13.09
+9
+Don’t know/Refused/Missing
+8,363
+2.35
+2.52
+Label: Computed Mental Health Status Section Name: Calculated Variables Module Number: 2
+Question Number: 2
+Column: 1899
+Type of Variable: Num
+SAS Variable Name: _MENT14D
+Question Prologue:
+Question:  3 level not good mental health status: 0 days, 1-13 days, 14-30 days
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Zero days when mental health not good
+208,060
+58.42
+54.56
+2
+1-13 days when mental health not good
+91,402
+25.66
+27.58
+3
+14+ days when mental health not good
+50,212
+14.10
+15.85
+9
+Don’t know/Refused/Missing
+6,484
+1.82
+2.02
+Label: Have any health insurance Section Name: Calculated Variables Module Number: 3
+Question Number: 1
+Column: 1900
+Type of Variable: Num
+SAS Variable Name: _HLTHPL2
+Question Prologue:
+Question:  Adults who had some form of health insurance
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Have some form of insurance
+Notes: PRIMINS2=1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+321,738
+90.34
+86.39
+2
+Do not have some form of health insurance Notes: PRIMINS2=88
+18,958
+5.32
+7.99
+9
+Don´t know, refused or missing insurance response
+Notes: PRIMINS2=77, 99, or Missing
+15,462
+4.34
+5.62
+Label: Respondents aged 18-64 with health insurance Section Name: Calculated Variables
+Module Number: 3
+Question Number: 2
+Column: 1901
+Type of Variable: Num
+SAS Variable Name: _HCVU654
+Question Prologue:
+Question:  Respondents aged 18-64 who have any form of health insurance
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Have some form of health insurance
+Notes: 18 <= AGE <=64 and PRIMINS2=1, 2, 3,
+4, 5, 6, 7, 8, 9, 10
+181,680
+51.01
+62.08
+2
+Do not have any form of health insurance Notes: 18 <= AGE <= 64 and PRIMINS2=88
+17,866
+5.02
+7.69
+9
+Don’t know/Not Sure, Refused or Missing Notes: 18 <= AGE <= 64 and PRIMINS2=77, 99,
+or Missing or AGE => 65
+156,612
+43.97
+30.23
+Label: Leisure Time Physical Activity Calculated Variable
+Section Name: Calculated Variables Module Number: 4
+Question Number: 1
+Column: 1902
+Type of Variable: Num
+SAS Variable Name: _TOTINDA
+Question Prologue:
+Question:  Adults who reported doing physical activity or exercise during the past 30 days other than their regular job
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Had physical activity or exercise Notes: EXERANY2 = 1
+272,901
+76.62
+77.29
+2
+No physical activity or exercise in last 30 days
+Notes: EXERANY2 = 2
+82,283
+23.10
+22.46
+9
+Don’t know/Refused/Missing
+Notes: EXERANY2 = 7 or 9 or Missing
+974
+0.27
+0.25
+Label: High Blood Pressure Calculated Variable
+Section Name: Calculated Variables Module Number: 5
+Question Number: 1
+Column: 1903
+Type of Variable: Num
+SAS Variable Name: _RFHYPE6
+Question Prologue:
+Question:  Adults who have been told they have high blood pressure by a doctor, nurse, or other health professional
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+No
+Notes: BPHIGH6 = 2 or 3 or 4
+204,854
+57.52
+63.93
+2
+Yes
+Notes: BPHIGH6 = 1
+147,056
+41.29
+34.67
+9
+Don’t know/Not Sure/Refused/Missing Notes: BPHIGH6 = 7 or 9 or Missing
+4,248
+1.19
+1.40
+Label: Cholesterol Checked Calculated Variable
+Section Name: Calculated Variables Module Number: 6
+Question Number: 1
+Column: 1904
+Type of Variable: Num
+SAS Variable Name: _CHOLCH3
+Question Prologue:
+Question:  Cholesterol check within past ﬁve years
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Had cholesterol checked in past 5 years Notes: CHOLCHK3 = 2 or 3 or 4 or 5 or 6
+303,674
+85.26
+81.85
+2
+Did not have cholesterol checked in past 5 years
+Notes: CHOLCHK3 = 8
+10,521
+2.95
+3.23
+3
+Have never had cholesterol checked Notes: CHOLCHK3 = 1
+18,912
+5.31
+7.25
+9
+Don’t know/Not Sure Or Refused/Missing Notes: CHOLCHK3 = 7 or 9 or Missing
+23,051
+6.47
+7.67
+Label: High Cholesterol Calculated Variable Section Name: Calculated Variables Module Number: 6
+Question Number: 2
+Column: 1905
+Type of Variable: Num
+SAS Variable Name: _RFCHOL3
+Question Prologue:
+Question: Adults who have had their cholesterol checked and have been told by a doctor, nurse, or other health professional that it was high
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+No
+Notes: CHOLCHK3 = 2,3,4,5,6 or 8 and TOLDHI3
+= 2
+176,467
+56.16
+60.78
+2
+Yes
+Notes: CHOLCHK3 = 2,3,4,5,6 or 8 and TOLDHI3
+= 1
+134,859
+42.92
+38.36
+9
+Don’t know/Not Sure Or Refused/Missing Notes: CHOLCHK3 = 2,3,4,5,6 or 8 and TOLDHI3
+= 7 or 9 or Missing
+2,869
+0.91
+0.86
+BLANK
+Missing
+Notes: CHOLCHK3 = 1 or 7 or 9 or Missing
+41,963
+.
+.
+Label: Ever had CHD or MI
+Section Name: Calculated Variables Module Number: 7
+Question Number: 1
+Column: 1906
+Type of Variable: Num
+SAS Variable Name: _MICHD
+Question Prologue:
+Question:  Respondents that have ever reported having coronary heart disease (CHD) or myocardial infarction (MI)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Reported having MI or CHD Notes: CVDINFR4=1 OR CVDCRHD4=1
+31,687
+9.00
+6.75
+2
+Did not report having MI or CHD Notes: CVDINFR4=2 AND CVDCRHD4=2
+320,458
+91.00
+93.25
+BLANK
+Not asked or Missing
+Notes: CVDINFR4=7, 9 or Missing OR CVDCRHD4=7, 9, or Missing
+4,013
+.
+.
+Label: Lifetime Asthma Calculated Variable Section Name: Calculated Variables Module Number: 7
+Question Number: 2
+Column: 1907
+Type of Variable: Num
+SAS Variable Name: _LTASTH1
+Question Prologue:
+Question:  Adults who have ever been told they have asthma
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+No
+Notes: ASTHMA3 = 2
+298,883
+83.92
+83.71
+2
+Yes
+Notes: ASTHMA3 = 1
+56,011
+15.73
+15.95
+9
+Don’t know/Not Sure Or Refused/Missing Notes: ASTHMA3 = 7 or 9 or Missing
+1,264
+0.35
+0.34
+Label: Current Asthma Calculated Variable Section Name: Calculated Variables Module Number: 7
+Question Number: 3
+Column: 1908
+Type of Variable: Num
+SAS Variable Name: _CASTHM1
+Question Prologue:
+Question:  Adults who have been told they currently have asthma
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+No
+Notes: ASTHMA3 = 2 or ASTHMA3 = 1 and ASTHNOW
+= 2
+315,562
+88.60
+88.97
+2
+Yes
+Notes: ASTHMA3 = 1 and ASTHNOW = 1
+37,657
+10.57
+10.20
+9
+Don’t know/Not Sure Or Refused/Missing
+Notes: ASTHMA3 = 7 or 9 or Missing or ASTHNOW
+= 7 or 9 or Missing
+2,939
+0.83
+0.83
+Label: Computed Asthma Status Section Name: Calculated Variables Module Number: 7
+Question Number: 4
+Column: 1909
+Type of Variable: Num
+SAS Variable Name: _ASTHMS1
+Question Prologue:
+Question: Computed asthma status
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Current
+Notes: ASTHMA3 = 1 and ASTHNOW = 1
+37,657
+10.57
+10.20
+2
+Former
+Notes: ASTHMA3 = 1 and ASTHNOW = 2
+16,679
+4.68
+5.26
+3
+Never
+Notes: ASTHMA3 = 2
+298,883
+83.92
+83.71
+9
+Don’t know/Not Sure Or Refused/Missing
+Notes: ASTHMA3 = 7 or 9 or Missing or ASTHNOW
+= 7 or 9 or Missing
+2,939
+0.83
+0.83
+Label: Respondents diagnosed with arthritis Section Name: Calculated Variables
+Module Number: 7
+Question Number: 5
+Column: 1910
+Type of Variable: Num
+SAS Variable Name: _DRDXAR2
+Question Prologue:
+Question:  Respondents who have had a doctor diagnose them as having some form of arthritis
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Diagnosed with arthritis Notes: HAVARTH4=1
+121,857
+34.42
+26.59
+2
+Not diagnosed with arthritis Notes: HAVARTH4=2
+232,184
+65.58
+73.41
+BLANK
+Don´t know/Not Sure/Refused/Missing Notes: HAVARTH4=7,9, or missing
+2,117
+.
+.
+Label: Calculated non-Hispanic Race including multiracial Section Name: Calculated Race Variables
+Module Number: 8
+Question Number: 3
+Column: 1967-1968 Type of Variable: Num
+SAS Variable Name: _MRACE1
+Question Prologue:
+Question:  Calculated multiracial race categorization
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+White only
+Notes: MRACASC1 = 10
+279,521
+78.49
+69.28
+2
+Black or African American only Notes: MRACASC1 = 20
+29,963
+8.41
+13.88
+3
+American Indian or Alaskan Native only Notes: MRACASC1 = 30
+6,973
+1.96
+1.88
+4
+Asian Only
+Notes: MRACASC1 = 40,41,42,43,44,45,46,47
+10,325
+2.90
+4.93
+5
+Native Hawaiian or other Pacific Islander only
+Notes: MRACASC1 = 50,51,52,53,54
+2,896
+0.81
+0.50
+6
+Other race only Notes: MRACASC1 = 60
+6,876
+1.93
+3.00
+7
+Multiracial
+Notes: MRACASC1 >= 100
+9,681
+2.72
+3.17
+77
+Don’t know/Not sure Notes: MRACASC1 = 77
+4,067
+1.14
+1.78
+99
+Refused
+Notes: MRACASC1 = 99
+5,835
+1.64
+1.58
+BLANK
+Missing
+Notes: MRACASC1 = Missing
+21
+.
+.
+Label: Hispanic, Latino/a, or Spanish origin calculated variable Section Name: Calculated Race Variables
+Module Number: 8
+Question Number: 5
+Column: 1971
+Type of Variable: Num
+SAS Variable Name: _HISPANC
+Question Prologue:
+Question:  Hispanic, Latino/a, or Spanish origin calculated variable
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Hispanic, Latino/a, or Spanish origin
+35,081
+9.85
+16.60
+2
+Not of Hispanic, Latino/a, or Spanish origin
+316,277
+88.80
+81.78
+9
+Don´t Know, Refused or Missing
+4,800
+1.35
+1.62
+Label: Computed Race-Ethnicity grouping Section Name: Calculated Race Variables Module Number: 8
+Question Number: 6
+Column: 1972
+Type of Variable: Num
+SAS Variable Name: _RACE
+Question Prologue:
+Question: Race/ethnicity categories
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+White only, non-Hispanic
+Notes: _HISPANC = 2 and _MRACE1 = 10
+258,095
+72.47
+58.79
+2
+Black only, non-Hispanic
+Notes: _HISPANC = 2 and _MRACE1 = 20
+26,043
+7.31
+12.21
+3
+American Indian or Alaskan Native only, Non-Hispanic
+Notes: _HISPANC = 2 and _MRACE1 = 30
+5,071
+1.42
+1.08
+4
+Asian only, non-Hispanic
+Notes: _HISPANC = 2 and _MRACE1 = 40,41,42,43,44,45,46,47
+9,930
+2.79
+4.74
+5
+Native Hawaiian or other Pacific Islander only, Non-Hispanic
+Notes: _HISPANC = 2 and _MRACE1 = 50,51,52,53,54
+2,247
+0.63
+0.30
+6
+Other race only, non-Hispanic
+Notes: _HISPANC = 2 and _MRACE1 = 60
+2,637
+0.74
+1.00
+7
+Multiracial, non-Hispanic
+Notes: _HISPANC = 2 and _MRACE1 = 77
+8,729
+2.45
+2.79
+8
+Hispanic
+Notes: _HISPANC = 1
+35,081
+9.85
+16.60
+9
+Don’t know/Not sure/Refused
+Notes: _HISPANC = 7 or 9 or _MRACE1 = 77 or
+99 and _HISPANC = 2
+8,322
+2.34
+2.50
+BLANK
+Missing
+Notes: _HISPANC = Missing or _MRACE1 = Missing
+3
+.
+.
+Label: Create Computed Non-Hispanic Whites/All Others Race Categories Race/Ethnic Group Codes Used In Post-Stratiﬁcation Variable
+Section Name: Calculated Race Variables Module Number: 8
+Question Number: 7
+Column: 1973
+Type of Variable: Num
+SAS Variable Name: _RACEG21
+Question Prologue:
+Question: White non-Hispanic race group
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Non-Hispanic White Notes: _RACE = 1
+258,095
+72.47
+58.79
+2
+Non-White or Hispanic
+Notes: _RACE = 2 or 3 or 4 or 5 or 6 or 7 or
+8
+89,738
+25.20
+38.71
+9
+Don’t know/Not sure/Refused Notes: _RACE = 9
+8,322
+2.34
+2.50
+BLANK
+Missing
+3
+.
+.
+Label: Computed Five level race/ethnicity category. Section Name: Calculated Race Variables
+Module Number: 8
+Question Number: 8
+Column: 1974
+Type of Variable: Num
+SAS Variable Name: _RACEGR3
+Question Prologue:
+Question: Five-level race/ethnicity category
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+White only, Non-Hispanic
+258,095
+72.47
+58.79
+2
+Black only, Non-Hispanic
+26,043
+7.31
+12.21
+3
+Other race only, Non-Hispanic
+19,885
+5.58
+7.12
+4
+Multiracial, Non-Hispanic
+8,729
+2.45
+2.79
+5
+Hispanic
+35,081
+9.85
+16.60
+9
+Don’t know/Not sure/Refused
+8,322
+2.34
+2.50
+BLANK
+Missing
+3
+.
+.
+Label: Computed race groups used for internet prevalence tables
+Section Name: Calculated Race Variables Module Number: 8
+Question Number: 9
+Column: 1975
+Type of Variable: Num
+SAS Variable Name: _RACEPRV
+Question Prologue:
+Question:  Computed race groups used for internet prevalence tables
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+White only, non-Hispanic
+Notes: _RACE=1 or _RACE=9 and _IMPRACE=1
+265,193
+74.46
+60.65
+2
+Black only, non-Hispanic
+Notes: _RACE=2 or _RACE=9 and _IMPRACE=2
+26,308
+7.39
+12.35
+3
+American Indian or Alaskan Native only, Non-Hispanic
+Notes: _RACE=3 or _RACE=9 and _IMPRACE=4
+5,193
+1.46
+1.14
+4
+Asian only, non-Hispanic
+Notes: _RACE=4 or _RACE=9 and _IMPRACE=3
+10,075
+2.83
+4.80
+5
+Native Hawaiian or other Pacific Islander only, Non-Hispanic
+Notes: _RACE=5
+2,247
+0.63
+0.30
+6
+Other race only, non-Hispanic
+Notes: _RACE=6 or _RACE=9 and _IMPRACE=6
+3,114
+0.87
+1.23
+7
+Multiracial, non-Hispanic Notes: _RACE=7
+8,729
+2.45
+2.79
+8
+Hispanic
+Notes: _RACE=8 or _RACE=9 and _IMPRACE==5
+35,296
+9.91
+16.75
+BLANK
+Missing
+3
+.
+.
+Label: Calculated sex variable Section Name: Calculated Variables Module Number: 8
+Question Number: 10
+Column: 1976
+Type of Variable: Num SAS Variable Name: _SEX Question Prologue:
+Question:  Calculated sex variable
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Male
+Notes: SEXVAR=1
+168,462
+47.30
+48.91
+2
+Female
+Notes: SEXVAR=2
+187,696
+52.70
+51.09
+Label: Reported age in ﬁve-year age categories calculated variable Section Name: Calculated Variables
+Module Number: 8
+Question Number: 11
+Column: 1977-1978 Type of Variable: Num
+SAS Variable Name: _AGEG5YR
+Question Prologue:
+Question: Fourteen-level age category
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Age 18 to 24
+Notes: 18 <= AGE <= 24
+23,236
+6.52
+12.05
+2
+Age 25 to 29
+Notes: 25 <= AGE <= 29
+18,003
+5.05
+7.52
+3
+Age 30 to 34
+Notes: 30 <= AGE <= 34
+19,325
+5.43
+8.80
+4
+Age 35 to 39
+Notes: 35 <= AGE <= 39
+21,444
+6.02
+7.74
+5
+Age 40 to 44
+Notes: 40 <= AGE <= 44
+22,985
+6.45
+8.64
+6
+Age 45 to 49
+Notes: 45 <= AGE <= 49
+22,020
+6.18
+6.74
+7
+Age 50 to 54
+Notes: 50 <= AGE <= 54
+23,134
+6.50
+7.49
+8
+Age 55 to 59
+Notes: 55 <= AGE <= 59
+26,007
+7.30
+6.71
+9
+Age 60 to 64
+Notes: 60 <= AGE <= 64
+32,586
+9.15
+8.34
+10
+Age 65 to 69
+Notes: 65 <= AGE <= 69
+37,109
+10.42
+7.18
+11
+Age 70 to 74
+Notes: 70 <= AGE <= 74
+35,682
+10.02
+6.51
+12
+Age 75 to 79
+Notes: 75 <= AGE <= 79
+31,071
+8.72
+4.76
+13
+Age 80 or older
+Notes: 80 <= AGE <= 99
+36,874
+10.35
+5.52
+14
+Don’t know/Refused/Missing Notes: 7 <= AGE <= 9
+6,682
+1.88
+1.97
+Label: Reported age in two age groups calculated variable Section Name: Calculated Variables
+Module Number: 8
+Question Number: 12
+Column: 1979
+Type of Variable: Num
+SAS Variable Name: _AGE65YR
+Question Prologue:
+Question: Two-level age category
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Age 18 to 64
+Notes: 18 <= AGE <= 64
+208,740
+58.61
+74.05
+2
+Age 65 or older
+Notes: 65 <= AGE <= 99
+140,736
+39.52
+23.98
+3
+Don’t know/Refused/Missing Notes: 7 <= AGE <= 9
+6,682
+1.88
+1.97
+Label: Imputed Age value collapsed above 80
+Section Name: Calculated Variables Module Number: 8
+Question Number: 13
+Column: 1980-1981 Type of Variable: Num
+SAS Variable Name: _AGE80
+Question Prologue:
+Question:  Imputed Age value collapsed above 80
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+18 - 24
+Imputed Age 18 to 24
+23,238
+6.52
+12.05
+25 - 29
+Imputed Age 25 to 29
+18,013
+5.06
+7.53
+30 - 34
+Imputed Age 30 to 34
+19,357
+5.43
+8.84
+35 - 39
+Imputed Age 35 to 39
+21,610
+6.07
+7.85
+40 - 44
+Imputed Age 40 to 44
+23,319
+6.55
+8.83
+45 - 49
+Imputed Age 45 to 49
+22,678
+6.37
+7.09
+50 - 54
+Imputed Age 50 to 54
+25,035
+7.03
+8.14
+55 - 59
+Imputed Age 55 to 59
+27,901
+7.83
+7.07
+60 - 64
+Imputed Age 60 to 64
+32,782
+9.20
+8.39
+65 - 69
+Imputed Age 65 to 69
+37,194
+10.44
+7.20
+70 - 74
+Imputed Age 70 to 74
+36,613
+10.28
+6.65
+75 - 79
+Imputed Age 75 to 79
+31,526
+8.85
+4.84
+80 - 99
+Imputed Age 80 or older
+36,892
+10.36
+5.52
+Label: Imputed age in six groups Section Name: Calculated Variables Module Number: 8
+Question Number: 14
+Column: 1982
+Type of Variable: Num
+SAS Variable Name: _AGE_G
+Question Prologue:
+Question:  Six-level imputed age category
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Age 18 to 24
+Notes: 18 <= _IMPAGE <= 24
+23,238
+6.52
+12.05
+2
+Age 25 to 34
+Notes: 25 <= _IMPAGE <= 34
+37,370
+10.49
+16.37
+3
+Age 35 to 44
+Notes: 35 <= _IMPAGE <= 44
+44,929
+12.61
+16.68
+4
+Age 45 to 54
+Notes: 45 <= _IMPAGE <= 54
+47,713
+13.40
+15.23
+5
+Age 55 to 64
+Notes: 55 <= _IMPAGE <= 64
+60,683
+17.04
+15.45
+6
+Age 65 or older Notes: _IMPAGE => 65
+142,225
+39.93
+24.22
+Label: Computed Height in Inches Section Name: Calculated Variables Module Number: 8
+Question Number: 15
+Column: 1983-1985 Type of Variable: Num
+SAS Variable Name: HTIN4
+Question Prologue:
+Question:  Reported height in inches
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+36 - 95
+Height in inches
+Notes: 0300 <= HEIGHT3 <= 0711
+332,526
+100.00
+100.00
+BLANK
+Don’t know/Refused/Not asked or Missing Notes: HEIGHT3=777, 999, 7777, 9999, or
+HEIGHT3 < 36 inches or HEIGHT3 > 95 inches, or HEIGHT3=missing, or HEIGHT3=metric value
+23,632
+.
+.
+Label: Computed Height in Meters Section Name: Calculated Variables Module Number: 8
+Question Number: 16
+Column: 1986-1988 Type of Variable: Num
+SAS Variable Name: HTM4
+Question Prologue:
+Question:  Reported height in meters
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+91 - 244
+Height in meters [2 implied decimal places] Notes: 0300 <= HEIGHT3 <= 0711 or 9091 <=
+HEIGHT3 <= 9244 (non-metric HEIGHT3 value multiplied by .0254)
+337,752
+100.00
+100.00
+BLANK
+Don’t know/Refused/Not asked or Missing Notes: HEIGHT3 = 7777 or 9999 or outside accepted values or HEIGHT3=missing
+18,406
+.
+.
+Label: Computed Weight in Kilograms Section Name: Calculated Variables Module Number: 8
+Question Number: 17
+Column: 1989-1993 Type of Variable: Num
+SAS Variable Name: WTKG3
+Question Prologue:
+Question:  Reported weight in kilograms
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+2300 -
+29500
+Weight in kilograms [2 implied decimal places]
+Notes: 0001 <= WEIGHT2 <= 650 or 9023 <=
+WEIGHT2 <= 9295 (non-metric WEIGHT2 value divided by 2.2046)
+328,463
+100.00
+100.00
+BLANK
+Don’t know/Refused/Not asked or Missing Notes: WEIGHT2 = 7777 or 9999 or not in accepted values or WEIGHT2 = Missing
+27,695
+.
+.
+Label: Computed body mass index Section Name: Calculated Variables Module Number: 8
+Question Number: 18
+Column: 1994-1997 Type of Variable: Num
+SAS Variable Name: _BMI5 Question Prologue:
+Question: Body Mass Index (BMI)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1 - 9999
+1 or greater
+Notes: WTKG3/(HTM4*HTM4) (Has 2 implied decimal places)
+323,596
+100.00
+100.00
+BLANK
+Don’t know/Refused/Missing
+Notes: WTKG3 = 777 or 999 or HTM4 = 777 or 999
+32,562
+.
+.
+Label: Computed body mass index categories
+Section Name: Calculated Variables Module Number: 8
+Question Number: 19
+Column: 1998
+Type of Variable: Num
+SAS Variable Name: _BMI5CAT Question Prologue:
+Question:  Four-categories of Body Mass Index (BMI)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Underweight
+Notes: _BMI5 < 1850 (_BMI5 has 2 implied decimal places)
+5,552
+1.72
+1.95
+2
+Normal Weight
+Notes: 1850 <= _BMI5 < 2500
+96,272
+29.75
+29.91
+3
+Overweight
+Notes: 2500 <= _BMI5 < 3000
+114,838
+35.49
+34.65
+4
+Obese
+Notes: 3000 <= _BMI5 < 9999
+106,934
+33.05
+33.49
+BLANK
+Don’t know/Refused/Missing Notes: _BMI5 = 9999
+32,562
+.
+.
+Label: Overweight or obese calculated variable Section Name: Calculated Variables
+Module Number: 8
+Question Number: 20
+Column: 1999
+Type of Variable: Num
+SAS Variable Name: _RFBMI5 Question Prologue:
+Question:  Adults who have a body mass index greater than 25.00 (Overweight or Obese)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+No
+Notes: 1200 <= _BMI5 < 2500 (_BMI5 has 2
+implied decimal places)
+101,824
+28.59
+28.48
+2
+Yes
+Notes: 2500 <= _BMI5 < 9999
+221,772
+62.27
+60.90
+9
+Don’t know/Refused/Missing Notes: _BMI5 = 9999
+32,562
+9.14
+10.63
+Label: Computed number of children in household Section Name: Calculated Variables
+Module Number: 8
+Question Number: 21
+Column: 2000
+Type of Variable: Num
+SAS Variable Name: _CHLDCNT
+Question Prologue:
+Question:  Number of children in household
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+No children in household Notes: CHILDREN = 88
+263,693
+74.04
+64.89
+2
+One child in household Notes: CHILDREN = 01
+36,700
+10.30
+13.75
+3
+Two children in household Notes: CHILDREN = 02
+29,062
+8.16
+11.14
+4
+Three children in household Notes: CHILDREN = 03
+11,857
+3.33
+4.63
+5
+Four children in household Notes: CHILDREN = 04
+4,564
+1.28
+1.73
+6
+Five or more children in household Notes: 05 <= CHILDREN < 88
+2,447
+0.69
+0.98
+9
+Don’t know/Not sure/Missing Notes: CHILDREN = 99
+7,835
+2.20
+2.89
+Label: Computed level of education completed categories
+Section Name: Calculated Variables Module Number: 8
+Question Number: 22
+Column: 2001
+Type of Variable: Num
+SAS Variable Name: _EDUCAG
+Question Prologue:
+Question: Level of education completed
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Did not graduate High School Notes: EDUCA = 1 or 2 or 3
+20,046
+5.63
+10.25
+2
+Graduated High School Notes: EDUCA = 4
+92,036
+25.84
+27.79
+3
+Attended College or Technical School Notes: EDUCA = 5
+93,958
+26.38
+28.93
+4
+Graduated from College or Technical School Notes: EDUCA = 6
+147,966
+41.55
+32.24
+9
+Don’t know/Not sure/Missing Notes: EDUCA = 9 or Missing
+2,152
+0.60
+0.79
+Label: Computed income categories Section Name: Calculated Variables Module Number: 8
+Question Number: 23
+Column: 2002
+Type of Variable: Num
+SAS Variable Name: _INCOMG1
+Question Prologue:
+Question: Income categories
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Less than $15,000 Notes: INCOME3=1,2
+15,694
+4.41
+4.64
+2
+$15,000 to < $25,000 Notes: INCOME3=3,4
+25,542
+7.17
+6.84
+3
+$25,000 to < $35,000 Notes: INCOME3=5
+31,691
+8.90
+8.62
+4
+$35,000 to < $50,000 Notes: INCOME3=6
+37,977
+10.66
+10.14
+5
+$50,000 to < $100,000 Notes: INCOME3=7,8
+86,261
+24.22
+22.77
+6
+$100,000 to < $200,000 Notes: INCOME3=9,10
+64,577
+18.13
+18.49
+7
+$200,000 or more Notes: INCOME3=11
+23,366
+6.56
+7.52
+9
+Don’t know/Not sure/Missing Notes: INCOME3=77, 99, or Missing
+71,050
+19.95
+20.97
+Label: Computed Smoking Status Section Name: Calculated Variables Module Number: 11
+Question Number: 1
+Column: 2003
+Type of Variable: Num
+SAS Variable Name: _SMOKER3
+Question Prologue:
+Question:  Four-level smoker status:  Everyday smoker, Someday smoker, Former smoker, Non-smoker
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Current smoker - now smokes every day Notes: SMOKE100 = 1 and SMOKEDAY = 1
+24,020
+6.74
+6.37
+2
+Current smoker - now smokes some days Notes: SMOKE100 = 1 and SMOKEDAY = 2
+10,454
+2.94
+3.21
+3
+Former smoker
+Notes: SMOKE100 = 1 and SMOKEDAY = 3
+96,080
+26.98
+23.05
+4
+Never smoked
+Notes: SMOKE100 = 2
+204,951
+57.54
+60.27
+9
+Don’t know/Refused/Missing
+Notes: SMOKE100 = 1 and SMOKEDAY = 9 or
+SMOKE100 = 7 or 9 or Missing
+20,653
+5.80
+7.09
+Label: Current Smoking Calculated Variable Section Name: Calculated Variables Module Number: 11
+Question Number: 2
+Column: 2004
+Type of Variable: Num
+SAS Variable Name: _RFSMOK3
+Question Prologue:
+Question:  Adults who are current smokers
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+No
+Notes: _SMOKER3 = 3 or 4
+301,031
+84.52
+83.33
+2
+Yes
+Notes: _SMOKER3 = 1 or 2
+34,474
+9.68
+9.58
+9
+Don’t know/Refused/Missing Notes: _SMOKER3 = 9
+20,653
+5.80
+7.09
+Label: Current E-cigarette User Calculated Variable
+Section Name: Calculated Variables Module Number: 11
+Question Number: 3
+Column: 2005
+Type of Variable: Num
+SAS Variable Name: _CURECI3
+Question Prologue:
+Question:  Adults who are current e-cigarette users
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Not currently using E-cigarettes Notes: ECIGNOW3=1, 4
+315,328
+88.54
+85.44
+2
+Current E-cigarette user Notes: ECIGNOW3=2,3
+19,183
+5.39
+7.14
+9
+Don’t know/Refused/Missing Notes: ECIGNOW3=7,9, or Missing
+21,647
+6.08
+7.42
+Label: Drink any alcoholic beverages in past 30 days
+Section Name: Calculated Variables Module Number: 12
+Question Number: 1
+Column: 2006
+Type of Variable: Num
+SAS Variable Name: DRNKANY6
+Question Prologue:
+Question:  Adults who reported having had at least one drink of alcohol in the past 30 days.
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+Notes: 1 <= ALCDAY4 <= 231
+160,526
+45.07
+44.47
+2
+No
+Notes: ALCDAY4=888
+168,774
+47.39
+46.60
+7
+Don’t know/Not Sure Notes: ALCDAY4=777
+1,864
+0.52
+0.60
+9
+Refused/Missing
+Notes: ALCDAY4=999, Missing
+24,994
+7.02
+8.33
+Label: Computed drink-occasions-per-day Section Name: Calculated Variables Module Number: 12
+Question Number: 2
+Column: 2007-2009 Type of Variable: Num
+SAS Variable Name: DROCDY4_
+Question Prologue:
+Question: Drink-occasions-per-day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0
+No Drink-Occasions per day Notes: ALCDAY4 = 888
+168,774
+47.39
+46.60
+1 - 899
+Drink-Occasions per day Notes: ALCDAY4 <= 231
+160,526
+45.07
+44.47
+900
+Don’t know/Not Sure Or Refused/Missing Notes: ALCDAY4 = 777 or 999 or Missing
+26,858
+7.54
+8.93
+Label: Binge Drinking Calculated Variable Section Name: Calculated Variables Module Number: 12
+Question Number: 3
+Column: 2010
+Type of Variable: Num
+SAS Variable Name: _RFBING6 Question Prologue:
+Question: Binge drinkers (males having ﬁve or more drinks on one occasion, females having four or more drinks on one occasion)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+No
+Notes: ALCDAY4<231 and DRNK3GE5=88; or ALCDAY4=888
+288,122
+80.90
+77.65
+2
+Yes
+Notes: ALCDAY4<231 and 1<=DRNK3GE5<=76
+38,638
+10.85
+12.54
+9
+Don’t know/Refused/Missing
+Notes: DRNK3GE5=77, 99, missing; or ALCDAY4=777, 999, missing
+29,398
+8.25
+9.81
+Label: Computed number of drinks of alcohol beverages per week Section Name: Calculated Variables
+Module Number: 12
+Question Number: 4
+Column: 2011-2015 Type of Variable: Num
+SAS Variable Name: _DRNKWK3
+Question Prologue:
+Question:  Calculated total number of alcoholic beverages consumed per week
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0
+Did not drink
+Notes: DROCDY4_=0 or AVEDRNK4=88
+169,092
+47.48
+46.67
+1 -
+98999
+Number of drinks per week Notes: 0 < DROCDY4_ < 990
+158,280
+44.44
+43.75
+99900
+Don’t know/Not sure/Refused/Missing Notes: AVEDRNK4=.,77,99 or DROCDY4_=900
+28,786
+8.08
+9.58
+Label: Heavy Alcohol Consumption  Calculated Variable
+Section Name: Calculated Variables Module Number: 12
+Question Number: 5
+Column: 2016
+Type of Variable: Num
+SAS Variable Name: _RFDRHV9
+Question Prologue:
+Question: Heavy drinkers (adult men having more than 14 drinks per week and adult women having more than 7 drinks per week)
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+No
+Notes: SEXVAR=1 and _DRNKWK3 <= 1400 or SEXVAR=2 and _DRNKWK3 <= 700 or ALCDAY4=888
+310,920
+87.30
+85.86
+2
+Yes
+Notes: SEXVAR=1 and _DRNKWK3 > 1400 or SEXVAR=2 and _DRNKWK3 > 700
+16,452
+4.62
+4.56
+9
+Don’t know/Refused/Missing
+Notes: ALCDAY5=777, 999, or Missing, or
+_DRNKWK3=99, or Missing
+28,786
+8.08
+9.58
+Label: Flu Shot Calculated Variable Section Name: Calculated Variables Module Number: 13
+Question Number: 1
+Column: 2017
+Type of Variable: Num
+SAS Variable Name: _FLSHOT7
+Question Prologue:
+Question:  Adults aged 65+ who have had a ﬂu shot within the past year
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+Notes: AGE >=65 and FLUSHOT7 = 1
+79,106
+53.66
+49.05
+2
+No
+Notes: AGE >=65 and FLUSHOT7 = 2
+52,329
+35.50
+36.32
+9
+Don’t know/Not Sure Or Refused/Missing
+15,983
+10.84
+14.63
+BLANK
+Age < 65
+208,740
+.
+.
+Label: Pneumonia Vaccination Calculated Variable
+Section Name: Calculated Variables Module Number: 13
+Question Number: 2
+Column: 2018
+Type of Variable: Num
+SAS Variable Name: _PNEUMO3
+Question Prologue:
+Question:  Adults aged 65+ who have ever had a pneumonia vaccination
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+Notes: AGE >= 65 and PNEUVAC4 = 1
+90,976
+61.71
+56.79
+2
+No
+Notes: AGE >= 65 and PNEUVAC4 = 2
+36,150
+24.52
+25.91
+9
+Don’t know/Not Sure Or Refused/Missing Notes: AGE = 7 or 9 or Missing or PNEUVAC4 =
+7 or 9 or Missing
+20,292
+13.76
+17.31
+BLANK
+Age < 65
+Notes: AGE < 65
+208,740
+.
+.
+Label: Computed Fruit Juice intake in times per day
+Section Name: Calculated Variables Module Number: 14
+Question Number: 1
+Column: 2019-2022 Type of Variable: Num
+SAS Variable Name: FTJUDA2_
+Question Prologue:
+Question:  Fruit juice intake in times per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0 - 9999
+Times per day (two implied decimal places)
+314,561
+100.00
+100.00
+BLANK
+Don’t know/Not Sure Or Refused/Missing
+41,597
+.
+.
+Label: Computed Fruit intake in times per day
+Section Name: Calculated Variables Module Number: 14
+Question Number: 2
+Column: 2023-2026 Type of Variable: Num
+SAS Variable Name: FRUTDA2_
+Question Prologue:
+Question:  Fruit intake in times per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0 - 9999
+Times per day (two implied decimal places)
+314,662
+100.00
+100.00
+BLANK
+Don’t know/Not Sure Or Refused/Missing
+41,496
+.
+.
+Label: Computed Dark Green Vegetable intake in times per day
+Section Name: Calculated Variables Module Number: 14
+Question Number: 3
+Column: 2027-2030 Type of Variable: Num
+SAS Variable Name: GRENDA1_
+Question Prologue:
+Question:  Dark green vegetable intake in times per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0 - 9999
+Times per day (two implied decimal places)
+314,355
+100.00
+100.00
+BLANK
+Don’t know/Not Sure Or Refused/Missing
+41,803
+.
+.
+Label: Computed French Fry intake in times per day
+Section Name: Calculated Variables Module Number: 14
+Question Number: 4
+Column: 2031-2034 Type of Variable: Num
+SAS Variable Name: FRNCHDA_
+Question Prologue:
+Question:  French Fry intake in times per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0 - 9999
+Times per day (two implied decimal places)
+314,189
+100.00
+100.00
+BLANK
+Don’t know/Not Sure Or Refused/Missing
+41,969
+.
+.
+Label: Computed Potato Servings per day Section Name: Calculated Variables Module Number: 14
+Question Number: 5
+Column: 2035-2038 Type of Variable: Num
+SAS Variable Name: POTADA1_
+Question Prologue:
+Question:  Potato servings per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0 - 9999
+Times per day
+311,715
+100.00
+100.00
+BLANK
+Don’t know/Not Sure Or Refused/Missing
+44,443
+.
+.
+Label: Computed Other Vegetable intake in times per  day
+Section Name: Calculated Variables Module Number: 14
+Question Number: 6
+Column: 2039-2042 Type of Variable: Num
+SAS Variable Name: VEGEDA2_
+Question Prologue:
+Question:  Other vegetable intake in times per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0 - 9999
+Times per day (two implied decimal places)
+310,961
+100.00
+100.00
+BLANK
+Don’t know/Not Sure Or Refused/Missing
+45,197
+.
+.
+Label: The number of missing fruit responses Section Name: Calculated Variables
+Module Number: 14
+Question Number: 7
+Column: 2043
+Type of Variable: Num
+SAS Variable Name: _MISFRT1
+Question Prologue:
+Question:  The number of missing fruit responses
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0
+No missing fruit responses
+309,717
+86.96
+84.21
+1 - 2
+Has 1 or 2 missing fruit responses
+46,441
+13.04
+15.79
+Label: The number of missing vegetable responses Section Name: Calculated Variables
+Module Number: 14
+Question Number: 8
+Column: 2044
+Type of Variable: Num
+SAS Variable Name: _MISVEG1
+Question Prologue:
+Question:  The number of missing vegetable responses
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0
+No missing vegetable responses
+302,631
+84.97
+82.23
+1 - 4
+Has 1, 2, 3, or 4 missing vegetable responses
+53,527
+15.03
+17.77
+Label: Missing any fruit responses Section Name: Calculated Variables Module Number: 14
+Question Number: 9
+Column: 2045
+Type of Variable: Num
+SAS Variable Name: _FRTRES1
+Question Prologue:
+Question:  Missing any fruit responses
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0
+Not Included - Missing Fruit Responses
+46,441
+13.04
+15.79
+1
+Included - Not Missing Fruit Responses
+309,717
+86.96
+84.21
+Label: Missing any vegetable responses Section Name: Calculated Variables Module Number: 14
+Question Number: 10
+Column: 2046
+Type of Variable: Num
+SAS Variable Name: _VEGRES1
+Question Prologue:
+Question:  Missing any vegetable responses
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0
+Not Included - Missing Vegetable Responses
+53,527
+15.03
+17.77
+1
+Included - Not Missing Vegetable Responses
+302,631
+84.97
+82.23
+Label: Total fruits consumed per day Section Name: Calculated Variables Module Number: 14
+Question Number: 11
+Column: 2047-2052 Type of Variable: Num
+SAS Variable Name: _FRUTSU1
+Question Prologue:
+Question:  Total fruits consumed per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0 -
+99998
+Number of Fruits consumed per day (two implied decimal places)
+309,717
+100.00
+100.00
+BLANK
+Not asked or Missing
+46,441
+.
+.
+Label: Total vegetables consumed per day Section Name: Calculated Variables Module Number: 14
+Question Number: 12
+Column: 2053-2058 Type of Variable: Num
+SAS Variable Name: _VEGESU1
+Question Prologue:
+Question:  Total vegetables consumed per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0 -
+99998
+Number of Vegetables consumed per day (two implied decimal places)
+302,631
+100.00
+100.00
+BLANK
+Not asked or Missing
+53,527
+.
+.
+Label: Consume Fruit 1 or more times per day
+Section Name: Calculated Variables Module Number: 14
+Question Number: 13
+Column: 2059
+Type of Variable: Num
+SAS Variable Name: _FRTLT1A
+Question Prologue:
+Question:  Consume Fruit 1 or more times per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Consumed fruit one or more times per day
+183,187
+51.43
+48.09
+2
+Consumed fruit < one time per day
+126,530
+35.53
+36.11
+9
+Don´t know, refused or missing values
+46,441
+13.04
+15.79
+Label: Consume Vegetables 1 or more times per day
+Section Name: Calculated Variables Module Number: 14
+Question Number: 14
+Column: 2060
+Type of Variable: Num
+SAS Variable Name: _VEGLT1A
+Question Prologue:
+Question:  Consume Vegetables 1 or more times per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Consumed vegetables one or more times per day
+236,686
+66.46
+63.35
+2
+Consumed vegetables < one time per day
+65,945
+18.52
+18.88
+9
+Don´t know, refused or missing values
+53,527
+15.03
+17.77
+Label: Reported consuming Fruit >16 per day
+Section Name: Calculated Variables Module Number: 14
+Question Number: 15
+Column: 2061
+Type of Variable: Num
+SAS Variable Name: _FRT16A
+Question Prologue:
+Question:  Reported consuming Fruit >16 per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0
+Not Included - Values are too high
+1,112
+0.31
+0.33
+1
+Included - Values are in accepted range
+355,046
+99.69
+99.67
+Label: Reported consuming Vegetables >23 per day
+Section Name: Calculated Variables Module Number: 14
+Question Number: 16
+Column: 2062
+Type of Variable: Num
+SAS Variable Name: _VEG23A
+Question Prologue:
+Question:  Reported consuming Vegetables >23 per day
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0
+Not Included - Values are too high
+1,735
+0.49
+0.54
+1
+Included - Values are in accepted range
+354,423
+99.51
+99.46
+Label: Fruit Exclusion from analyses Section Name: Calculated Variables Module Number: 14
+Question Number: 17
+Column: 2063
+Type of Variable: Num
+SAS Variable Name: _FRUITE1
+Question Prologue:
+Question:  Fruit Exclusion from analyses
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0
+No missing values and in accepted range
+308,605
+86.65
+83.88
+1
+Missing Fruit responses
+46,441
+13.04
+15.79
+2
+Fruit values out of range
+1,112
+0.31
+0.33
+Label: Vegetable Exclusion from analyses Section Name: Calculated Variables Module Number: 14
+Question Number: 18
+Column: 2064
+Type of Variable: Num
+SAS Variable Name: _VEGETE1
+Question Prologue:
+Question:  Vegetable Exclusion from analyses
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+0
+No missing values and in accepted range
+300,896
+84.48
+81.69
+1
+Missing Vegetable responses
+53,527
+15.03
+17.77
+2
+Vegetable values out of range
+1,735
+0.49
+0.54
+Label: Ever been tested for HIV calculated variable Section Name: Calculated Variables
+Module Number: 15
+Question Number: 1
+Column: 2065
+Type of Variable: Num
+SAS Variable Name: _AIDTST4
+Question Prologue:
+Question:  Adults who have ever been tested for HIV
+Value
+Value Label
+Frequency
+Percentage
+Weighted Percentage
+1
+Yes
+Notes: HIVTST7 = 1
+114,859
+35.79
+40.24
+2
+No
+Notes: HIVTST7 = 2
+189,300
+58.98
+55.02
+9
+Don’t know/Not Sure/Refused Notes: HIVTST7 = 7 or 9
+16,809
+5.24
+4.74
+BLANK
+Not asked or missing Notes: HIVTST7 = Missing
+35,190
+.
+.

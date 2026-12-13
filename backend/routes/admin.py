@@ -1,4 +1,5 @@
-from datetime import datetime
+import json
+from datetime import datetime, date, timedelta
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -10,6 +11,9 @@ from backend.database.models import (
     PatientSymptom,
     DoctorPatientAssignment,
     ClinicDoctorAssignment,
+    RiskAssessment,
+    EmergencyAssessment,
+    HealthReport,
 )
 from backend.services.security import (
     get_current_user,
@@ -17,6 +21,7 @@ from backend.services.security import (
     verify_password,
     get_password_hash,
 )
+from backend.services.performance_monitor import performance_monitor
 from backend.schemas.user_schema import AdminUserCreate
 router = APIRouter(prefix="/admin", tags=["Admin Management"])
 ALLOWED_ROLES = {"patient", "doctor", "clinic", "admin"}
@@ -96,6 +101,460 @@ def dashboard(
         "inactive_accounts": inactive,
         "role_distribution": distribution,
         "recent_registrations": [user_payload(user) for user in recent],
+    }
+
+def count_records_by_date(db: Session, model, start_date=None, end_date=None):
+    query = db.query(func.count(model.id))
+
+    if start_date:
+        start_datetime = datetime.combine(start_date, datetime.min.time())
+        query = query.filter(model.created_at >= start_datetime)
+
+    if end_date:
+        end_datetime = datetime.combine(
+            end_date + timedelta(days=1),
+            datetime.min.time()
+        )
+        query = query.filter(model.created_at < end_datetime)
+
+    return query.scalar() or 0
+
+
+@router.get("/analytics/summary")
+def analytics_summary(
+    start_date: Optional[date] = Query(None),
+    end_date: Optional[date] = Query(None),
+    db: Session = Depends(get_db),
+    _admin: User = Depends(require_admin),
+):
+    if start_date and end_date and start_date > end_date:
+        raise HTTPException(
+            status_code=422,
+            detail="Start date cannot be later than end date."
+        )
+
+    total_users = count_records_by_date(
+        db, User, start_date, end_date
+    )
+
+    total_patients = db.query(func.count(User.id)).filter(
+        func.lower(User.role) == "patient"
+    )
+
+    if start_date:
+        total_patients = total_patients.filter(
+            User.created_at >= datetime.combine(
+                start_date, datetime.min.time()
+            )
+        )
+
+    if end_date:
+        total_patients = total_patients.filter(
+            User.created_at < datetime.combine(
+                end_date + timedelta(days=1),
+                datetime.min.time()
+            )
+        )
+
+    return {
+        "total_users": total_users,
+        "total_patients": total_patients.scalar() or 0,
+        "total_symptom_assessments": count_records_by_date(
+            db, PatientSymptom, start_date, end_date
+        ),
+        "total_risk_assessments": count_records_by_date(
+            db, RiskAssessment, start_date, end_date
+        ),
+        "total_emergency_assessments": count_records_by_date(
+            db, EmergencyAssessment, start_date, end_date
+        ),
+        "total_health_reports": count_records_by_date(
+            db, HealthReport, start_date, end_date
+        ),
+        "date_filter": {
+            "start_date": start_date,
+            "end_date": end_date,
+        },
+    }
+
+@router.get("/analytics/disease-distribution")
+def disease_distribution_analytics(
+    start_date: Optional[date] = Query(None),
+    end_date: Optional[date] = Query(None),
+    db: Session = Depends(get_db),
+    _admin: User = Depends(require_admin),
+):
+    if start_date and end_date and start_date > end_date:
+        raise HTTPException(
+            status_code=422,
+            detail="Start date cannot be later than end date."
+        )
+
+    query = db.query(HealthReport)
+
+    if start_date:
+        query = query.filter(
+            HealthReport.created_at >= datetime.combine(
+                start_date, datetime.min.time()
+            )
+        )
+
+    if end_date:
+        query = query.filter(
+            HealthReport.created_at < datetime.combine(
+                end_date + timedelta(days=1),
+                datetime.min.time()
+            )
+        )
+
+    reports = query.all()
+
+    disease_counts = {}
+    score_ranges = {
+        "0-20%": 0,
+        "20-40%": 0,
+        "40-60%": 0,
+        "60-80%": 0,
+        "80-100%": 0,
+    }
+
+    valid_predictions = 0
+    invalid_predictions = 0
+
+    for report in reports:
+        try:
+            report_data = json.loads(report.report_data)
+
+            prediction_data = report_data.get("prediction") or {}
+            prediction_result = (
+                prediction_data.get("prediction_result") or {}
+            )
+            primary = prediction_result.get("primary_prediction") or {}
+
+            disease = primary.get("disease")
+            probability = primary.get("probability")
+
+            if not disease:
+                invalid_predictions += 1
+                continue
+
+            disease_counts[disease] = (
+                disease_counts.get(disease, 0) + 1
+            )
+            valid_predictions += 1
+
+            if isinstance(probability, (int, float)):
+                if 0 <= probability <= 1:
+                    percentage = probability * 100
+
+                    if percentage < 20:
+                        score_ranges["0-20%"] += 1
+                    elif percentage < 40:
+                        score_ranges["20-40%"] += 1
+                    elif percentage < 60:
+                        score_ranges["40-60%"] += 1
+                    elif percentage < 80:
+                        score_ranges["60-80%"] += 1
+                    else:
+                        score_ranges["80-100%"] += 1
+
+        except (TypeError, ValueError, AttributeError):
+            invalid_predictions += 1
+
+    total = sum(disease_counts.values())
+
+    distribution = [
+        {
+            "disease": disease,
+            "count": count,
+            "percentage": round(count / total * 100, 2)
+            if total else 0,
+        }
+        for disease, count in sorted(
+            disease_counts.items(),
+            key=lambda item: item[1],
+            reverse=True,
+        )
+    ]
+
+    return {
+        "total_reports": len(reports),
+        "valid_predictions": valid_predictions,
+        "invalid_predictions": invalid_predictions,
+        "disease_distribution": distribution,
+        "experimental_score_ranges": score_ranges,
+        "date_filter": {
+            "start_date": start_date,
+            "end_date": end_date,
+        },
+        "notice": (
+            "Analytics represent saved health reports only. "
+            "Experimental model scores are not clinical probabilities."
+        ),
+    }
+
+
+@router.get("/analytics/symptom-trends")
+def symptom_trends_analytics(
+    start_date: Optional[date] = Query(None),
+    end_date: Optional[date] = Query(None),
+    db: Session = Depends(get_db),
+    _admin: User = Depends(require_admin),
+):
+    if start_date and end_date and start_date > end_date:
+        raise HTTPException(
+            status_code=422,
+            detail="Start date cannot be later than end date."
+        )
+
+    query = db.query(PatientSymptom)
+
+    if start_date:
+        query = query.filter(
+            PatientSymptom.created_at >= datetime.combine(
+                start_date, datetime.min.time()
+            )
+        )
+
+    if end_date:
+        query = query.filter(
+            PatientSymptom.created_at < datetime.combine(
+                end_date + timedelta(days=1),
+                datetime.min.time()
+            )
+        )
+
+    records = query.order_by(PatientSymptom.created_at.asc()).all()
+
+    symptom_counts = {}
+    combination_counts = {}
+    weekly_trends = {}
+    monthly_trends = {}
+    invalid_records = 0
+
+    for record in records:
+        try:
+            symptoms = (
+                json.loads(record.symptoms)
+                if isinstance(record.symptoms, str)
+                else record.symptoms
+            )
+
+            if (
+                not isinstance(symptoms, list)
+                or not all(
+                    isinstance(item, str) and item.strip()
+                    for item in symptoms
+                )
+            ):
+                invalid_records += 1
+                continue
+
+            normalized = sorted(set(
+                item.strip().lower() for item in symptoms
+            ))
+
+            for symptom in normalized:
+                symptom_counts[symptom] = (
+                    symptom_counts.get(symptom, 0) + 1
+                )
+
+            if normalized:
+                combination = " + ".join(normalized)
+                combination_counts[combination] = (
+                    combination_counts.get(combination, 0) + 1
+                )
+
+            if record.created_at:
+                week = record.created_at.strftime("%Y-W%W")
+                month = record.created_at.strftime("%Y-%m")
+
+                weekly_trends[week] = weekly_trends.get(week, 0) + 1
+                monthly_trends[month] = monthly_trends.get(month, 0) + 1
+
+        except (TypeError, ValueError, AttributeError):
+            invalid_records += 1
+
+    total_valid = sum(combination_counts.values())
+
+    frequent_symptoms = [
+        {"symptom": symptom, "count": count}
+        for symptom, count in sorted(
+            symptom_counts.items(),
+            key=lambda item: item[1],
+            reverse=True,
+        )[:15]
+    ]
+
+    common_combinations = [
+        {"combination": combination, "count": count}
+        for combination, count in sorted(
+            combination_counts.items(),
+            key=lambda item: item[1],
+            reverse=True,
+        )[:10]
+    ]
+
+    return {
+        "total_assessments": len(records),
+        "valid_assessments": total_valid,
+        "invalid_records": invalid_records,
+        "unique_symptoms": len(symptom_counts),
+        "frequent_symptoms": frequent_symptoms,
+        "common_symptom_combinations": common_combinations,
+        "weekly_trends": [
+            {"week": week, "assessments": count}
+            for week, count in sorted(weekly_trends.items())
+        ],
+        "monthly_trends": [
+            {"month": month, "assessments": count}
+            for month, count in sorted(monthly_trends.items())
+        ],
+        "date_filter": {
+            "start_date": start_date,
+            "end_date": end_date,
+        },
+    }
+
+@router.get("/analytics/healthcare-insights")
+def healthcare_insights_analytics(
+    start_date: Optional[date] = Query(None),
+    end_date: Optional[date] = Query(None),
+    db: Session = Depends(get_db),
+    _admin: User = Depends(require_admin),
+):
+    if start_date and end_date and start_date > end_date:
+        raise HTTPException(
+            status_code=422,
+            detail="Start date cannot be later than end date."
+        )
+
+    def apply_date_filter(query, model):
+        if start_date:
+            query = query.filter(
+                model.created_at >= datetime.combine(
+                    start_date, datetime.min.time()
+                )
+            )
+
+        if end_date:
+            query = query.filter(
+                model.created_at < datetime.combine(
+                    end_date + timedelta(days=1),
+                    datetime.min.time()
+                )
+            )
+
+        return query
+
+    risk_query = apply_date_filter(
+        db.query(RiskAssessment), RiskAssessment
+    )
+    emergency_query = apply_date_filter(
+        db.query(EmergencyAssessment), EmergencyAssessment
+    )
+
+    risks = risk_query.all()
+    emergencies = emergency_query.all()
+
+    severity_counts = {
+        "Mild": 0,
+        "Moderate": 0,
+        "Severe": 0,
+        "Uncategorized": 0,
+    }
+
+    category_counts = {
+        "Low": 0,
+        "Moderate": 0,
+        "High": 0,
+        "Uncategorized": 0,
+    }
+
+    for risk in risks:
+        severity = (risk.severity_level or "").strip().title()
+        category = (risk.risk_category or "").strip().title()
+
+        if severity in severity_counts:
+            severity_counts[severity] += 1
+        else:
+            severity_counts["Uncategorized"] += 1
+
+        if category in category_counts:
+            category_counts[category] += 1
+        else:
+            category_counts["Uncategorized"] += 1
+
+    scores = [
+        risk.risk_score
+        for risk in risks
+        if isinstance(risk.risk_score, (int, float))
+        and not isinstance(risk.risk_score, bool)
+    ]
+
+    risk_emergency_flags = sum(
+        1 for risk in risks if risk.emergency_flag
+    )
+
+    emergency_detected = sum(
+        1 for emergency in emergencies
+        if emergency.emergency_detected
+    )
+
+    emergency_levels = {}
+    for emergency in emergencies:
+        level = (emergency.emergency_level or "UNKNOWN").upper()
+        emergency_levels[level] = emergency_levels.get(level, 0) + 1
+
+    return {
+        "total_risk_assessments": len(risks),
+        "risk_severity_distribution": severity_counts,
+        "risk_category_distribution": category_counts,
+        "risk_emergency_flags": {
+            "detected": risk_emergency_flags,
+            "not_detected": len(risks) - risk_emergency_flags,
+        },
+        "risk_score_statistics": {
+            "available_scores": len(scores),
+            "missing_scores": len(risks) - len(scores),
+            "average_score": round(sum(scores) / len(scores), 2)
+            if scores else None,
+        },
+        "total_emergency_assessments": len(emergencies),
+        "emergency_detected": emergency_detected,
+        "emergency_not_detected": len(emergencies) - emergency_detected,
+        "emergency_level_distribution": emergency_levels,
+        "date_filter": {
+            "start_date": start_date,
+            "end_date": end_date,
+        },
+        "notice": (
+            "Risk emergency flags and separate emergency assessments "
+            "are reported independently and must not be combined."
+        ),
+    }
+
+@router.get("/analytics/system-performance")
+def system_performance_analytics(
+    _admin: User = Depends(require_admin),
+):
+    """
+    Returns live in-memory HTTP performance metrics.
+    Admin access only.
+    """
+    metrics = performance_monitor.get_metrics()
+
+    return {
+        "monitoring_status": "active",
+        "measurement_scope": "Current backend process",
+        "performance_metrics": metrics,
+        "limitations": [
+            "Metrics reset whenever the backend restarts.",
+            "Metrics are stored in application memory.",
+            "Response times are measured by backend middleware.",
+            "Concurrent-load benchmarking requires a separate test.",
+            "Dashboard load time is not measured by this endpoint.",
+        ],
     }
 
 

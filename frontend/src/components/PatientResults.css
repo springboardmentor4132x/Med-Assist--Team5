@@ -337,3 +337,113 @@
   font-size: 0.85rem;
   margin-top: 10px;
 }
+
+/* Module 5 - Lifestyle Advice Cards */
+
+.lifestyle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.lifestyle-card {
+  background: #f8fbff;
+  border: 1px solid #dce8f5;
+  border-radius: 14px;
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lifestyle-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(30, 64, 120, 0.10);
+}
+
+.lifestyle-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 14px;
+}
+
+.lifestyle-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #e6f2ff;
+  border-radius: 12px;
+  font-size: 25px;
+}
+
+.lifestyle-card-heading h4 {
+  margin: 0 0 5px;
+  color: #173b65;
+  font-size: 16px;
+}
+
+.lifestyle-card-heading p {
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+}
+
+.lifestyle-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.lifestyle-card li {
+  color: #46566b;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.lifestyle-card li:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 650px) {
+  .lifestyle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Module 6: Health Report */
+.health-report-panel {
+  border-left: 4px solid #2563eb;
+}
+
+.health-report-success {
+  color: #166534;
+  font-weight: 600;
+}
+
+.health-report-error {
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.health-report-download-button {
+  margin-top: 12px;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.health-report-download-button:hover {
+  background: #1d4ed8;
+}
+
+.health-report-download-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

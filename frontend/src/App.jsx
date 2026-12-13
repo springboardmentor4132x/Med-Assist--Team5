@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react'
-import { predictExpandedDiseases, getPatients, savePatient, logoutUser, createRiskAssessment } from './services/api'
+import { predictExpandedDiseases, getPatients, savePatient, logoutUser, createRiskAssessment, generateRecommendationBundle, createHealthReport } from './services/api'
 import './App.css'
 import Auth from './components/Auth'
 import PatientResults from './components/PatientResults'
@@ -47,6 +47,10 @@ const [error, setError] = useState('')
 const [patients, setPatients] = useState([])
 const [riskAssessment, setRiskAssessment] = useState(null)
 const [riskAssessmentError, setRiskAssessmentError] = useState('')
+const [module5Recommendations, setModule5Recommendations] = useState(null)
+const [module5Error, setModule5Error] = useState('')
+const [healthReport, setHealthReport] = useState(null)
+const [healthReportError, setHealthReportError] = useState('')
 const [submittedPatient, setSubmittedPatient] = useState(null)
 const [showPatientResults, setShowPatientResults] = useState(false)
 
@@ -131,6 +135,10 @@ const symptomOptions = [
   setError('')
   setRiskAssessment(null)
   setRiskAssessmentError('')
+  setModule5Recommendations(null)
+  setModule5Error('')
+  setHealthReport(null)
+  setHealthReportError('')
     setSubmittedPatient(null)
     setShowPatientResults(false)
 const validationError = validateSymptoms(form.symptoms);
@@ -154,12 +162,14 @@ try {
 
   // Save patient details and get the saved symptom record ID
   const savedPatient = await savePatient(patientData, token)
-  setSubmittedPatient(patientData)
+  setSubmittedPatient({ ...patientData, patient_id: savedPatient.patient_id })
 
   // Create Module 4 risk assessment for the saved symptom record
+  let riskResult = null
   if (savedPatient?.patient_id) {
     try {
       const assessment = await createRiskAssessment(savedPatient.patient_id, token)
+      riskResult = assessment
       setRiskAssessment(assessment)
     } catch (riskError) {
       console.error('Risk Assessment Error:', riskError.message)
@@ -172,6 +182,45 @@ try {
   // Get disease prediction
    const predictionResult = await predictExpandedDiseases(patientData, token)
    setPrediction(predictionResult)
+
+   // Generate the three Module 5 recommendation components.
+   let recommendationResult = null
+   try {
+     recommendationResult = await generateRecommendationBundle(
+       { ...patientData, assessment_id: savedPatient?.patient_id },
+       predictionResult,
+       riskResult,
+       token
+     )
+     setModule5Recommendations(recommendationResult)
+   } catch (recommendationError) {
+     console.error('Module 5 Recommendation Error:', recommendationError)
+     setModule5Error(
+       recommendationError.message || 'Module 5 recommendations could not be generated.'
+     )
+   }
+
+   // Module 6: Save the combined health report.
+   if (savedPatient?.patient_id) {
+     try {
+       const reportResult = await createHealthReport(
+         {
+           patient_symptom_id: savedPatient.patient_id,
+           prediction: predictionResult,
+           risk_assessment: riskResult,
+           recommendations: recommendationResult
+         },
+         token
+       )
+       setHealthReport(reportResult)
+     } catch (reportError) {
+       console.error('Health Report Error:', reportError)
+       setHealthReportError(
+         reportError.message || 'Health report could not be saved.'
+       )
+     }
+   }
+
    setShowPatientResults(true)
 
   // Refresh patient records
@@ -240,12 +289,21 @@ if (showPatientResults && prediction) {
       prediction={prediction}
       riskAssessment={riskAssessment}
       riskAssessmentError={riskAssessmentError}
+      recommendations={module5Recommendations}
+      recommendationsError={module5Error}
+      healthReport={healthReport}
+      healthReportError={healthReportError}
+      token={token}
       onLogout={handleLogout}
       onBack={() => {
         setShowPatientResults(false)
         setPrediction(null)
         setRiskAssessment(null)
         setRiskAssessmentError('')
+        setModule5Recommendations(null)
+        setModule5Error('')
+  setHealthReport(null)
+  setHealthReportError('')
         setSubmittedPatient(null)
       }}
     />
@@ -432,7 +490,7 @@ if (showPatientResults && prediction) {
             </div>
 
             <div className="notice-card">
-              <h3>âšï¸ Medical Disclaimer</h3>
+              <h3>Medical Disclaimer</h3>
               <p>
                 MedAssist AI is an educational demonstration.
                 Predictions are not medical diagnoses or treatment
@@ -646,4 +704,3 @@ if (showPatientResults && prediction) {
 }
 
 export default App
-

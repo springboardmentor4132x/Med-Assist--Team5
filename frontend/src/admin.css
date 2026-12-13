@@ -279,3 +279,54 @@
   }
 
 }
+/* Responsive admin sidebar */
+@media (max-width: 600px) {
+  .admin-shell .admin-sidebar {
+    width: 64px !important;
+    flex: 0 0 64px;
+  }
+
+  .admin-shell .admin-sidebar-brand {
+    justify-content: center;
+    padding: 1rem 0.25rem;
+  }
+
+  .admin-shell .admin-sidebar-brand-text,
+  .admin-shell .admin-sidebar-label {
+    display: none;
+  }
+
+  .admin-shell .admin-sidebar-nav {
+    padding: 1rem 0.25rem;
+  }
+
+  .admin-shell .admin-sidebar-nav button {
+    justify-content: center;
+    padding: 0.8rem 0.2rem;
+    border-left: none !important;
+  }
+
+  .admin-shell .admin-sidebar-footer {
+    padding: 0.4rem;
+  }
+
+  .admin-shell .admin-sidebar-logout {
+    padding: 0.6rem 0.1rem;
+    font-size: 0;
+  }
+
+  .admin-shell .admin-sidebar-logout::after {
+    content: '↪';
+    font-size: 1rem;
+  }
+
+  .admin-shell .main-content {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .admin-shell .page-body {
+    padding: 1rem;
+    min-width: 0;
+  }
+}

@@ -5,7 +5,7 @@ from backend.services.predict import predict_outcome
 from backend.services.expanded_predict import (
     predict_outcome as predict_expanded_diseases
 )
-
+from backend.services.performance_monitor import PerformanceMonitoringMiddleware
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -29,6 +29,10 @@ from backend.routes.doctor import router as doctor_router
 from backend.routes.clinic import router as clinic_router
 from module4.emergency_case_identification.backend.routes.emergency import router as emergency_router
 from module4.risk_assessment_integration.backend.risk_assessment_router import router as risk_router
+from module5.preventive_care_suggestions.backend.routes.preventive_care import router as preventive_care_router
+from backend.routes.recommendations import router as recommendations_router
+from backend.routes.health_reports import router as health_reports_router
+from backend.routes.brfss_analytics import router as brfss_analytics_router
 
 # --------------------------------------------------
 # 1. DATABASE CONFIGURATION
@@ -69,11 +73,15 @@ app.include_router(doctor_router)
 app.include_router(clinic_router)
 app.include_router(emergency_router)
 app.include_router(risk_router)
+app.include_router(preventive_care_router)
+app.include_router(recommendations_router)
+app.include_router(health_reports_router)
+app.include_router(brfss_analytics_router)
 
 # --------------------------------------------------
 # 3. CORS CONFIGURATION
 # --------------------------------------------------
-
+app.add_middleware(PerformanceMonitoringMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -636,4 +644,3 @@ def predict_expanded_patient_diseases(
             status_code=500,
             detail="Unable to generate expanded disease prediction."
         )
-

@@ -124,4 +124,21 @@ export const adminService = {
     request(`/admin/users/${userId}`, token, {
       method: 'DELETE',
     }),
-  }
+
+      // Module 7: Analytics Dashboard APIs
+
+  getAnalyticsSummary: (token, params = {}) =>
+    request('/admin/analytics/summary', token, { params }),
+
+  getDiseaseDistribution: (token, params = {}) =>
+    request('/admin/analytics/disease-distribution', token, { params }),
+
+  getSymptomTrends: (token, params = {}) =>
+    request('/admin/analytics/symptom-trends', token, { params }),
+
+  getHealthcareInsights: (token, params = {}) =>
+    request('/admin/analytics/healthcare-insights', token, { params }),
+
+  getSystemPerformance: (token) =>
+    request('/admin/analytics/system-performance', token),
+ }

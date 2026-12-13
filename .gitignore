@@ -28,3 +28,24 @@ dist/
 *.bak
 *.backup
 *_before_*.py
+
+dataset/brfss/LLCP2025XPT/LLCP2025.XPT
+
+# One-time development scripts
+finish_module5_frontend.py
+patch_module5.py
+style_lifestyle_cards.py
+
+# Temporary integration backups
+*.module5bak
+*.lifestylebak
+frontend/module4_backup_20261201_195624/
+frontend/src/module4_ui_backup_20261201_202857/
+frontend/src/components/AdminSidebar_before_responsive.jsx
+frontend/src/pages/AdminDashboard_before_analytics.jsx
+frontend/src/services/adminService_before_module7.js
+module4/risk_assessment_integration/backend/risk_assessment_router_backup.py
+
+# External dataset raw files - redistribution licence not verified
+dataset/external_symptom_dataset/raw/archive (1)/Training.csv
+dataset/external_symptom_dataset/raw/archive (1)/Testing.csv

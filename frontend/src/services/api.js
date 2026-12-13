@@ -195,3 +195,115 @@ export const getRiskAssessmentHistory = async (token) => {
 
   return data
 }
+
+
+// Module 5: Generate healthcare, preventive care, and lifestyle recommendations
+export const generateRecommendationBundle = async (patient, prediction, riskAssessment, token) => {
+  const response = await fetch(`${API_URL}/api/recommendations/generate`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      patient,
+      prediction,
+      risk_assessment: riskAssessment,
+    }),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}
+
+// Module 6: Create and save a patient health report
+export const createHealthReport = async (reportData, token) => {
+  const response = await fetch(`${API_URL}/api/health-reports/`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(reportData),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}
+
+// Module 6: Get the logged-in patient's saved health reports
+export const getHealthReports = async (token) => {
+  const response = await fetch(`${API_URL}/api/health-reports/`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}
+
+// Module 6: Get one saved health report
+export const getHealthReport = async (reportId, token) => {
+  const response = await fetch(
+    `${API_URL}/api/health-reports/${reportId}`,
+    {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}
+
+// Module 6: Download a saved health report as PDF
+export const downloadHealthReport = async (reportId, token) => {
+  const response = await fetch(
+    `${API_URL}/api/health-reports/${reportId}/download`,
+    {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
+
+  if (!response.ok) {
+    let message = 'Unable to download health report'
+
+    try {
+      const data = await response.json()
+      message = formatApiError(data.detail)
+    } catch {
+      // Keep the default download error message.
+    }
+
+    throw new Error(message)
+  }
+
+  return response.blob()
+}

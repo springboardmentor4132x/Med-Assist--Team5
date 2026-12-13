@@ -1,0 +1,133 @@
+external_symptom,suggested_medassist_symptom,mapping_status,review_notes
+itching,itching,Exact normalized match,Same symptom name after normalization
+skin_rash,skin_rash,Exact normalized match,Same symptom name after normalization
+nodal_skin_eruptions,,Pending manual review,
+continuous_sneezing,,Pending manual review,
+shivering,,Pending manual review,
+chills,fever_chills,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+joint_pain,muscle_joint_aches,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+stomach_pain,abdominal_pain,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+acidity,,Pending manual review,
+ulcers_on_tongue,,Pending manual review,
+muscle_wasting,,Pending manual review,
+vomiting,nausea_vomiting,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+burning_micturition,painful_urination,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+spotting_ urination,,Pending manual review,
+fatigue,fatigue_weakness,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+weight_gain,,Pending manual review,
+anxiety,,Pending manual review,
+cold_hands_and_feets,,Pending manual review,
+mood_swings,,Pending manual review,
+weight_loss,unexplained_weight_loss,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+restlessness,,Pending manual review,
+lethargy,fatigue_weakness,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+patches_in_throat,,Pending manual review,
+irregular_sugar_level,,Pending manual review,
+cough,cough,Exact normalized match,Same symptom name after normalization
+high_fever,,Pending manual review,
+sunken_eyes,,Pending manual review,
+breathlessness,difficulty_breathing,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+sweating,,Pending manual review,
+dehydration,,Pending manual review,
+indigestion,,Pending manual review,
+headache,headache,Exact normalized match,Same symptom name after normalization
+yellowish_skin,,Pending manual review,
+dark_urine,,Pending manual review,
+nausea,nausea_vomiting,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+loss_of_appetite,loss_of_appetite,Exact normalized match,Same symptom name after normalization
+pain_behind_the_eyes,,Pending manual review,
+back_pain,,Pending manual review,
+constipation,,Pending manual review,
+abdominal_pain,abdominal_pain,Exact normalized match,Same symptom name after normalization
+diarrhoea,diarrhea,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+mild_fever,,Pending manual review,
+yellow_urine,,Pending manual review,
+yellowing_of_eyes,,Pending manual review,
+acute_liver_failure,,Pending manual review,
+fluid_overload,,Pending manual review,
+swelling_of_stomach,,Pending manual review,
+swelled_lymph_nodes,swollen_lymph_nodes,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+malaise,,Pending manual review,
+blurred_and_distorted_vision,,Pending manual review,
+phlegm,,Pending manual review,
+throat_irritation,,Pending manual review,
+redness_of_eyes,,Pending manual review,
+sinus_pressure,,Pending manual review,
+runny_nose,,Pending manual review,
+congestion,,Pending manual review,
+chest_pain,chest_pain,Exact normalized match,Same symptom name after normalization
+weakness_in_limbs,,Pending manual review,
+fast_heart_rate,,Pending manual review,
+pain_during_bowel_movements,,Pending manual review,
+pain_in_anal_region,,Pending manual review,
+bloody_stool,,Pending manual review,
+irritation_in_anus,,Pending manual review,
+neck_pain,,Pending manual review,
+dizziness,dizziness,Exact normalized match,Same symptom name after normalization
+cramps,abdominal_pain,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+bruising,,Pending manual review,
+obesity,,Pending manual review,
+swollen_legs,,Pending manual review,
+swollen_blood_vessels,,Pending manual review,
+puffy_face_and_eyes,,Pending manual review,
+enlarged_thyroid,,Pending manual review,
+brittle_nails,,Pending manual review,
+swollen_extremeties,,Pending manual review,
+excessive_hunger,,Pending manual review,
+extra_marital_contacts,,Pending manual review,
+drying_and_tingling_lips,,Pending manual review,
+slurred_speech,,Pending manual review,
+knee_pain,,Pending manual review,
+hip_joint_pain,,Pending manual review,
+muscle_weakness,,Pending manual review,
+stiff_neck,stiff_neck,Exact normalized match,Same symptom name after normalization
+swelling_joints,,Pending manual review,
+movement_stiffness,,Pending manual review,
+spinning_movements,,Pending manual review,
+loss_of_balance,,Pending manual review,
+unsteadiness,,Pending manual review,
+weakness_of_one_body_side,,Pending manual review,
+loss_of_smell,,Pending manual review,
+bladder_discomfort,,Pending manual review,
+foul_smell_of urine,,Pending manual review,
+continuous_feel_of_urine,,Pending manual review,
+passage_of_gases,,Pending manual review,
+internal_itching,,Pending manual review,
+toxic_look_(typhos),,Pending manual review,
+depression,,Pending manual review,
+irritability,,Pending manual review,
+muscle_pain,muscle_joint_aches,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+altered_sensorium,,Pending manual review,
+red_spots_over_body,,Pending manual review,
+belly_pain,abdominal_pain,Suggested - manual review required,Candidate based on existing MedAssist SYMPTOM_MAP; not yet clinically validated.
+abnormal_menstruation,,Pending manual review,
+dischromic _patches,,Pending manual review,
+watering_from_eyes,,Pending manual review,
+increased_appetite,,Pending manual review,
+polyuria,,Pending manual review,
+family_history,,Pending manual review,
+mucoid_sputum,,Pending manual review,
+rusty_sputum,,Pending manual review,
+lack_of_concentration,,Pending manual review,
+visual_disturbances,,Pending manual review,
+receiving_blood_transfusion,,Pending manual review,
+receiving_unsterile_injections,,Pending manual review,
+coma,,Pending manual review,
+stomach_bleeding,,Pending manual review,
+distention_of_abdomen,,Pending manual review,
+history_of_alcohol_consumption,,Pending manual review,
+fluid_overload.1,,Pending manual review,
+blood_in_sputum,,Pending manual review,
+prominent_veins_on_calf,,Pending manual review,
+palpitations,,Pending manual review,
+painful_walking,,Pending manual review,
+pus_filled_pimples,,Pending manual review,
+blackheads,,Pending manual review,
+scurring,,Pending manual review,
+skin_peeling,,Pending manual review,
+silver_like_dusting,,Pending manual review,
+small_dents_in_nails,,Pending manual review,
+inflammatory_nails,,Pending manual review,
+blister,,Pending manual review,
+red_sore_around_nose,,Pending manual review,
+yellow_crust_ooze,,Pending manual review,

@@ -4,19 +4,27 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from backend.database.models import (
-    PatientSymptom,
-    RiskAssessment,
-)
+from backend.database.models import PatientSymptom, RiskAssessment
 from backend.services.security import get_db, get_current_user
 from backend.services.severity_evaluator import evaluate_severity
+
 from module4.emergency_case_identification.backend.services.emergency_identifier import (
     identify_emergency_cases,
 )
+
+from module4.risk_assessment_integration.backend.services.risk_score_calculator import (
+    calculate_risk_score,
+)
+
+from module4.risk_assessment_integration.backend.services.risk_categorizer import (
+    categorize_risk,
+)
+
 from module4.risk_assessment_integration.backend.risk_assessment_schema import (
     RiskAssessmentRequest,
     RiskAssessmentResponse,
 )
+
 
 router = APIRouter(
     prefix="/api/risk",
@@ -63,25 +71,47 @@ def create_risk_assessment(
         )
 
     try:
+        # Member 1: Existing severity evaluation
         severity_result = evaluate_severity(
             symptoms,
             patient_record.duration_days,
         )
+
+        # Member 3: Existing emergency identification
         emergency_result = identify_emergency_cases(symptoms)
+
+        # Member 2: Educational prototype score calculation
+        score_result = calculate_risk_score(
+            symptoms=symptoms,
+            duration_days=patient_record.duration_days,
+            age=patient_record.age,
+            blood_pressure=patient_record.blood_pressure or "Normal",
+            cholesterol_level=patient_record.cholesterol_level or "Normal",
+            severity_level=severity_result["severity_level"],
+        )
+
+        # Member 4: Educational prototype categorization
+        category_result = categorize_risk(
+            score_result["risk_score"]
+        )
+
     except ValueError as exc:
         raise HTTPException(
             status_code=400,
             detail=str(exc),
         )
 
+    risk_score = score_result["risk_score"]
+    risk_category = category_result["risk_category"]
+
     assessment_details = {
         "severity_assessment": severity_result,
         "emergency_assessment": emergency_result,
-        "risk_calculation_status": (
-            "Pending integration of Member 2 health risk calculation."
-        ),
-        "risk_categorization_status": (
-            "Pending integration of Member 4 risk categorization."
+        "risk_score_assessment": score_result,
+        "risk_categorization": category_result,
+        "assessment_notice": (
+            "Educational prototype only. "
+            "Not clinically validated and not for diagnosis or triage."
         ),
     }
 
@@ -89,8 +119,8 @@ def create_risk_assessment(
         user_id=current_user.id,
         patient_symptom_id=patient_record.id,
         severity_level=severity_result["severity_level"],
-        risk_score=None,
-        risk_category=None,
+        risk_score=risk_score,
+        risk_category=risk_category,
         emergency_flag=emergency_result["emergency_detected"],
         assessment_details=json.dumps(assessment_details),
     )
@@ -106,10 +136,13 @@ def create_risk_assessment(
             detail="Failed to save risk assessment.",
         )
 
-    combined_notice = (
-        severity_result["assessment_notice"]
-        + " "
-        + emergency_result["safety_notice"]
+    combined_notice = " ".join(
+        [
+            severity_result["assessment_notice"],
+            emergency_result["safety_notice"],
+            score_result["calculation_notice"],
+            category_result["categorization_notice"],
+        ]
     )
 
     return RiskAssessmentResponse(
@@ -118,8 +151,10 @@ def create_risk_assessment(
         severity_level=severity_result["severity_level"],
         symptom_count=severity_result["symptom_count"],
         duration_days=severity_result["duration_days"],
-        risk_score=None,
-        risk_category=None,
+        risk_score=risk_score,
+        risk_category=risk_category,
+        risk_score_breakdown=score_result["score_breakdown"],
+        category_explanation=category_result["category_explanation"],
         emergency_detected=emergency_result["emergency_detected"],
         emergency_level=emergency_result["emergency_level"],
         matched_symptoms=emergency_result["matched_symptoms"],
@@ -147,7 +182,7 @@ def get_risk_assessment_history(
     for record in records:
         try:
             details = json.loads(record.assessment_details or "{}")
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, TypeError):
             details = {}
 
         history.append(

@@ -1,0 +1,109 @@
+external_symptom,suggested_medassist_symptom,mapping_status,review_notes,feature_category,medassist_mapping_decision
+nodal_skin_eruptions,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,No direct mapping
+continuous_sneezing,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom,No direct mapping
+shivering,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom,Candidate: fever_chills; manual review required
+acidity,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Digestive symptom,No direct mapping
+ulcers_on_tongue,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Oral finding,No direct mapping
+muscle_wasting,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+spotting_ urination,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Urinary symptom / observation,No direct mapping
+weight_gain,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Clinical observation,No direct mapping
+anxiety,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Psychological symptom,No direct mapping
+cold_hands_and_feets,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+mood_swings,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Psychological symptom,No direct mapping
+restlessness,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom / behavioral observation,No direct mapping
+patches_in_throat,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Throat finding,No direct mapping
+irregular_sugar_level,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Laboratory / health indicator,No direct mapping
+high_fever,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom,Candidate: fever_chills; manual review required
+sunken_eyes,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+sweating,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom / physical observation,No direct mapping
+dehydration,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Clinical condition / sign,No direct mapping
+indigestion,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Digestive symptom,No direct mapping
+yellowish_skin,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,No direct mapping
+dark_urine,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Urinary / physical observation,No direct mapping
+pain_behind_the_eyes,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom,No direct mapping
+back_pain,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Pain symptom,No direct mapping
+constipation,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Digestive symptom,No direct mapping
+mild_fever,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom,Candidate: fever_chills; manual review required
+yellow_urine,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Urinary observation,No direct mapping
+yellowing_of_eyes,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+acute_liver_failure,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Medical condition,No direct mapping
+fluid_overload,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Clinical condition / finding,No direct mapping; duplicate source header warning
+swelling_of_stomach,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+malaise,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,General symptom,No direct mapping
+blurred_and_distorted_vision,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Visual symptom,No direct mapping
+phlegm,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Respiratory observation,No direct mapping
+throat_irritation,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Throat symptom,No direct mapping
+redness_of_eyes,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+sinus_pressure,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom,No direct mapping
+runny_nose,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Respiratory symptom,No direct mapping
+congestion,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Respiratory symptom,No direct mapping
+weakness_in_limbs,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Neurological / physical symptom,No direct mapping
+fast_heart_rate,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Clinical sign,No direct mapping
+pain_during_bowel_movements,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Digestive / pain symptom,No direct mapping
+pain_in_anal_region,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Pain symptom,No direct mapping
+bloody_stool,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Clinical sign / observation,No direct mapping
+irritation_in_anus,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Local symptom,No direct mapping
+neck_pain,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Pain symptom,No direct mapping
+bruising,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+obesity,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Health / risk indicator,No direct mapping
+swollen_legs,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+swollen_blood_vessels,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+puffy_face_and_eyes,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+enlarged_thyroid,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+brittle_nails,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+swollen_extremeties,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+excessive_hunger,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom,No direct mapping
+extra_marital_contacts,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Behavioral / exposure-related variable,No direct mapping; sensitive variable
+drying_and_tingling_lips,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom / physical observation,No direct mapping
+slurred_speech,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Neurological sign,No direct mapping
+knee_pain,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Pain symptom,No direct mapping
+hip_joint_pain,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Pain symptom,No direct mapping
+muscle_weakness,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom / physical finding,Candidate: fatigue_weakness; manual review required
+swelling_joints,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+movement_stiffness,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Musculoskeletal symptom,No direct mapping
+spinning_movements,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Neurological symptom,Candidate: dizziness; manual review required
+loss_of_balance,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Neurological symptom,No direct mapping
+unsteadiness,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Neurological symptom,No direct mapping
+weakness_of_one_body_side,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Neurological sign,No direct mapping
+loss_of_smell,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Sensory symptom,No direct mapping
+bladder_discomfort,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Urinary symptom,No direct mapping
+foul_smell_of urine,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Urinary observation,No direct mapping
+continuous_feel_of_urine,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Urinary symptom,Candidate: urinary_urgency; manual review required
+passage_of_gases,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Digestive observation,No direct mapping
+internal_itching,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom,Candidate: itching; manual review required
+toxic_look_(typhos),,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,General physical observation,No direct mapping
+depression,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Psychological symptom,No direct mapping
+irritability,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Psychological symptom,No direct mapping
+altered_sensorium,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Neurological sign,No direct mapping
+red_spots_over_body,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,Candidate: skin_rash; manual review required
+abnormal_menstruation,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Reproductive health observation,No direct mapping
+dischromic _patches,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,No direct mapping
+watering_from_eyes,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Eye symptom / observation,No direct mapping
+increased_appetite,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Appetite-related symptom,No direct mapping
+polyuria,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Urinary symptom,No direct mapping
+family_history,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Medical history / risk factor,No direct mapping
+mucoid_sputum,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Respiratory observation,No direct mapping
+rusty_sputum,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Respiratory observation,No direct mapping
+lack_of_concentration,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Cognitive symptom,No direct mapping
+visual_disturbances,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Visual symptom,No direct mapping
+receiving_blood_transfusion,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Medical history / exposure,No direct mapping
+receiving_unsterile_injections,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Medical history / exposure,No direct mapping
+coma,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Neurological emergency sign,No direct mapping
+stomach_bleeding,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Clinical sign / observation,No direct mapping
+distention_of_abdomen,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+history_of_alcohol_consumption,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Medical / behavioral history,No direct mapping
+fluid_overload.1,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Clinical condition / finding,Exclude from mapping pending duplicate-column investigation
+blood_in_sputum,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Respiratory clinical sign,No direct mapping
+prominent_veins_on_calf,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Physical sign,No direct mapping
+palpitations,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Symptom,No direct mapping
+painful_walking,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Pain / mobility symptom,No direct mapping
+pus_filled_pimples,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,No direct mapping
+blackheads,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,No direct mapping
+scurring,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Unclear skin-related dataset term,No direct mapping; verify source definition
+skin_peeling,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,No direct mapping
+silver_like_dusting,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,No direct mapping
+small_dents_in_nails,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Nail finding,No direct mapping
+inflammatory_nails,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Nail finding,No direct mapping
+blister,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,No direct mapping
+red_sore_around_nose,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,No direct mapping
+yellow_crust_ooze,,Pending manual review,Provisional data classification only; not clinically validated or approved for model integration.,Skin finding,No direct mapping

@@ -140,7 +140,7 @@ DISEASE_KNOWLEDGE_BASE = {
         "cause": "Obstruction of the appendiceal lumen by fecalith, lymphoid hyperplasia, or foreign body, leading to bacterial superinfection.",
         "symptom_hallmarks": ["Severe Right Lower Quadrant Abdominal Pain", "Nausea and Vomiting", "Fever", "Loss of Appetite"],
         "pathophysiology": "Intraluminal distension, ischemic transmural necrosis, and potential perforation.",
-        "recommended_action": "EMERGENT surgical evaluation and abdominal ultrasound / CT scan. NPO (do not eat or drink).",
+       "recommended_action": "If appendicitis is a concern, seek prompt assessment by a qualified healthcare professional. This model prediction is not a diagnosis.",
         "urgency": "Surgical Emergency"
     },
     "Crohn's Disease": {
@@ -375,7 +375,12 @@ def generate_clinical_explanation(
         "cause": knowledge["cause"],
         "pathophysiology": knowledge["pathophysiology"],
         "clinical_reason": reason_text,
-        "recommended_action": knowledge["recommended_action"],
-        "urgency": knowledge["urgency"],
+        "recommended_action": (
+    "Discuss your symptoms and this model result with a qualified "
+    "healthcare professional. This model cannot determine whether "
+    "tests or treatment are needed. Seek urgent medical care for "
+    "severe, sudden, or rapidly worsening symptoms."
+),
+        "urgency": "Not assessed by the disease prediction model",
         "matched_symptoms": symptom_display
     }

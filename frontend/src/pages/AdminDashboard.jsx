@@ -6,7 +6,10 @@ import AdminSidebar from '../components/AdminSidebar'
 import AdminNavbar from '../components/AdminNavbar'
 import DashboardCard from '../components/DashboardCard'
 import LoadingIndicator from '../components/LoadingIndicator'
+import AdminAnalytics from '../components/AdminAnalytics'
+
 import { adminService } from '../services/adminService'
+
 import AdminDoctors from './AdminDoctors'
 import AdminPatients from './AdminPatients'
 import AdminUsers from './AdminUsers'
@@ -30,6 +33,7 @@ export default function AdminDashboard({
     try {
       setLoading(true)
       setError('')
+
       const data = await adminService.getDashboardStats(token)
       setStats(data)
     } catch (err) {
@@ -39,7 +43,7 @@ export default function AdminDashboard({
     }
   }
 
-   useEffect(() => {
+  useEffect(() => {
     let cancelled = false
 
     async function loadStats() {
@@ -70,6 +74,7 @@ export default function AdminDashboard({
   return (
     <div className="admin-shell">
       <div className="app-container">
+
         <AdminSidebar
           activePage={activePage}
           onNavigate={onNavigate}
@@ -77,6 +82,7 @@ export default function AdminDashboard({
         />
 
         <div className="main-content">
+
           <AdminNavbar
             pageTitle={activePage}
             user={user}
@@ -84,9 +90,11 @@ export default function AdminDashboard({
           />
 
           <main className="page-body">
+
             {activePage === 'Dashboard' ? (
               <>
                 <h1 className="page-title">System Overview</h1>
+
                 <p className="page-subtitle">
                   MedAssist AI administration dashboard
                 </p>
@@ -99,42 +107,51 @@ export default function AdminDashboard({
                   Refresh Data
                 </button>
 
-                {error && <p className="alert alert-error">{error}</p>}
+                {error && (
+                  <p className="alert alert-error">{error}</p>
+                )}
 
                 {loading ? (
                   <LoadingIndicator message="Loading dashboard..." />
                 ) : stats ? (
                   <>
                     <div className="dashboard-grid">
+
                       <DashboardCard
                         title="Total Users"
                         value={stats.total_users ?? 0}
                         icon="Users"
                       />
+
                       <DashboardCard
                         title="Total Patients"
                         value={stats.total_patients ?? 0}
                         icon="Patients"
                       />
+
                       <DashboardCard
                         title="Total Doctors"
                         value={stats.total_doctors ?? 0}
                         icon="Doctors"
                       />
+
                       <DashboardCard
                         title="Total Clinics"
                         value={stats.total_clinics ?? 0}
                         icon="Clinics"
                       />
+
                       <DashboardCard
                         title="Active Accounts"
                         value={stats.active_accounts ?? 0}
                         icon="Active"
                       />
+
                     </div>
 
                     <section className="card">
                       <h3>Recent Registrations</h3>
+
                       <div className="table-responsive">
                         <table className="data-table">
                           <thead>
@@ -146,6 +163,7 @@ export default function AdminDashboard({
                               <th>Status</th>
                             </tr>
                           </thead>
+
                           <tbody>
                             {(stats.recent_registrations || []).map(item => (
                               <tr key={item.id}>
@@ -167,27 +185,38 @@ export default function AdminDashboard({
                   <p>No dashboard data available.</p>
                 )}
               </>
-                    ) : activePage === 'Manage Doctors' ? (
-                      <AdminDoctors token={token} />
-                  ) : activePage === 'Manage Patients' ? (
-                     <AdminPatients token={token} />
-                     ) : activePage === 'Manage Users' ? (
-                       <AdminUsers token={token} />
-                       ) : activePage === 'Manage Clinics' ? (
-                        <AdminClinics token={token} />
-                          ) : activePage === 'Manage Roles' ? (
-                         <AdminRoles token={token} />
-                         )  : activePage === 'Assignments' ? (
-                            <AdminAssignments token={token} />
-                         ) : activePage === 'Account Settings' ? (
-                              <AdminAccount token={token} />
 
-                      ) : (
+            ) : activePage === 'Analytics Dashboard' ? (
+              <AdminAnalytics token={token} />
+
+            ) : activePage === 'Manage Doctors' ? (
+              <AdminDoctors token={token} />
+
+            ) : activePage === 'Manage Patients' ? (
+              <AdminPatients token={token} />
+
+            ) : activePage === 'Manage Users' ? (
+              <AdminUsers token={token} />
+
+            ) : activePage === 'Manage Clinics' ? (
+              <AdminClinics token={token} />
+
+            ) : activePage === 'Manage Roles' ? (
+              <AdminRoles token={token} />
+
+            ) : activePage === 'Assignments' ? (
+              <AdminAssignments token={token} />
+
+            ) : activePage === 'Account Settings' ? (
+              <AdminAccount token={token} />
+
+            ) : (
               <section className="card">
                 <h1 className="page-title">{activePage}</h1>
                 <p>This section will be integrated next.</p>
               </section>
             )}
+
           </main>
         </div>
       </div>
