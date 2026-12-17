@@ -1,0 +1,282 @@
+.dpa-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  max-width: 100%;
+  box-sizing: border-box;
+  color: #203044;
+}
+
+.dpa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dpa-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #087e8b;
+  margin-bottom: 4px;
+}
+
+.dpa-header h2 {
+  margin: 0;
+  color: #0f172a;
+}
+
+.dpa-subtitle {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.dpa-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dpa-updated-tag {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.dpa-refresh-btn {
+  background: #087e8b;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dpa-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dpa-filters-bar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dpa-preset-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dpa-filter-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+}
+
+.dpa-filter-btn.active {
+  background: #087e8b;
+  border-color: #087e8b;
+  color: #ffffff;
+}
+
+.dpa-custom-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.dpa-custom-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.dpa-custom-form input {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.dpa-apply-btn {
+  background: #0f766e;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dpa-state-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+  color: #334155;
+}
+
+.dpa-error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.dpa-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.dpa-kpi-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dpa-kpi-primary {
+  background: #e6f7f8;
+  border-color: #99e2e8;
+}
+
+.dpa-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.dpa-kpi-value {
+  font-size: 1.55rem;
+  color: #087e8b;
+}
+
+.dpa-kpi-text {
+  font-size: 1.15rem;
+  word-break: break-word;
+}
+
+.dpa-kpi-card small {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.dpa-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dpa-chart-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.dpa-chart-wide {
+  grid-column: 1 / -1;
+}
+
+.dpa-chart-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.dpa-chart-note {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.dpa-chart-box {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+.dpa-muted-box p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.dpa-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+
+.dpa-table-wrap h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.dpa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.dpa-table th,
+.dpa-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.dpa-table th {
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 700;
+}
+
+.dpa-disclaimer {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .dpa-section {
+    padding: 16px;
+  }
+  .dpa-chart-box {
+    height: 230px;
+  }
+}

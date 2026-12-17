@@ -1,5 +1,6 @@
-﻿const navItems = [
+const navItems = [
   { label: 'Dashboard', icon: '▦' },
+  { label: 'Prediction Analytics', icon: '◔' },
   { label: 'Manage Users', icon: '♙' },
   { label: 'Manage Patients', icon: '♡' },
   { label: 'Manage Doctors', icon: '⚕' },

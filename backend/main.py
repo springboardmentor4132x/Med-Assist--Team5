@@ -30,6 +30,9 @@ from backend.routes.clinic import router as clinic_router
 from module6.health_reports.backend.routes.health_reports import (
     router as health_reports_router,
 )
+from module7.disease_prediction_analytics.backend.routes.disease_analytics import (
+    router as disease_analytics_router,
+)
 
 # --------------------------------------------------
 # 1. DATABASE CONFIGURATION
@@ -69,6 +72,7 @@ app.include_router(admin_router)
 app.include_router(doctor_router)
 app.include_router(clinic_router)
 app.include_router(health_reports_router)
+app.include_router(disease_analytics_router)
 
 # --------------------------------------------------
 # 3. CORS CONFIGURATION

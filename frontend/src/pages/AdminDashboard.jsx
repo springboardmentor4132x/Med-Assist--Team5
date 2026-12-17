@@ -14,6 +14,7 @@ import AdminClinics from './AdminClinics'
 import AdminRoles from './AdminRoles'
 import AdminAccount from './AdminAccount'
 import AdminAssignments from './AdminAssignments'
+import DiseasePredictionAnalytics from '../../../module7/disease_prediction_analytics/frontend/components/DiseasePredictionAnalytics'
 
 export default function AdminDashboard({
   user,
@@ -181,6 +182,8 @@ export default function AdminDashboard({
                             <AdminAssignments token={token} />
                          ) : activePage === 'Account Settings' ? (
                               <AdminAccount token={token} />
+                         ) : activePage === 'Prediction Analytics' ? (
+                              <DiseasePredictionAnalytics token={token} />
 
                       ) : (
               <section className="card">
