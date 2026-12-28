@@ -1,0 +1,295 @@
+{
+    "evaluation_type": "Stratified held-out test evaluation",
+    "dataset": "expanded_symptom_disease_dataset.csv",
+    "dataset_sha256": "97100fc2f4b8c553c65a031eae77169f629cc18ceb5bc91fd8b6b5101b7d0a84",
+    "dataset_records_after_duplicate_removal": 1320,
+    "disease_classes": 33,
+    "input_features": [
+        "Age",
+        "Gender",
+        "Blood Pressure",
+        "Cholesterol Level",
+        "fever_chills",
+        "fatigue_weakness",
+        "sore_throat",
+        "headache",
+        "muscle_joint_aches",
+        "skin_rash",
+        "mouth_ulcers",
+        "swollen_lymph_nodes",
+        "night_sweats",
+        "cough",
+        "difficulty_breathing",
+        "chest_pain",
+        "wheezing",
+        "nausea_vomiting",
+        "diarrhea",
+        "abdominal_pain",
+        "loss_of_appetite",
+        "unexplained_weight_loss",
+        "dizziness",
+        "stiff_neck",
+        "joint_swelling",
+        "painful_urination",
+        "urinary_urgency",
+        "itching"
+    ],
+    "excluded_features": [
+        "Disease",
+        "duration_days"
+    ],
+    "training_records": 1056,
+    "testing_records": 264,
+    "test_size": 0.2,
+    "random_state": 42,
+    "model": "RandomForestClassifier",
+    "model_parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+    },
+    "top_k_accuracy": {
+        "top_1_accuracy": 0.7727272727272727,
+        "top_3_accuracy": 0.9431818181818182,
+        "top_5_accuracy": 0.9734848484848485
+    },
+    "top_1_accuracy": 0.7727272727272727,
+    "macro_precision": 0.7868085618085617,
+    "macro_recall": 0.7727272727272727,
+    "macro_f1_score": 0.7653873617495908,
+    "classification_report": {
+        "Acute HIV Infection": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+        },
+        "Allergic Rhinitis": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 8.0
+        },
+        "Appendicitis": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 8.0
+        },
+        "Asthma": {
+            "precision": 0.8333333333333334,
+            "recall": 0.625,
+            "f1-score": 0.7142857142857143,
+            "support": 8.0
+        },
+        "Bronchitis": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1-score": 0.4,
+            "support": 8.0
+        },
+        "COVID-19 / Acute Respiratory Syndrome": {
+            "precision": 0.625,
+            "recall": 0.625,
+            "f1-score": 0.625,
+            "support": 8.0
+        },
+        "Chickenpox": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1-score": 0.9333333333333333,
+            "support": 8.0
+        },
+        "Chronic Obstructive Pulmonary Disease (COPD)": {
+            "precision": 0.6363636363636364,
+            "recall": 0.875,
+            "f1-score": 0.7368421052631579,
+            "support": 8.0
+        },
+        "Common Cold": {
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1-score": 0.6666666666666666,
+            "support": 8.0
+        },
+        "Coronary Artery Disease": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 8.0
+        },
+        "Crohn's Disease": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+        },
+        "Dengue Fever": {
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1-score": 0.3333333333333333,
+            "support": 8.0
+        },
+        "Diabetes Mellitus": {
+            "precision": 0.8571428571428571,
+            "recall": 0.75,
+            "f1-score": 0.8,
+            "support": 8.0
+        },
+        "Gastroenteritis": {
+            "precision": 0.7,
+            "recall": 0.875,
+            "f1-score": 0.7777777777777778,
+            "support": 8.0
+        },
+        "Hypertension": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1-score": 0.5,
+            "support": 8.0
+        },
+        "Infectious Mononucleosis": {
+            "precision": 0.6363636363636364,
+            "recall": 0.875,
+            "f1-score": 0.7368421052631579,
+            "support": 8.0
+        },
+        "Influenza": {
+            "precision": 0.7142857142857143,
+            "recall": 0.625,
+            "f1-score": 0.6666666666666666,
+            "support": 8.0
+        },
+        "Lyme Disease": {
+            "precision": 0.625,
+            "recall": 0.625,
+            "f1-score": 0.625,
+            "support": 8.0
+        },
+        "Malaria": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+        },
+        "Measles": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1-score": 0.9333333333333333,
+            "support": 8.0
+        },
+        "Migraine": {
+            "precision": 0.8571428571428571,
+            "recall": 0.75,
+            "f1-score": 0.8,
+            "support": 8.0
+        },
+        "Osteoporosis": {
+            "precision": 0.7777777777777778,
+            "recall": 0.875,
+            "f1-score": 0.8235294117647058,
+            "support": 8.0
+        },
+        "Other Viral or Bacterial Infections": {
+            "precision": 0.6666666666666666,
+            "recall": 0.75,
+            "f1-score": 0.7058823529411765,
+            "support": 8.0
+        },
+        "Pneumonia": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1-score": 0.5714285714285714,
+            "support": 8.0
+        },
+        "Rheumatoid Arthritis": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 8.0
+        },
+        "Sinusitis": {
+            "precision": 0.7272727272727273,
+            "recall": 1.0,
+            "f1-score": 0.8421052631578947,
+            "support": 8.0
+        },
+        "Streptococcal Pharyngitis": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+        },
+        "Stroke": {
+            "precision": 0.3333333333333333,
+            "recall": 0.375,
+            "f1-score": 0.35294117647058826,
+            "support": 8.0
+        },
+        "Systemic Lupus Erythematosus (SLE)": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+        },
+        "Tuberculosis": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+        },
+        "Typhoid Fever": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+        },
+        "Ulcerative Colitis": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 8.0
+        },
+        "Urinary Tract Infection (UTI)": {
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1-score": 0.875,
+            "support": 8.0
+        },
+        "accuracy": 0.7727272727272727,
+        "macro avg": {
+            "precision": 0.7868085618085617,
+            "recall": 0.7727272727272727,
+            "f1-score": 0.7653873617495908,
+            "support": 264.0
+        },
+        "weighted avg": {
+            "precision": 0.7868085618085617,
+            "recall": 0.7727272727272727,
+            "f1-score": 0.7653873617495908,
+            "support": 264.0
+        }
+    },
+    "limitations": [
+        "Evaluation uses the supplied dataset only.",
+        "Synthetic data performance does not establish real-world clinical accuracy.",
+        "Model scores are not clinically validated disease probabilities.",
+        "This evaluation model is separate from the active application prediction model."
+    ]
+}

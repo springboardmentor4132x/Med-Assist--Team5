@@ -9,6 +9,7 @@ from backend.database.models import (
     PatientSymptom,
     DoctorPatientAssignment,
     ClinicDoctorAssignment,
+    ClinicalRecordDoctorAssignment,
 )
 
 router = APIRouter(prefix="/clinic", tags=["Clinic Management"])
@@ -18,12 +19,24 @@ router = APIRouter(prefix="/clinic", tags=["Clinic Management"])
 def get_current_clinic(
     current_user: User = Depends(get_current_user),
 ):
-    if current_user.role.lower() != "clinic":
+    if (current_user.role or "").lower() != "clinic":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Clinic access only",
         )
     return current_user
+
+
+# Get the doctors associated with this clinic
+def get_clinic_doctor_ids(db: Session, clinic_id: int):
+    return {
+        doctor_id
+        for (doctor_id,) in db.query(
+            ClinicDoctorAssignment.doctor_id
+        ).filter(
+            ClinicDoctorAssignment.clinic_id == clinic_id
+        ).all()
+    }
 
 
 # 1. Clinic Dashboard Overview
@@ -32,27 +45,27 @@ def clinic_dashboard(
     db: Session = Depends(get_db),
     clinic: User = Depends(get_current_clinic),
 ):
-    doctor_ids = db.query(
-        ClinicDoctorAssignment.doctor_id
-    ).filter(
-        ClinicDoctorAssignment.clinic_id == clinic.id
-    ).subquery()
+    doctor_ids = get_clinic_doctor_ids(db, clinic.id)
 
-    total_doctors = db.query(
-        func.count(func.distinct(ClinicDoctorAssignment.doctor_id))
-    ).filter(
-        ClinicDoctorAssignment.clinic_id == clinic.id
-    ).scalar() or 0
+    total_doctors = len(doctor_ids)
 
-    total_patients = db.query(
-        func.count(func.distinct(DoctorPatientAssignment.patient_id))
-    ).join(
-        ClinicDoctorAssignment,
-        ClinicDoctorAssignment.doctor_id
-        == DoctorPatientAssignment.doctor_id,
-    ).filter(
-        ClinicDoctorAssignment.clinic_id == clinic.id
-    ).scalar() or 0
+    patient_ids = set()
+
+    if doctor_ids:
+        manual_patient_ids = db.query(
+            DoctorPatientAssignment.patient_id
+        ).filter(
+            DoctorPatientAssignment.doctor_id.in_(doctor_ids)
+        ).distinct().all()
+
+        clinical_patient_ids = db.query(
+            ClinicalRecordDoctorAssignment.patient_id
+        ).filter(
+            ClinicalRecordDoctorAssignment.doctor_id.in_(doctor_ids)
+        ).distinct().all()
+
+        patient_ids.update(row[0] for row in manual_patient_ids)
+        patient_ids.update(row[0] for row in clinical_patient_ids)
 
     return {
         "clinic": {
@@ -61,7 +74,7 @@ def clinic_dashboard(
             "email": clinic.email,
         },
         "total_doctors": total_doctors,
-        "total_patients": total_patients,
+        "total_patients": len(patient_ids),
     }
 
 
@@ -100,29 +113,46 @@ def clinic_patients(
     db: Session = Depends(get_db),
     clinic: User = Depends(get_current_clinic),
 ):
-    patients = db.query(
-        User,
-        DoctorPatientAssignment.doctor_id,
-    ).join(
-        DoctorPatientAssignment,
-        DoctorPatientAssignment.patient_id == User.id,
-    ).join(
-        ClinicDoctorAssignment,
-        ClinicDoctorAssignment.doctor_id
-        == DoctorPatientAssignment.doctor_id,
-    ).filter(
-        ClinicDoctorAssignment.clinic_id == clinic.id,
-        User.role == "patient",
-    ).order_by(User.id.desc()).all()
+    doctor_ids = get_clinic_doctor_ids(db, clinic.id)
+
+    patient_doctors = {}
+
+    if doctor_ids:
+        # Legacy manual patient-level assignments
+        manual_assignments = db.query(
+            DoctorPatientAssignment.patient_id,
+            DoctorPatientAssignment.doctor_id,
+        ).filter(
+            DoctorPatientAssignment.doctor_id.in_(doctor_ids)
+        ).all()
+
+        for patient_id, doctor_id in manual_assignments:
+            patient_doctors.setdefault(patient_id, doctor_id)
+
+        # New automatic clinical-record assignments
+        clinical_assignments = db.query(
+            ClinicalRecordDoctorAssignment.patient_id,
+            ClinicalRecordDoctorAssignment.doctor_id,
+        ).filter(
+            ClinicalRecordDoctorAssignment.doctor_id.in_(doctor_ids)
+        ).order_by(
+            ClinicalRecordDoctorAssignment.assigned_at.desc()
+        ).all()
+
+        for patient_id, doctor_id in clinical_assignments:
+            # Prefer the latest clinical assignment for display
+            patient_doctors[patient_id] = doctor_id
 
     items = []
-    seen = set()
 
-    for patient, doctor_id in patients:
-        if patient.id in seen:
+    for patient_id, doctor_id in patient_doctors.items():
+        patient = db.query(User).filter(
+            User.id == patient_id,
+            User.role == "patient",
+        ).first()
+
+        if not patient:
             continue
-
-        seen.add(patient.id)
 
         doctor = db.query(User).filter(
             User.id == doctor_id,
@@ -138,35 +168,77 @@ def clinic_patients(
             "assigned_doctor_name": doctor.full_name if doctor else None,
         })
 
+    items.sort(key=lambda item: item["id"], reverse=True)
+
     return {
         "items": items,
         "total": len(items),
     }
 
 
-# 4. Patient details – only within this clinic
+# 4. Patient details - only within this clinic
 @router.get("/patients/{patient_id}")
 def clinic_patient_details(
     patient_id: int,
     db: Session = Depends(get_db),
     clinic: User = Depends(get_current_clinic),
 ):
-    assignment = db.query(
-        DoctorPatientAssignment
-    ).join(
-        ClinicDoctorAssignment,
-        ClinicDoctorAssignment.doctor_id
-        == DoctorPatientAssignment.doctor_id,
-    ).filter(
-        ClinicDoctorAssignment.clinic_id == clinic.id,
-        DoctorPatientAssignment.patient_id == patient_id,
-    ).first()
+    doctor_ids = get_clinic_doctor_ids(db, clinic.id)
 
-    if not assignment:
+    if not doctor_ids:
         raise HTTPException(
             status_code=404,
             detail="Patient not found in this clinic",
         )
+
+    # Find clinical records assigned to doctors of this clinic
+    clinical_assignments = db.query(
+        ClinicalRecordDoctorAssignment
+    ).filter(
+        ClinicalRecordDoctorAssignment.patient_id == patient_id,
+        ClinicalRecordDoctorAssignment.doctor_id.in_(doctor_ids),
+    ).order_by(
+        ClinicalRecordDoctorAssignment.assigned_at.desc()
+    ).all()
+
+    if clinical_assignments:
+        # Record-level access: do not expose other patient records
+        assigned_record_ids = {
+            assignment.patient_symptom_id
+            for assignment in clinical_assignments
+        }
+
+        assigned_doctor_id = clinical_assignments[0].doctor_id
+
+        records = db.query(PatientSymptom).filter(
+            PatientSymptom.user_id == patient_id,
+            PatientSymptom.id.in_(assigned_record_ids),
+        ).order_by(
+            PatientSymptom.created_at.desc()
+        ).all()
+
+    else:
+        # Preserve legacy manual patient-level access
+        manual_assignment = db.query(
+            DoctorPatientAssignment
+        ).filter(
+            DoctorPatientAssignment.patient_id == patient_id,
+            DoctorPatientAssignment.doctor_id.in_(doctor_ids),
+        ).first()
+
+        if not manual_assignment:
+            raise HTTPException(
+                status_code=404,
+                detail="Patient not found in this clinic",
+            )
+
+        assigned_doctor_id = manual_assignment.doctor_id
+
+        records = db.query(PatientSymptom).filter(
+            PatientSymptom.user_id == patient_id
+        ).order_by(
+            PatientSymptom.created_at.desc()
+        ).all()
 
     patient = db.query(User).filter(
         User.id == patient_id,
@@ -180,15 +252,9 @@ def clinic_patient_details(
         )
 
     doctor = db.query(User).filter(
-        User.id == assignment.doctor_id,
+        User.id == assigned_doctor_id,
         User.role == "doctor",
     ).first()
-
-    records = db.query(PatientSymptom).filter(
-        PatientSymptom.user_id == patient_id
-    ).order_by(
-        PatientSymptom.created_at.desc()
-    ).all()
 
     return {
         "patient": {
@@ -231,4 +297,3 @@ def clinic_profile(
         "is_active": clinic.is_active,
         "created_at": clinic.created_at,
     }
-

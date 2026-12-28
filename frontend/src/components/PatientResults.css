@@ -447,3 +447,81 @@
   opacity: 0.65;
   cursor: not-allowed;
 }
+
+/* Automatic specialist assignment */
+.specialist-assignment-panel {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-left: 4px solid #0d9488;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 22px 0;
+  box-shadow: 0 5px 18px rgba(23, 37, 84, 0.06);
+}
+
+.specialist-assignment-details {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  margin-top: 14px;
+  background: #f0fdfa;
+  border-radius: 12px;
+}
+
+.specialist-doctor-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0d9488;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.specialist-assignment-details strong,
+.specialist-assignment-message strong {
+  display: block;
+  color: #172554;
+  font-size: 17px;
+}
+
+.specialist-assignment-details p,
+.specialist-assignment-message p {
+  margin: 5px 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.specialist-assignment-details span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.specialist-assignment-message {
+  margin-top: 14px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 10px;
+}
+
+.specialist-assignment-note {
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .specialist-assignment-panel {
+    padding: 16px;
+  }
+
+  .specialist-assignment-details {
+    align-items: flex-start;
+    padding: 14px;
+  }
+}

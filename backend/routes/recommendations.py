@@ -51,6 +51,15 @@ def generate_recommendation_bundle(
         or prediction_data.get("predicted_disease")
     )
 
+    # Extract confidence from the actual expanded prediction structure.
+    primary_prediction = prediction_data.get("primary_prediction") or {}
+
+    confidence_tier = (
+        primary_prediction.get("confidence_tier")
+        or prediction_data.get("confidence_tier")
+        or prediction_data.get("confidence")
+    )
+
     matched_emergency = (
         risk.get("matched_emergency_symptoms")
         or risk.get("matched_symptoms")
@@ -64,11 +73,12 @@ def generate_recommendation_bundle(
         **patient,
         "predicted_disease": predicted_disease,
         "prediction_outcome": prediction_data.get("prediction_outcome"),
-        "confidence_tier": prediction_data.get("confidence_tier"),
+        "confidence_tier": confidence_tier,
         "top_predictions": prediction_data.get("top_predictions", []),
         "emergency_detected": emergency_detected,
         "emergency_level": emergency_level,
         "matched_emergency_symptoms": matched_emergency,
+        "risk_category": risk.get("risk_category"),
         "severity_level": risk.get("severity_level"),
     }
 

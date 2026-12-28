@@ -1,4 +1,5 @@
-﻿import io
+﻿
+import io
 import json
 from html import escape
 from typing import Any, Dict, Optional
@@ -7,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
+
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
@@ -19,8 +21,14 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
-
-from backend.database.models import HealthReport, PatientSymptom, User
+from backend.database.models import (
+    HealthReport,
+    PatientSymptom,
+    RiskAssessment,
+    DoctorPatientAssignment,
+    ClinicalRecordDoctorAssignment,
+    User,
+)
 from backend.services.security import get_current_user, get_db
 
 
@@ -43,9 +51,6 @@ def create_health_report(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    print("HEALTH REPORT DEBUG")
-    print("Requested patient ID:", payload.patient_symptom_id)
-    print("Authenticated user ID:", current_user.id)
     patient = db.query(PatientSymptom).filter(
         PatientSymptom.id == payload.patient_symptom_id,
         PatientSymptom.user_id == current_user.id,
@@ -56,6 +61,77 @@ def create_health_report(
             status_code=404,
             detail="Patient record not found",
         )
+
+    # Retrieve the detailed Module 4 risk assessment.
+    risk_data = dict(payload.risk_assessment or {})
+    assessment_id = risk_data.get("assessment_id")
+
+    if assessment_id is not None:
+        risk_record = db.query(RiskAssessment).filter(
+            RiskAssessment.id == assessment_id,
+            RiskAssessment.user_id == current_user.id,
+            RiskAssessment.patient_symptom_id == patient.id,
+        ).first()
+
+        if risk_record is not None:
+            try:
+                assessment_details = json.loads(
+                    risk_record.assessment_details or "{}"
+                )
+            except (TypeError, json.JSONDecodeError):
+                assessment_details = {}
+
+            severity = assessment_details.get(
+                "severity_assessment", {}
+            )
+            emergency = assessment_details.get(
+                "emergency_assessment", {}
+            )
+            score = assessment_details.get(
+                "risk_score_assessment", {}
+            )
+            categorization = assessment_details.get(
+                "risk_categorization", {}
+            )
+
+            risk_data.update({
+                "severity_level": risk_record.severity_level,
+                "risk_score": risk_record.risk_score,
+                "risk_category": risk_record.risk_category,
+                "emergency_flag": risk_record.emergency_flag,
+                "emergency_detected": emergency.get(
+                    "emergency_detected",
+                    risk_record.emergency_flag,
+                ),
+                "emergency_level": emergency.get(
+                    "emergency_level"
+                ),
+                "matched_symptoms": emergency.get(
+                    "matched_symptoms", []
+                ),
+                "emergency_message": emergency.get("message"),
+                "emergency_safety_notice": emergency.get(
+                    "safety_notice"
+                ),
+                "severity_explanation": severity.get(
+                    "severity_explanation"
+                ),
+                "category_explanation": categorization.get(
+                    "category_explanation"
+                ),
+                "risk_score_breakdown": score.get(
+                    "score_breakdown", {}
+                ),
+                "assessment_notice": assessment_details.get(
+                    "assessment_notice"
+                ),
+                "risk_score_notice": score.get(
+                    "calculation_notice"
+                ),
+                "categorization_notice": categorization.get(
+                    "categorization_notice"
+                ),
+            })
 
     try:
         try:
@@ -80,7 +156,7 @@ def create_health_report(
                 ),
             },
             "prediction": payload.prediction,
-            "risk_assessment": payload.risk_assessment,
+            "risk_assessment": risk_data,
             "recommendations": payload.recommendations,
             "disclaimer": (
                 "Educational demonstration only. This report is not a "
@@ -107,12 +183,12 @@ def create_health_report(
             "report_data": report_data,
         }
 
-    except Exception:
+    except Exception as error:
         db.rollback()
         raise HTTPException(
             status_code=500,
             detail="Unable to create health report",
-        )
+        ) from error
 
 
 @router.get("/")
@@ -166,8 +242,6 @@ def get_health_report(
         "report_data": json.loads(report.report_data),
     }
 
-
-
 @router.get("/{report_id}/download")
 def download_health_report(
     report_id: int,
@@ -175,8 +249,7 @@ def download_health_report(
     current_user: User = Depends(get_current_user),
 ):
     report = db.query(HealthReport).filter(
-        HealthReport.id == report_id,
-        HealthReport.user_id == current_user.id,
+        HealthReport.id == report_id
     ).first()
 
     if report is None:
@@ -185,10 +258,118 @@ def download_health_report(
             detail="Health report not found",
         )
 
+    user_role = (current_user.role or "").lower()
+
+    if user_role == "doctor":
+        clinical_assignments = (
+            db.query(ClinicalRecordDoctorAssignment)
+            .filter(
+                ClinicalRecordDoctorAssignment.doctor_id
+                == current_user.id,
+                ClinicalRecordDoctorAssignment.patient_id
+                == report.user_id,
+            )
+            .all()
+        )
+
+        if clinical_assignments:
+            has_access = any(
+                assignment.patient_symptom_id
+                == report.patient_symptom_id
+                for assignment in clinical_assignments
+            )
+        else:
+            manual_assignment = (
+                db.query(DoctorPatientAssignment)
+                .filter(
+                    DoctorPatientAssignment.doctor_id
+                    == current_user.id,
+                    DoctorPatientAssignment.patient_id
+                    == report.user_id,
+                )
+                .first()
+            )
+
+            has_access = manual_assignment is not None
+
+        if not has_access:
+            raise HTTPException(
+                status_code=404,
+                detail="Health report not found",
+            )
+
+    elif user_role == "patient":
+        if report.user_id != current_user.id:
+            raise HTTPException(
+                status_code=404,
+                detail="Health report not found",
+            )
+
+    else:
+        raise HTTPException(
+            status_code=404,
+            detail="Health report not found",
+        )
+
     try:
         report_data = json.loads(report.report_data)
-
         buffer = io.BytesIO()
+
+        # Enrich existing reports with the original Module 4 risk assessment.
+        risk_data = report_data.get("risk_assessment") or {}
+        assessment_id = risk_data.get("assessment_id")
+
+        if assessment_id:
+            risk_record = db.query(RiskAssessment).filter(
+                RiskAssessment.id == assessment_id,
+                RiskAssessment.user_id == report.user_id,
+                RiskAssessment.patient_symptom_id
+                == report.patient_symptom_id,
+            ).first()
+
+            if risk_record:
+                try:
+                    details = json.loads(
+                        risk_record.assessment_details or "{}"
+                    )
+                except (TypeError, ValueError):
+                    details = {}
+
+                severity = details.get("severity_assessment") or {}
+                emergency = details.get("emergency_assessment") or {}
+                score = details.get("risk_score_assessment") or {}
+                categorization = details.get("risk_categorization") or {}
+
+                risk_data.update({
+                    "severity_level": risk_record.severity_level,
+                    "risk_score": risk_record.risk_score,
+                    "risk_category": risk_record.risk_category,
+                    "emergency_flag": risk_record.emergency_flag,
+                    "assessment_id": risk_record.id,
+                    "emergency_detected": emergency.get(
+                        "emergency_detected",
+                        risk_record.emergency_flag,
+                    ),
+                    "emergency_level": emergency.get("emergency_level"),
+                    "matched_symptoms": emergency.get("matched_symptoms", []),
+                    "emergency_message": emergency.get("message"),
+                    "severity_explanation": severity.get(
+                        "severity_explanation"
+                    ),
+                    "category_explanation": categorization.get(
+                        "category_explanation"
+                    ),
+                    "score_breakdown": score.get("score_breakdown", {}),
+                    "assessment_notice": details.get("assessment_notice"),
+                    "severity_notice": severity.get("assessment_notice"),
+                    "emergency_safety_notice": emergency.get("safety_notice"),
+                    "calculation_notice": score.get("calculation_notice"),
+                    "categorization_notice": categorization.get(
+                        "categorization_notice"
+                    ),
+                })
+
+                report_data["risk_assessment"] = risk_data
 
         document = SimpleDocTemplate(
             buffer,
@@ -262,21 +443,40 @@ def download_health_report(
             if isinstance(value, bool):
                 return "Yes" if value else "No"
 
+            if isinstance(value, str):
+                status_labels = {
+                    "emergency_priority": "Emergency Priority",
+                    "normal": "Normal",
+                    "completed": "Completed",
+                    "pending": "Pending",
+                    "unavailable": "Unavailable",
+                }
+
+                normalized_value = value.strip().lower()
+
+                if normalized_value in status_labels:
+                    return status_labels[normalized_value]
+
             if isinstance(value, list):
                 if not value:
                     return "None recorded"
-                return ", ".join(display_value(item) for item in value)
+
+                return ", ".join(
+                    display_value(item) for item in value
+                )
 
             if isinstance(value, dict):
                 if not value:
                     return "None recorded"
 
                 parts = []
+
                 for key, item in value.items():
                     parts.append(
                         f"{key.replace('_', ' ').title()}: "
                         f"{display_value(item)}"
                     )
+
                 return "; ".join(parts)
 
             return str(value)
@@ -305,7 +505,10 @@ def download_health_report(
             for label, value in rows:
                 table_data.append([
                     make_paragraph(label, small_style),
-                    make_paragraph(display_value(value), small_style),
+                    make_paragraph(
+                        display_value(value),
+                        small_style,
+                    ),
                 ])
 
             table = Table(
@@ -348,17 +551,41 @@ def download_health_report(
                     )
                 )
 
+        def add_clean_suggestion_list(items, empty_message):
+            if not items:
+                story.append(
+                    make_paragraph(empty_message, small_style)
+                )
+                return
+
+            for item in items:
+                if isinstance(item, dict):
+                    title = item.get("title")
+
+                    advice = (
+                        item.get("advice")
+                        or item.get("recommendation_text")
+                        or item.get("text")
+                    )
+
+                    if title and advice:
+                        text = f"{title}: {advice}"
+                    else:
+                        text = advice or title
+
+                    if not text:
+                        continue
+                else:
+                    text = str(item)
+
+                story.append(
+                    make_paragraph("• " + text, body_style)
+                )
 
         def add_emergency_warning(message):
             warning_content = [
-                make_paragraph(
-                    "EMERGENCY WARNING",
-                    small_style,
-                ),
-                make_paragraph(
-                    message,
-                    body_style,
-                ),
+                make_paragraph("EMERGENCY WARNING", small_style),
+                make_paragraph(message, body_style),
             ]
 
             warning_table = Table(
@@ -382,7 +609,6 @@ def download_health_report(
 
             story.append(warning_table)
             story.append(Spacer(1, 8))
-
 
         story = [
             Paragraph(
@@ -421,6 +647,7 @@ def download_health_report(
 
         # 2. Disease prediction
         prediction_data = report_data.get("prediction") or {}
+
         prediction_result = (
             prediction_data.get("prediction_result") or {}
         )
@@ -458,10 +685,7 @@ def download_health_report(
                 ),
                 ("Clinical Reason", primary.get("clinical_reason")),
                 ("Possible Cause", primary.get("cause")),
-                (
-                    "Pathophysiology",
-                    primary.get("pathophysiology"),
-                ),
+                ("Pathophysiology", primary.get("pathophysiology")),
                 (
                     "Recommended Action",
                     primary.get("recommended_action"),
@@ -483,7 +707,10 @@ def download_health_report(
             prediction_rows = [[
                 make_paragraph("Rank", small_style),
                 make_paragraph("Disease", small_style),
-                make_paragraph("Experimental Model Score", small_style),
+                make_paragraph(
+                    "Experimental Model Score",
+                    small_style,
+                ),
                 make_paragraph("Confidence Tier", small_style),
             ]]
 
@@ -542,8 +769,22 @@ def download_health_report(
         add_section("3. Risk Assessment")
 
         if risk:
+            matched_symptoms = risk.get("matched_symptoms")
+
+            if isinstance(matched_symptoms, list):
+                matched_symptoms_display = (
+                    ", ".join(str(item) for item in matched_symptoms)
+                    if matched_symptoms
+                    else "None detected"
+                )
+            else:
+                matched_symptoms_display = (
+                    matched_symptoms or "Not provided"
+                )
+
             add_table([
                 ("Severity Level", risk.get("severity_level")),
+                ("Severity Explanation", risk.get("severity_explanation")),
                 ("Risk Category", risk.get("risk_category")),
                 ("Risk Score", risk.get("risk_score")),
                 ("Symptom Count", risk.get("symptom_count")),
@@ -555,7 +796,11 @@ def download_health_report(
                 ("Emergency Level", risk.get("emergency_level")),
                 (
                     "Matched Emergency Symptoms",
-                    risk.get("matched_symptoms"),
+                    matched_symptoms_display,
+                ),
+                (
+                    "Emergency Message",
+                    risk.get("emergency_message"),
                 ),
                 (
                     "Category Explanation",
@@ -563,7 +808,11 @@ def download_health_report(
                 ),
             ])
 
-            breakdown = risk.get("risk_score_breakdown") or {}
+            breakdown = (
+                risk.get("risk_score_breakdown")
+                or risk.get("score_breakdown")
+                or {}
+            )
 
             if breakdown:
                 add_subheading("Risk Score Breakdown")
@@ -573,13 +822,18 @@ def download_health_report(
                     for key, value in breakdown.items()
                 ])
 
-            if risk.get("assessment_notice"):
-                story.append(
-                    make_paragraph(
-                        risk["assessment_notice"],
-                        small_style,
+            for notice_key in (
+                "assessment_notice",
+                "risk_score_notice",
+                "categorization_notice",
+                "emergency_safety_notice",
+            ):
+                notice = risk.get(notice_key)
+
+                if notice:
+                    story.append(
+                        make_paragraph(notice, small_style)
                     )
-                )
         else:
             story.append(
                 make_paragraph(
@@ -603,6 +857,7 @@ def download_health_report(
 
         emergency_detected = bool(
             risk.get("emergency_detected")
+            or risk.get("emergency_flag")
             or healthcare.get("emergency_priority")
             or preventive.get("emergency_priority")
         )
@@ -649,7 +904,7 @@ def download_health_report(
 
             add_subheading("Recommended Actions")
 
-            add_bullet_list(
+            add_clean_suggestion_list(
                 healthcare.get("recommendations") or [],
                 "No healthcare recommendations were generated "
                 "for this assessment.",
@@ -674,23 +929,35 @@ def download_health_report(
             ])
 
             add_subheading("Identified Concerns")
+
             add_bullet_list(
                 preventive.get("identified_concerns") or [],
                 "No specific concerns were recorded.",
             )
 
             add_subheading("Preventive Suggestions")
-            add_bullet_list(
+
+            add_clean_suggestion_list(
                 preventive.get("suggestions") or [],
                 "No preventive suggestions were generated.",
             )
 
             if preventive.get("unmapped_conditions"):
-                add_subheading("Conditions Requiring Further Review")
+                add_subheading(
+                    "Conditions Requiring Further Review"
+                )
+
                 add_bullet_list(
                     preventive["unmapped_conditions"],
                     "None recorded.",
                 )
+
+        else:
+            story.append(
+                make_paragraph(
+                    "Preventive care information is unavailable."
+                )
+            )
 
         # 7. Lifestyle advice
         lifestyle = (
@@ -709,7 +976,7 @@ def download_health_report(
                     )
 
                     if isinstance(advice, list):
-                        add_bullet_list(
+                        add_clean_suggestion_list(
                             advice,
                             "No advice recorded in this category.",
                         )
@@ -747,8 +1014,6 @@ def download_health_report(
             )
 
         # 8. Medical disclaimer
-
-        # 8. Medical disclaimer
         add_section("7. Important Medical Disclaimer")
 
         disclaimer = (
@@ -764,9 +1029,6 @@ def download_health_report(
             make_paragraph(disclaimer, small_style)
         )
 
-
-
-
         # Page number and footer
         def draw_page(canvas, doc):
             canvas.saveState()
@@ -776,6 +1038,7 @@ def download_health_report(
             canvas.setStrokeColor(
                 colors.HexColor("#D5DDE5")
             )
+
             canvas.line(
                 18 * mm,
                 15 * mm,
@@ -784,6 +1047,7 @@ def download_health_report(
             )
 
             canvas.setFont("Helvetica", 8)
+
             canvas.setFillColor(
                 colors.HexColor("#64748B")
             )

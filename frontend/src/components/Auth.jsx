@@ -1,16 +1,19 @@
 
 import { useState } from 'react'
 
+const initialForm = {
+  full_name: '',
+  email: '',
+  password: '',
+  role: 'patient',
+  age: '',
+  gender: '',
+  contact_number: '',
+}
+
 function Auth({ onLogin }) {
   const [isLogin, setIsLogin] = useState(true)
-
-  const [form, setForm] = useState({
-    full_name: '',
-    email: '',
-    password: '',
-    role: 'patient',
-  })
-
+  const [form, setForm] = useState({ ...initialForm })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -31,21 +34,30 @@ function Auth({ onLogin }) {
 
       const payload = isLogin
         ? {
-            email: form.email,
+            email: form.email.trim(),
             password: form.password,
           }
-        : form
+        : {
+            full_name: form.full_name.trim(),
+            email: form.email.trim(),
+            password: form.password,
+            role: form.role,
+            ...(form.role === 'patient'
+              ? {
+                  age: Number(form.age),
+                  gender: form.gender,
+                  contact_number: form.contact_number.trim(),
+                }
+              : {}),
+          }
 
-      const response = await fetch(
-        `http://127.0.0.1:8000/auth/${endpoint}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(payload),
-        }
-      )
+      const response = await fetch(`/auth/${endpoint}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      })
 
       const result = await response.json()
 
@@ -62,10 +74,8 @@ function Auth({ onLogin }) {
       } else {
         setIsLogin(true)
         setForm({
-          full_name: '',
-          email: form.email,
-          password: '',
-          role: 'patient',
+          ...initialForm,
+          email: form.email.trim(),
         })
         setError('Registration successful! Please log in.')
       }
@@ -79,12 +89,7 @@ function Auth({ onLogin }) {
   const switchMode = () => {
     setIsLogin((previous) => !previous)
     setError('')
-    setForm({
-      full_name: '',
-      email: '',
-      password: '',
-      role: 'patient',
-    })
+    setForm({ ...initialForm })
   }
 
   return (
@@ -140,6 +145,60 @@ function Auth({ onLogin }) {
                 </select>
                 <small>Select the account type you want to create.</small>
               </div>
+
+              {form.role === 'patient' && (
+                <>
+                  <div className="auth-field">
+                    <label htmlFor="age">Age</label>
+                    <input
+                      id="age"
+                      type="number"
+                      name="age"
+                      placeholder="Enter your age"
+                      min="0"
+                      max="125"
+                      value={form.age}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <div className="auth-field">
+                    <label htmlFor="gender">Gender</label>
+                    <select
+                      id="gender"
+                      name="gender"
+                      value={form.gender}
+                      onChange={handleChange}
+                      required
+                    >
+                      <option value="">Select gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Other">Other</option>
+                      <option value="Prefer not to say">
+                        Prefer not to say
+                      </option>
+                    </select>
+                  </div>
+
+                  <div className="auth-field">
+                    <label htmlFor="contact_number">Contact Number</label>
+                    <input
+                      id="contact_number"
+                      type="tel"
+                      name="contact_number"
+                      placeholder="Enter your contact number"
+                      value={form.contact_number}
+                      onChange={handleChange}
+                      required
+                      maxLength="25"
+                      pattern="[+]?[0-9 ()-]{7,20}"
+                      title="Enter a valid contact number."
+                    />
+                  </div>
+                </>
+              )}
             </>
           )}
 

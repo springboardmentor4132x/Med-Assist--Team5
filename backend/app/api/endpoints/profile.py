@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends
+
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from backend.services.security import get_current_user, get_db
@@ -14,11 +15,21 @@ router = APIRouter(
 )
 
 
+def require_patient(current_user: User):
+    if (current_user.role or "").lower() != "patient":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Patient account required to access this profile."
+        )
+
+
 @router.get("/me", response_model=ProfileResponse)
 def get_my_profile(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    require_patient(current_user)
+
     profile = PatientProfileService.get_or_initialize_profile(
         db=db,
         user_id=current_user.id,
@@ -35,6 +46,8 @@ def update_my_profile(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    require_patient(current_user)
+
     PatientProfileService.get_or_initialize_profile(
         db=db,
         user_id=current_user.id,

@@ -1,9 +1,16 @@
+
 from datetime import datetime
 from typing import Optional
 from enum import Enum
 import re
 
-from pydantic import BaseModel, Field, field_validator, ConfigDict
+from pydantic import (
+    BaseModel,
+    EmailStr,
+    Field,
+    field_validator,
+    ConfigDict,
+)
 
 
 class GenderEnum(str, Enum):
@@ -28,14 +35,35 @@ PHONE_REGEX = re.compile(r"^\+?[0-9\s\-()]{7,20}$")
 
 
 class ProfileUpdate(BaseModel):
-    age: Optional[int] = Field(None, ge=0, le=125)
+    full_name: Optional[str] = Field(
+        default=None, min_length=2, max_length=100
+    )
+    email: Optional[EmailStr] = None
+    age: Optional[int] = Field(default=None, ge=0, le=125)
     gender: Optional[str] = None
-    contact_number: Optional[str] = Field(None, max_length=25)
-    address: Optional[str] = Field(None, max_length=255)
-    blood_group: Optional[str] = Field(None, max_length=10)
-    emergency_contact: Optional[str] = Field(None, max_length=25)
+    contact_number: Optional[str] = Field(
+        default=None, max_length=25
+    )
+    address: Optional[str] = Field(
+        default=None, max_length=255
+    )
+    blood_group: Optional[str] = Field(
+        default=None, max_length=10
+    )
+    emergency_contact: Optional[str] = Field(
+        default=None, max_length=25
+    )
 
     model_config = ConfigDict(extra="forbid")
+
+    @field_validator("full_name")
+    @classmethod
+    def validate_full_name(cls, value):
+        if value is not None:
+            value = value.strip()
+            if len(value) < 2:
+                raise ValueError("Full name must contain at least 2 characters.")
+        return value
 
     @field_validator("gender")
     @classmethod
@@ -69,7 +97,7 @@ class ProfileResponse(BaseModel):
     id: int
     user_id: int
     full_name: str
-    email: str
+    email: EmailStr
     age: Optional[int] = None
     gender: Optional[str] = None
     contact_number: Optional[str] = None

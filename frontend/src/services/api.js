@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "";
 // Convert backend validation errors into readable messages
 const formatApiError = (detail) => {
   if (typeof detail === 'string') {
@@ -50,6 +50,28 @@ export const predictExpandedDiseases = async (patientData, token) => {
     },
     body: JSON.stringify(patientData),
   })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}
+
+
+// Module 2: Analyze symptoms and integrate patient medical history
+export const correlatePatientSymptoms = async (patientSymptomId, token) => {
+  const response = await fetch(
+    `${API_URL}/api/symptom-analysis/${patientSymptomId}/correlate`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
 
   const data = await response.json()
 
@@ -306,4 +328,70 @@ export const downloadHealthReport = async (reportId, token) => {
   }
 
   return response.blob()
+}
+
+// Automatically assign the logged-in patient to a matching specialist.
+export const requestAutomaticDoctorAssignment = async (
+  patientSymptomId,
+  disease,
+  category,
+  token
+) => {
+  const response = await fetch(`${API_URL}/patient/assignments/automatic`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      patient_symptom_id: patientSymptomId,
+      disease,
+      category,
+    }),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}
+// Module 1: Get the logged-in patient's profile
+export const getMyProfile = async (token) => {
+  const response = await fetch(`${API_URL}/profile/me`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
+}
+
+// Module 1: Update the logged-in patient's profile
+export const updateMyProfile = async (profileData, token) => {
+  const response = await fetch(`${API_URL}/profile/me`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(profileData),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok) {
+    throw new Error(formatApiError(data.detail))
+  }
+
+  return data
 }

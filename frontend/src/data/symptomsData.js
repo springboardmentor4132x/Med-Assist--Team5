@@ -26,6 +26,7 @@ const symptomsData = [
   { id: 22, name: 'Swelling',            icon: 'Maximize',       category: 'Skin'        },
   { id: 23, name: 'Insomnia',            icon: 'Moon',           category: 'General'     },
   { id: 24, name: 'Anxiety',             icon: 'AlertTriangle',  category: 'Other'       },
+  { id: 25, name: 'Difficulty Breathing', icon: 'Wind', category: 'Respiratory', emergency: true },
 ];
 
 export default symptomsData;

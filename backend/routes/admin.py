@@ -1,6 +1,8 @@
+
 import json
 from datetime import datetime, date, timedelta
 from typing import Optional
+from pydantic import EmailStr, TypeAdapter, ValidationError
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, or_
@@ -10,6 +12,7 @@ from backend.database.models import (
     User,
     PatientSymptom,
     DoctorPatientAssignment,
+    ClinicalRecordDoctorAssignment,
     ClinicDoctorAssignment,
     RiskAssessment,
     EmergencyAssessment,
@@ -23,7 +26,10 @@ from backend.services.security import (
 )
 from backend.services.performance_monitor import performance_monitor
 from backend.schemas.user_schema import AdminUserCreate
+from backend.app.models.profile import PatientProfile
+
 router = APIRouter(prefix="/admin", tags=["Admin Management"])
+
 ALLOWED_ROLES = {"patient", "doctor", "clinic", "admin"}
 
 
@@ -59,14 +65,61 @@ def filtered_users(
     account_status: Optional[str] = None,
 ):
     query = db.query(User)
+
     if role and role.lower() != "all":
-        query = query.filter(func.lower(User.role) == role.strip().lower())
+        query = query.filter(
+            func.lower(User.role) == role.strip().lower()
+        )
+
     if search:
         term = f"%{search.strip()}%"
-        query = query.filter(or_(User.full_name.ilike(term), User.email.ilike(term)))
+        query = query.filter(
+            or_(
+                User.full_name.ilike(term),
+                User.email.ilike(term),
+            )
+        )
+
     if account_status and account_status.lower() != "all":
-        query = query.filter(User.is_active == (account_status.lower() == "active"))
+        query = query.filter(
+            User.is_active == (account_status.lower() == "active")
+        )
+
     return query
+
+
+def role_listing(
+    role: str,
+    search: Optional[str],
+    account_status: Optional[str],
+    page: int,
+    limit: int,
+    db: Session,
+):
+    """Return a paginated list of users for a specific role."""
+    query = filtered_users(
+        db=db,
+        role=role,
+        search=search,
+        account_status=account_status,
+    )
+
+    total = query.count()
+
+    users = (
+        query.order_by(User.id.asc())
+        .offset((page - 1) * limit)
+        .limit(limit)
+        .all()
+    )
+
+    return {
+        "items": [user_payload(user) for user in users],
+        "total": total,
+        "page": page,
+        "limit": limit,
+        "total_pages": max(1, (total + limit - 1) // limit),
+    }
 
 
 @router.get("/dashboard")
@@ -75,22 +128,35 @@ def dashboard(
     _admin: User = Depends(require_admin),
 ):
     total = db.query(func.count(User.id)).scalar() or 0
-    active = db.query(func.count(User.id)).filter(User.is_active.is_(True)).scalar() or 0
+
+    active = db.query(func.count(User.id)).filter(
+        User.is_active.is_(True)
+    ).scalar() or 0
+
     inactive = total - active
+
     roles = ["Admin", "Doctor", "Clinic", "Patient"]
     distribution = []
     counts = {}
+
     for role in roles:
         count = db.query(func.count(User.id)).filter(
             func.lower(User.role) == role.lower()
         ).scalar() or 0
+
         counts[role] = count
+
         distribution.append({
             "role": role,
             "count": count,
-            "percentage": round((count / total * 100), 1) if total else 0.0,
+            "percentage": round((count / total * 100), 1)
+            if total else 0.0,
         })
-    recent = db.query(User).order_by(User.created_at.desc()).limit(5).all()
+
+    recent = db.query(User).order_by(
+        User.created_at.desc()
+    ).limit(5).all()
+
     return {
         "total_users": total,
         "total_patients": counts["Patient"],
@@ -100,22 +166,37 @@ def dashboard(
         "active_accounts": active,
         "inactive_accounts": inactive,
         "role_distribution": distribution,
-        "recent_registrations": [user_payload(user) for user in recent],
+        "recent_registrations": [
+            user_payload(user) for user in recent
+        ],
     }
 
-def count_records_by_date(db: Session, model, start_date=None, end_date=None):
+
+def count_records_by_date(
+    db: Session,
+    model,
+    start_date=None,
+    end_date=None,
+):
     query = db.query(func.count(model.id))
 
     if start_date:
-        start_datetime = datetime.combine(start_date, datetime.min.time())
-        query = query.filter(model.created_at >= start_datetime)
+        start_datetime = datetime.combine(
+            start_date,
+            datetime.min.time(),
+        )
+        query = query.filter(
+            model.created_at >= start_datetime
+        )
 
     if end_date:
         end_datetime = datetime.combine(
             end_date + timedelta(days=1),
-            datetime.min.time()
+            datetime.min.time(),
         )
-        query = query.filter(model.created_at < end_datetime)
+        query = query.filter(
+            model.created_at < end_datetime
+        )
 
     return query.scalar() or 0
 
@@ -130,21 +211,24 @@ def analytics_summary(
     if start_date and end_date and start_date > end_date:
         raise HTTPException(
             status_code=422,
-            detail="Start date cannot be later than end date."
+            detail="Start date cannot be later than end date.",
         )
 
     total_users = count_records_by_date(
         db, User, start_date, end_date
     )
 
-    total_patients = db.query(func.count(User.id)).filter(
+    total_patients = db.query(
+        func.count(User.id)
+    ).filter(
         func.lower(User.role) == "patient"
     )
 
     if start_date:
         total_patients = total_patients.filter(
             User.created_at >= datetime.combine(
-                start_date, datetime.min.time()
+                start_date,
+                datetime.min.time(),
             )
         )
 
@@ -152,7 +236,7 @@ def analytics_summary(
         total_patients = total_patients.filter(
             User.created_at < datetime.combine(
                 end_date + timedelta(days=1),
-                datetime.min.time()
+                datetime.min.time(),
             )
         )
 
@@ -177,6 +261,7 @@ def analytics_summary(
         },
     }
 
+
 @router.get("/analytics/disease-distribution")
 def disease_distribution_analytics(
     start_date: Optional[date] = Query(None),
@@ -187,7 +272,7 @@ def disease_distribution_analytics(
     if start_date and end_date and start_date > end_date:
         raise HTTPException(
             status_code=422,
-            detail="Start date cannot be later than end date."
+            detail="Start date cannot be later than end date.",
         )
 
     query = db.query(HealthReport)
@@ -195,7 +280,8 @@ def disease_distribution_analytics(
     if start_date:
         query = query.filter(
             HealthReport.created_at >= datetime.combine(
-                start_date, datetime.min.time()
+                start_date,
+                datetime.min.time(),
             )
         )
 
@@ -203,13 +289,14 @@ def disease_distribution_analytics(
         query = query.filter(
             HealthReport.created_at < datetime.combine(
                 end_date + timedelta(days=1),
-                datetime.min.time()
+                datetime.min.time(),
             )
         )
 
     reports = query.all()
 
     disease_counts = {}
+
     score_ranges = {
         "0-20%": 0,
         "20-40%": 0,
@@ -241,6 +328,7 @@ def disease_distribution_analytics(
             disease_counts[disease] = (
                 disease_counts.get(disease, 0) + 1
             )
+
             valid_predictions += 1
 
             if isinstance(probability, (int, float)):
@@ -304,7 +392,7 @@ def symptom_trends_analytics(
     if start_date and end_date and start_date > end_date:
         raise HTTPException(
             status_code=422,
-            detail="Start date cannot be later than end date."
+            detail="Start date cannot be later than end date.",
         )
 
     query = db.query(PatientSymptom)
@@ -312,7 +400,8 @@ def symptom_trends_analytics(
     if start_date:
         query = query.filter(
             PatientSymptom.created_at >= datetime.combine(
-                start_date, datetime.min.time()
+                start_date,
+                datetime.min.time(),
             )
         )
 
@@ -320,11 +409,13 @@ def symptom_trends_analytics(
         query = query.filter(
             PatientSymptom.created_at < datetime.combine(
                 end_date + timedelta(days=1),
-                datetime.min.time()
+                datetime.min.time(),
             )
         )
 
-    records = query.order_by(PatientSymptom.created_at.asc()).all()
+    records = query.order_by(
+        PatientSymptom.created_at.asc()
+    ).all()
 
     symptom_counts = {}
     combination_counts = {}
@@ -361,6 +452,7 @@ def symptom_trends_analytics(
 
             if normalized:
                 combination = " + ".join(normalized)
+
                 combination_counts[combination] = (
                     combination_counts.get(combination, 0) + 1
                 )
@@ -369,8 +461,13 @@ def symptom_trends_analytics(
                 week = record.created_at.strftime("%Y-W%W")
                 month = record.created_at.strftime("%Y-%m")
 
-                weekly_trends[week] = weekly_trends.get(week, 0) + 1
-                monthly_trends[month] = monthly_trends.get(month, 0) + 1
+                weekly_trends[week] = (
+                    weekly_trends.get(week, 0) + 1
+                )
+
+                monthly_trends[month] = (
+                    monthly_trends.get(month, 0) + 1
+                )
 
         except (TypeError, ValueError, AttributeError):
             invalid_records += 1
@@ -416,6 +513,7 @@ def symptom_trends_analytics(
         },
     }
 
+
 @router.get("/analytics/healthcare-insights")
 def healthcare_insights_analytics(
     start_date: Optional[date] = Query(None),
@@ -426,14 +524,15 @@ def healthcare_insights_analytics(
     if start_date and end_date and start_date > end_date:
         raise HTTPException(
             status_code=422,
-            detail="Start date cannot be later than end date."
+            detail="Start date cannot be later than end date.",
         )
 
     def apply_date_filter(query, model):
         if start_date:
             query = query.filter(
                 model.created_at >= datetime.combine(
-                    start_date, datetime.min.time()
+                    start_date,
+                    datetime.min.time(),
                 )
             )
 
@@ -441,17 +540,20 @@ def healthcare_insights_analytics(
             query = query.filter(
                 model.created_at < datetime.combine(
                     end_date + timedelta(days=1),
-                    datetime.min.time()
+                    datetime.min.time(),
                 )
             )
 
         return query
 
     risk_query = apply_date_filter(
-        db.query(RiskAssessment), RiskAssessment
+        db.query(RiskAssessment),
+        RiskAssessment,
     )
+
     emergency_query = apply_date_filter(
-        db.query(EmergencyAssessment), EmergencyAssessment
+        db.query(EmergencyAssessment),
+        EmergencyAssessment,
     )
 
     risks = risk_query.all()
@@ -502,9 +604,15 @@ def healthcare_insights_analytics(
     )
 
     emergency_levels = {}
+
     for emergency in emergencies:
-        level = (emergency.emergency_level or "UNKNOWN").upper()
-        emergency_levels[level] = emergency_levels.get(level, 0) + 1
+        level = (
+            emergency.emergency_level or "UNKNOWN"
+        ).upper()
+
+        emergency_levels[level] = (
+            emergency_levels.get(level, 0) + 1
+        )
 
     return {
         "total_risk_assessments": len(risks),
@@ -533,6 +641,7 @@ def healthcare_insights_analytics(
             "are reported independently and must not be combined."
         ),
     }
+
 
 @router.get("/analytics/system-performance")
 def system_performance_analytics(
@@ -568,9 +677,18 @@ def list_users(
     db: Session = Depends(get_db),
     _admin: User = Depends(require_admin),
 ):
-    query = filtered_users(db, role, search, status_filter)
+    query = filtered_users(
+        db, role, search, status_filter
+    )
+
     total = query.count()
-    users = query.order_by(User.id.asc()).offset((page - 1) * limit).limit(limit).all()
+
+    users = query.order_by(
+        User.id.asc()
+    ).offset(
+        (page - 1) * limit
+    ).limit(limit).all()
+
     return {
         "items": [user_payload(user) for user in users],
         "total": total,
@@ -586,25 +704,38 @@ def user_details(
     db: Session = Depends(get_db),
     _admin: User = Depends(require_admin),
 ):
-    user = db.query(User).filter(User.id == user_id).first()
+    user = db.query(User).filter(
+        User.id == user_id
+    ).first()
+
     if not user:
-        raise HTTPException(status_code=404, detail="User not found.")
+        raise HTTPException(
+            status_code=404,
+            detail="User not found.",
+        )
+
     data = user_payload(user)
+
     data.update({
         "patient_profile": None,
         "doctor_profile": None,
         "clinic_profile": None,
     })
+
     if (user.role or "").lower() == "patient":
         latest = db.query(PatientSymptom).filter(
             PatientSymptom.user_id == user.id
-        ).order_by(PatientSymptom.created_at.desc()).first()
+        ).order_by(
+            PatientSymptom.created_at.desc()
+        ).first()
+
         if latest:
             data["patient_profile"] = {
                 "gender": latest.gender,
                 "latest_record_id": latest.id,
                 "latest_record_date": latest.created_at,
             }
+
     return data
 
 
@@ -615,21 +746,111 @@ def update_user(
     db: Session = Depends(get_db),
     _admin: User = Depends(require_admin),
 ):
-    user = db.query(User).filter(User.id == user_id).first()
+    user = db.query(User).filter(
+        User.id == user_id
+    ).first()
+
     if not user:
-        raise HTTPException(status_code=404, detail="User not found.")
+        raise HTTPException(
+            status_code=404,
+            detail="User not found.",
+        )
+
     new_name = payload.get("full_name")
     new_email = payload.get("email")
-    if new_name:
-        user.full_name = str(new_name).strip()
-    if new_email and new_email != user.email:
-        duplicate = db.query(User).filter(User.email == new_email, User.id != user_id).first()
+
+    # Validate the name.
+    if new_name is not None:
+        if not isinstance(new_name, str):
+            raise HTTPException(
+                status_code=422,
+                detail="Full name must be text.",
+            )
+
+        new_name = new_name.strip()
+
+        if len(new_name) < 2 or len(new_name) > 100:
+            raise HTTPException(
+                status_code=422,
+                detail="Full name must contain 2 to 100 characters.",
+            )
+
+    # Validate and normalize the email.
+    if new_email is not None:
+        if not isinstance(new_email, str):
+            raise HTTPException(
+                status_code=422,
+                detail="Email must be text.",
+            )
+
+        new_email = new_email.strip().lower()
+
+        try:
+            new_email = str(
+                TypeAdapter(EmailStr).validate_python(new_email)
+            ).lower()
+        except ValidationError:
+            raise HTTPException(
+                status_code=422,
+                detail="Please provide a valid email address.",
+            )
+
+        duplicate = db.query(User).filter(
+            func.lower(User.email) == new_email,
+            User.id != user_id,
+        ).first()
+
         if duplicate:
-            raise HTTPException(status_code=400, detail="Email is already in use.")
-        user.email = new_email
-    db.commit()
-    db.refresh(user)
-    return user_payload(user)
+            raise HTTPException(
+                status_code=409,
+                detail="Email is already in use.",
+            )
+
+        duplicate_profile = db.query(PatientProfile).filter(
+            func.lower(PatientProfile.email) == new_email,
+            PatientProfile.user_id != user_id,
+        ).first()
+
+        if duplicate_profile:
+            raise HTTPException(
+                status_code=409,
+                detail="Email is already in use.",
+            )
+
+    if new_name is None and new_email is None:
+        raise HTTPException(
+            status_code=422,
+            detail="Provide a full_name or email to update.",
+        )
+
+    try:
+        if new_name is not None:
+            user.full_name = new_name
+
+        if new_email is not None:
+            user.email = new_email
+
+        # Keep the patient's profile synchronized with the user account.
+        if (user.role or "").lower() == "patient":
+            profile = db.query(PatientProfile).filter(
+                PatientProfile.user_id == user.id
+            ).first()
+
+            if profile:
+                if new_name is not None:
+                    profile.full_name = new_name
+
+                if new_email is not None:
+                    profile.email = new_email
+
+        db.commit()
+        db.refresh(user)
+
+        return user_payload(user)
+
+    except Exception:
+        db.rollback()
+        raise
 
 
 @router.patch("/users/{user_id}/status")
@@ -639,26 +860,48 @@ def update_user_status(
     db: Session = Depends(get_db),
     admin: User = Depends(require_admin),
 ):
-    user = db.query(User).filter(User.id == user_id).first()
+    user = db.query(User).filter(
+        User.id == user_id
+    ).first()
+
     if not user:
-        raise HTTPException(status_code=404, detail="User not found.")
+        raise HTTPException(
+            status_code=404,
+            detail="User not found.",
+        )
+
     active = payload.get("is_active")
+
     if not isinstance(active, bool):
-        raise HTTPException(status_code=422, detail="'is_active' must be true or false.")
+        raise HTTPException(
+            status_code=422,
+            detail="'is_active' must be true or false.",
+        )
+
     if not active and (user.role or "").lower() == "admin":
         active_admins = db.query(func.count(User.id)).filter(
             func.lower(User.role) == "admin",
             User.is_active.is_(True),
         ).scalar() or 0
+
         if active_admins <= 1:
-            raise HTTPException(status_code=400, detail="Cannot deactivate the last active administrator.")
+            raise HTTPException(
+                status_code=400,
+                detail="Cannot deactivate the last active administrator.",
+            )
+
     if user.id == admin.id and not active:
-        raise HTTPException(status_code=400, detail="You cannot deactivate your own account.")
+        raise HTTPException(
+            status_code=400,
+            detail="You cannot deactivate your own account.",
+        )
+
     user.is_active = active
+
     db.commit()
     db.refresh(user)
-    return user_payload(user)
 
+    return user_payload(user)
 
 @router.put("/users/{user_id}/role")
 def update_user_role(
@@ -668,72 +911,186 @@ def update_user_role(
     admin: User = Depends(require_admin),
 ):
     user = db.query(User).filter(User.id == user_id).first()
+
     if not user:
-        raise HTTPException(status_code=404, detail="User not found.")
+        raise HTTPException(
+            status_code=404,
+            detail="User not found.",
+        )
+
     target = str(payload.get("role_name", "")).strip().lower()
+    current_role = (user.role or "").strip().lower()
+
     if target not in ALLOWED_ROLES:
-        raise HTTPException(status_code=400, detail="Role must be Patient, Doctor, Clinic, or Admin.")
-    if user.role.lower() == "admin" and target != "admin":
+        raise HTTPException(
+            status_code=400,
+            detail="Role must be Patient, Doctor, Clinic, or Admin.",
+        )
+
+    # No changes are necessary when the role is already correct.
+    if target == current_role:
+        return user_payload(user)
+
+    # Protect the last active administrator.
+    if current_role == "admin" and target != "admin":
         active_admins = db.query(func.count(User.id)).filter(
             func.lower(User.role) == "admin",
             User.is_active.is_(True),
         ).scalar() or 0
+
         if active_admins <= 1:
-            raise HTTPException(status_code=400, detail="Cannot change the role of the last active administrator.")
+            raise HTTPException(
+                status_code=400,
+                detail="Cannot change the role of the last active administrator.",
+            )
+
+    # Prevent administrators from removing their own admin access.
     if user.id == admin.id and target != "admin":
-        raise HTTPException(status_code=400, detail="You cannot remove your own administrator role.")
-    user.role = target
-    db.commit()
-    db.refresh(user)
-    return user_payload(user)
+        raise HTTPException(
+            status_code=400,
+            detail="You cannot remove your own administrator role.",
+        )
 
+    # Check whether the user has a patient profile.
+    patient_profile = db.query(PatientProfile).filter(
+        PatientProfile.user_id == user_id
+    ).first()
 
-def role_listing(
-    role: str,
-    search: Optional[str],
-    account_status: Optional[str],
-    page: int,
-    limit: int,
-    db: Session,
-):
-    query = filtered_users(db, role, search, account_status)
-    total = query.count()
-    users = query.order_by(User.id.asc()).offset((page - 1) * limit).limit(limit).all()
-    items = []
-    for user in users:
-        profile = {}
-        if role == "patient":
-            latest = db.query(PatientSymptom).filter(
-                PatientSymptom.user_id == user.id
-            ).order_by(PatientSymptom.created_at.desc()).first()
-            profile = {
-                "gender": latest.gender if latest else "Not specified",
-                "date_of_birth": "Not recorded",
-                "blood_group": "Not recorded",
-                "emergency_contact": "Not recorded",
-            }
-        elif role == "doctor":
-            profile = {
-                "specialization": "Not recorded",
-                "license_number": "Not recorded",
-                "years_of_experience": 0,
-            }
-        else:
-            profile = {
-                "clinic_name": user.full_name,
-                "address": "Not recorded",
-                "contact_number": "Not recorded",
-            }
-        item = user_payload(user)
-        item["profile"] = profile
-        items.append(item)
-    return {
-        "items": items,
-        "total": total,
-        "page": page,
-        "limit": limit,
-        "total_pages": max(1, (total + limit - 1) // limit),
-    }
+    # Patient accounts cannot be converted while their profile exists.
+    if current_role == "patient" and target != "patient":
+        has_symptoms = db.query(PatientSymptom.id).filter(
+            PatientSymptom.user_id == user_id
+        ).first()
+
+        has_risk_assessments = db.query(RiskAssessment.id).filter(
+            RiskAssessment.user_id == user_id
+        ).first()
+
+        has_emergency_assessments = db.query(
+            EmergencyAssessment.id
+        ).filter(
+            EmergencyAssessment.user_id == user_id
+        ).first()
+
+        has_reports = db.query(HealthReport.id).filter(
+            HealthReport.user_id == user_id
+        ).first()
+
+        has_legacy_assignments = db.query(
+            DoctorPatientAssignment.id
+        ).filter(
+            DoctorPatientAssignment.patient_id == user_id
+        ).first()
+
+        has_clinical_assignments = db.query(
+            ClinicalRecordDoctorAssignment.id
+        ).filter(
+            ClinicalRecordDoctorAssignment.patient_id == user_id
+        ).first()
+
+        if any([
+            patient_profile,
+            has_symptoms,
+            has_risk_assessments,
+            has_emergency_assessments,
+            has_reports,
+            has_legacy_assignments,
+            has_clinical_assignments,
+        ]):
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "This patient account has a profile or healthcare "
+                    "records. Its role cannot be changed through this "
+                    "operation because patient data must be preserved."
+                ),
+            )
+
+    # A user can become a patient only with a valid existing profile.
+    if target == "patient":
+        if not patient_profile:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "A valid patient profile is required before changing "
+                    "this account to the patient role. Create the patient "
+                    "using the admin user-creation workflow."
+                ),
+            )
+
+        if not all([
+            patient_profile.age is not None,
+            patient_profile.gender,
+            patient_profile.contact_number,
+        ]):
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    "The patient profile must contain age, gender, "
+                    "and contact number."
+                ),
+            )
+
+    # A doctor cannot be converted while doctor assignments exist.
+    if current_role == "doctor" and target != "doctor":
+        has_patient_assignments = db.query(
+            DoctorPatientAssignment.id
+        ).filter(
+            DoctorPatientAssignment.doctor_id == user_id
+        ).first()
+
+        has_clinical_assignments = db.query(
+            ClinicalRecordDoctorAssignment.id
+        ).filter(
+            ClinicalRecordDoctorAssignment.doctor_id == user_id
+        ).first()
+
+        has_clinic_assignments = db.query(
+            ClinicDoctorAssignment.id
+        ).filter(
+            ClinicDoctorAssignment.doctor_id == user_id
+        ).first()
+
+        if any([
+            has_patient_assignments,
+            has_clinical_assignments,
+            has_clinic_assignments,
+        ]):
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "This doctor has patient or clinic assignments. "
+                    "Resolve those assignments before changing the role."
+                ),
+            )
+
+    # A clinic cannot be converted while it has assigned doctors.
+    if current_role == "clinic" and target != "clinic":
+        has_doctors = db.query(
+            ClinicDoctorAssignment.id
+        ).filter(
+            ClinicDoctorAssignment.clinic_id == user_id
+        ).first()
+
+        if has_doctors:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "This clinic has assigned doctors. "
+                    "Resolve those assignments before changing the role."
+                ),
+            )
+
+    try:
+        user.role = target
+        db.commit()
+        db.refresh(user)
+
+        return user_payload(user)
+
+    except Exception:
+        db.rollback()
+        raise
 
 
 @router.get("/patients")
@@ -745,7 +1102,9 @@ def list_patients(
     db: Session = Depends(get_db),
     _admin: User = Depends(require_admin),
 ):
-    return role_listing("patient", search, status_filter, page, limit, db)
+    return role_listing(
+        "patient", search, status_filter, page, limit, db
+    )
 
 
 @router.get("/doctors")
@@ -757,7 +1116,101 @@ def list_doctors(
     db: Session = Depends(get_db),
     _admin: User = Depends(require_admin),
 ):
-    return role_listing("doctor", search, status_filter, page, limit, db)
+    return role_listing(
+        "doctor", search, status_filter, page, limit, db
+    )
+# UPDATE DOCTOR SPECIALIZATION, LICENSE NUMBER AND EXPERIENCE
+@router.put("/doctors/{doctor_id}/profile")
+def update_doctor_profile(
+    doctor_id: int,
+    payload: dict,
+    db: Session = Depends(get_db),
+    _admin: User = Depends(require_admin),
+):
+    doctor = db.query(User).filter(
+        User.id == doctor_id,
+        func.lower(User.role) == "doctor",
+    ).first()
+
+    if not doctor:
+        raise HTTPException(
+            status_code=404,
+            detail="Doctor not found.",
+        )
+
+    specialization = payload.get("specialization")
+    license_number = payload.get("license_number")
+    experience = payload.get("years_of_experience")
+
+    if (
+        not isinstance(specialization, str)
+        or not specialization.strip()
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Specialization is required.",
+        )
+
+    specialization = specialization.strip()
+
+    if len(specialization) > 120:
+        raise HTTPException(
+            status_code=400,
+            detail="Specialization must not exceed 120 characters.",
+        )
+
+    if license_number is not None and not isinstance(license_number, str):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid license number.",
+        )
+
+    license_number = (license_number or "").strip()
+
+    if len(license_number) > 100:
+        raise HTTPException(
+            status_code=400,
+            detail="License number must not exceed 100 characters.",
+        )
+
+    if isinstance(experience, bool):
+        raise HTTPException(
+            status_code=400,
+            detail="Experience must be a valid number.",
+        )
+
+    try:
+        experience = int(experience)
+    except (TypeError, ValueError):
+        raise HTTPException(
+            status_code=400,
+            detail="Experience must be a valid number.",
+        )
+
+    if experience < 0 or experience > 70:
+        raise HTTPException(
+            status_code=400,
+            detail="Experience must be between 0 and 70 years.",
+        )
+
+    doctor.specialization = specialization
+    doctor.license_number = license_number or None
+    doctor.years_of_experience = experience
+
+    try:
+        db.commit()
+        db.refresh(doctor)
+    except Exception:
+        db.rollback()
+        raise
+
+    return {
+        "message": "Doctor profile updated successfully.",
+        "doctor_id": doctor.id,
+        "specialization": doctor.specialization,
+        "license_number": doctor.license_number,
+        "years_of_experience": doctor.years_of_experience,
+    }
 
 
 @router.get("/clinics")
@@ -769,11 +1222,15 @@ def list_clinics(
     db: Session = Depends(get_db),
     _admin: User = Depends(require_admin),
 ):
-    return role_listing("clinic", search, status_filter, page, limit, db)
+    return role_listing(
+        "clinic", search, status_filter, page, limit, db
+    )
 
 
 @router.get("/account")
-def get_admin_account(admin: User = Depends(require_admin)):
+def get_admin_account(
+    admin: User = Depends(require_admin),
+):
     return user_payload(admin)
 
 
@@ -787,22 +1244,50 @@ def update_admin_account(
     email = payload.get("email")
     current_password = payload.get("current_password")
     new_password = payload.get("new_password")
+
     if name:
         admin.full_name = str(name).strip()
+
     if email and email != admin.email:
-        duplicate = db.query(User).filter(User.email == email, User.id != admin.id).first()
+        duplicate = db.query(User).filter(
+            User.email == email,
+            User.id != admin.id,
+        ).first()
+
         if duplicate:
-            raise HTTPException(status_code=400, detail="Email is already in use.")
+            raise HTTPException(
+                status_code=400,
+                detail="Email is already in use.",
+            )
+
         admin.email = email
+
     if new_password:
-        if not current_password or not verify_password(current_password, admin.hashed_password):
-            raise HTTPException(status_code=400, detail="Current password is incorrect.")
+        if (
+            not current_password
+            or not verify_password(
+                current_password,
+                admin.hashed_password,
+            )
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="Current password is incorrect.",
+            )
+
         if len(new_password) < 8:
-            raise HTTPException(status_code=400, detail="New password must contain at least 8 characters.")
+            raise HTTPException(
+                status_code=400,
+                detail="New password must contain at least 8 characters.",
+            )
+
         admin.hashed_password = get_password_hash(new_password)
+
     db.commit()
     db.refresh(admin)
+
     return user_payload(admin)
+
 
 # --------------------------------------------------
 # DOCTOR-PATIENT ASSIGNMENT MANAGEMENT
@@ -813,7 +1298,9 @@ def list_assignments(
     db: Session = Depends(get_db),
     _admin: User = Depends(require_admin),
 ):
-    assignments = db.query(DoctorPatientAssignment).order_by(
+    assignments = db.query(
+        DoctorPatientAssignment
+    ).order_by(
         DoctorPatientAssignment.assigned_at.desc()
     ).all()
 
@@ -840,7 +1327,10 @@ def list_assignments(
                 "assigned_at": assignment.assigned_at,
             })
 
-    return {"items": results, "total": len(results)}
+    return {
+        "items": results,
+        "total": len(results),
+    }
 
 
 @router.post("/assignments", status_code=201)
@@ -869,20 +1359,37 @@ def create_assignment(
             detail="A doctor cannot be assigned as their own patient.",
         )
 
-    doctor = db.query(User).filter(User.id == doctor_id).first()
-    patient = db.query(User).filter(User.id == patient_id).first()
+    doctor = db.query(User).filter(
+        User.id == doctor_id
+    ).first()
+
+    patient = db.query(User).filter(
+        User.id == patient_id
+    ).first()
 
     if not doctor or (doctor.role or "").lower() != "doctor":
-        raise HTTPException(status_code=404, detail="Doctor not found.")
+        raise HTTPException(
+            status_code=404,
+            detail="Doctor not found.",
+        )
 
     if not patient or (patient.role or "").lower() != "patient":
-        raise HTTPException(status_code=404, detail="Patient not found.")
+        raise HTTPException(
+            status_code=404,
+            detail="Patient not found.",
+        )
 
     if not doctor.is_active:
-        raise HTTPException(status_code=400, detail="Doctor account is inactive.")
+        raise HTTPException(
+            status_code=400,
+            detail="Doctor account is inactive.",
+        )
 
     if not patient.is_active:
-        raise HTTPException(status_code=400, detail="Patient account is inactive.")
+        raise HTTPException(
+            status_code=400,
+            detail="Patient account is inactive.",
+        )
 
     existing = db.query(DoctorPatientAssignment).filter(
         DoctorPatientAssignment.doctor_id == doctor_id,
@@ -921,7 +1428,9 @@ def delete_assignment(
     db: Session = Depends(get_db),
     _admin: User = Depends(require_admin),
 ):
-    assignment = db.query(DoctorPatientAssignment).filter(
+    assignment = db.query(
+        DoctorPatientAssignment
+    ).filter(
         DoctorPatientAssignment.id == assignment_id
     ).first()
 
@@ -934,7 +1443,10 @@ def delete_assignment(
     db.delete(assignment)
     db.commit()
 
-    return {"message": "Patient assignment removed successfully."}
+    return {
+        "message": "Patient assignment removed successfully."
+    }
+
 
 # --------------------------------------------------
 # CLINIC-DOCTOR ASSOCIATION MANAGEMENT
@@ -945,7 +1457,9 @@ def list_clinic_assignments(
     db: Session = Depends(get_db),
     _admin: User = Depends(require_admin),
 ):
-    assignments = db.query(ClinicDoctorAssignment).order_by(
+    assignments = db.query(
+        ClinicDoctorAssignment
+    ).order_by(
         ClinicDoctorAssignment.assigned_at.desc()
     ).all()
 
@@ -974,7 +1488,10 @@ def list_clinic_assignments(
                 "assigned_at": assignment.assigned_at,
             })
 
-    return {"items": results, "total": len(results)}
+    return {
+        "items": results,
+        "total": len(results),
+    }
 
 
 @router.post("/clinic-assignments", status_code=201)
@@ -1008,16 +1525,28 @@ def create_clinic_assignment(
     ).first()
 
     if not clinic:
-        raise HTTPException(status_code=404, detail="Clinic not found.")
+        raise HTTPException(
+            status_code=404,
+            detail="Clinic not found.",
+        )
 
     if not doctor:
-        raise HTTPException(status_code=404, detail="Doctor not found.")
+        raise HTTPException(
+            status_code=404,
+            detail="Doctor not found.",
+        )
 
     if not clinic.is_active:
-        raise HTTPException(status_code=400, detail="Clinic account is inactive.")
+        raise HTTPException(
+            status_code=400,
+            detail="Clinic account is inactive.",
+        )
 
     if not doctor.is_active:
-        raise HTTPException(status_code=400, detail="Doctor account is inactive.")
+        raise HTTPException(
+            status_code=400,
+            detail="Doctor account is inactive.",
+        )
 
     existing = db.query(ClinicDoctorAssignment).filter(
         ClinicDoctorAssignment.clinic_id == clinic_id,
@@ -1056,7 +1585,9 @@ def delete_clinic_assignment(
     db: Session = Depends(get_db),
     _admin: User = Depends(require_admin),
 ):
-    assignment = db.query(ClinicDoctorAssignment).filter(
+    assignment = db.query(
+        ClinicDoctorAssignment
+    ).filter(
         ClinicDoctorAssignment.id == assignment_id
     ).first()
 
@@ -1069,16 +1600,27 @@ def delete_clinic_assignment(
     db.delete(assignment)
     db.commit()
 
-    return {"message": "Doctor removed from clinic successfully."}
-# ADMIN: CREATE PATIENT OR DOCTOR
-@router.post("/users", status_code=status.HTTP_201_CREATED)
+    return {
+        "message": "Doctor removed from clinic successfully."
+    }
+
+# --------------------------------------------------
+# ADMIN: CREATE PATIENT, DOCTOR OR CLINIC
+# --------------------------------------------------
+
+@router.post(
+    "/users",
+    status_code=status.HTTP_201_CREATED,
+)
 def create_user(
     user_data: AdminUserCreate,
     db: Session = Depends(get_db),
     admin: User = Depends(require_admin),
 ):
+    normalized_email = str(user_data.email).strip().lower()
+
     existing_user = db.query(User).filter(
-        User.email == user_data.email
+        func.lower(User.email) == normalized_email
     ).first()
 
     if existing_user:
@@ -1088,8 +1630,8 @@ def create_user(
         )
 
     new_user = User(
-        full_name=user_data.full_name,
-        email=str(user_data.email),
+        full_name=user_data.full_name.strip(),
+        email=normalized_email,
         hashed_password=get_password_hash(user_data.password),
         role=user_data.role,
         is_active=True,
@@ -1097,11 +1639,27 @@ def create_user(
 
     try:
         db.add(new_user)
+        db.flush()
+
+        # Create the patient profile in the same transaction.
+        if user_data.role == "patient":
+            new_profile = PatientProfile(
+                user_id=new_user.id,
+                full_name=new_user.full_name,
+                email=new_user.email,
+                age=user_data.age,
+                gender=user_data.gender,
+                contact_number=user_data.contact_number,
+            )
+            db.add(new_profile)
+
         db.commit()
         db.refresh(new_user)
 
         return {
-            "message": f"{user_data.role.title()} account created successfully.",
+            "message": (
+                f"{user_data.role.title()} account created successfully."
+            ),
             "user": {
                 "id": new_user.id,
                 "full_name": new_user.full_name,
@@ -1109,63 +1667,6 @@ def create_user(
                 "role": new_user.role,
                 "is_active": new_user.is_active,
             },
-        }
-
-    except Exception:
-        db.rollback()
-        raise
-    # ADMIN: DELETE PATIENT OR DOCTOR
-@router.delete("/users/{user_id}")
-def delete_user(
-    user_id: int,
-    db: Session = Depends(get_db),
-    admin: User = Depends(require_admin),
-):
-    user = db.query(User).filter(
-        User.id == user_id
-    ).first()
-
-    if not user:
-        raise HTTPException(
-            status_code=404,
-            detail="User not found.",
-        )
-
-    if user.role not in ["patient", "doctor"]:
-        raise HTTPException(
-            status_code=400,
-            detail="Only patient and doctor accounts can be deleted.",
-        )
-
-    try:
-        if user.role == "patient":
-            # Preserve symptom history but detach it from the deleted account
-            db.query(PatientSymptom).filter(
-                PatientSymptom.user_id == user_id
-            ).update(
-                {PatientSymptom.user_id: None},
-                synchronize_session=False,
-            )
-
-            db.query(DoctorPatientAssignment).filter(
-                DoctorPatientAssignment.patient_id == user_id
-            ).delete(synchronize_session=False)
-
-        elif user.role == "doctor":
-            db.query(DoctorPatientAssignment).filter(
-                DoctorPatientAssignment.doctor_id == user_id
-            ).delete(synchronize_session=False)
-
-            db.query(ClinicDoctorAssignment).filter(
-                ClinicDoctorAssignment.doctor_id == user_id
-            ).delete(synchronize_session=False)
-
-        db.delete(user)
-        db.commit()
-
-        return {
-            "message": f"{user.role.title()} account deleted successfully.",
-            "deleted_user_id": user_id,
         }
 
     except Exception:

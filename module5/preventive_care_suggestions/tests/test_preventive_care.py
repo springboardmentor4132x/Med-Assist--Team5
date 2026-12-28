@@ -421,7 +421,33 @@ def test_11_emergency_indicators_prioritize_urgent_care(alice_token):
             matched_symptoms=json.dumps(["difficulty breathing"]),
             message="Potential emergency symptoms detected.",
         )
+      )  # Case C: Emergency priority must preserve prediction uncertainty
+    res_uncertain_emergency = client.post(
+        "/api/preventive-care/generate",
+        json={
+            "symptoms": ["severe chest pain", "cough"],
+            "predicted_disease": "Influenza",
+            "confidence_tier": "Experimental Model Score",
+            "top_predictions": [
+                {"disease": "Influenza"},
+                {"disease": "Pneumonia"},
+                {"disease": "Asthma"},
+            ],
+        },
+        headers={"Authorization": f"Bearer {alice_token}"},
     )
+
+    assert res_uncertain_emergency.status_code == 200
+
+    d3 = res_uncertain_emergency.json()
+
+    assert d3["emergency_priority"] is True
+    assert d3["status"] == "emergency_priority"
+    assert d3["prediction_uncertain"] is True
+    assert d3["uncertainty_notice"] is not None
+    assert d3["suggestions"] == []
+    assert d3["emergency_warning"] is not None
+
     db.commit()
     db.close()
 

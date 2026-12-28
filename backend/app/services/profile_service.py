@@ -1,9 +1,11 @@
+
 from typing import Optional
 
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from fastapi import HTTPException, status
 
+from backend.database.models import User
 from backend.app.models.profile import PatientProfile
 from backend.app.schemas.profile import ProfileUpdate
 
@@ -83,15 +85,59 @@ class PatientProfileService:
                 detail="Patient profile not found."
             )
 
+        user = db.query(User).filter(
+            User.id == user_id
+        ).first()
+
+        if not user or user.role.lower() != "patient":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Patient account required."
+            )
+
         update_data = profile_update.model_dump(exclude_unset=True)
 
-        for field, value in update_data.items():
-            setattr(profile, field, value)
+        new_email = update_data.get("email")
+
+        if new_email:
+            new_email = str(new_email).strip().lower()
+
+            existing_user = db.query(User).filter(
+                User.email == new_email,
+                User.id != user_id
+            ).first()
+
+            existing_profile = db.query(PatientProfile).filter(
+                PatientProfile.email == new_email,
+                PatientProfile.user_id != user_id
+            ).first()
+
+            if existing_user or existing_profile:
+                raise HTTPException(
+                    status_code=409,
+                    detail="Email is already registered."
+                )
+
+            update_data["email"] = new_email
 
         try:
+            for field, value in update_data.items():
+                if field in ("full_name", "email"):
+                    setattr(user, field, value)
+
+                setattr(profile, field, value)
+
             db.commit()
             db.refresh(profile)
+
             return profile
+
+        except IntegrityError:
+            db.rollback()
+            raise HTTPException(
+                status_code=409,
+                detail="Email is already registered."
+            )
 
         except Exception:
             db.rollback()

@@ -1,4 +1,4 @@
-﻿const API_BASE_URL = 'http://127.0.0.1:8000'
+const API_BASE_URL = ''
 
 async function request(path, token, options = {}) {
   const { params, ...fetchOptions } = options
@@ -69,6 +69,14 @@ export const adminService = {
   getDoctors: (token, params = {}) =>
     request('/admin/doctors', token, { params }),
 
+  updateDoctorProfile: (token, doctorId, profileData) =>
+  request(`/admin/doctors/${doctorId}/profile`, token, {
+    method: 'PUT',
+    body: JSON.stringify(profileData),
+  }),
+
+
+
   getClinics: (token, params = {}) =>
     request('/admin/clinics', token, { params }),
 
@@ -114,6 +122,7 @@ export const adminService = {
     request(`/admin/clinic-assignments/${assignmentId}`, token, {
       method: 'DELETE',
     }),
+
   createUser: (token, userData) =>
     request('/admin/users', token, {
       method: 'POST',
@@ -124,8 +133,6 @@ export const adminService = {
     request(`/admin/users/${userId}`, token, {
       method: 'DELETE',
     }),
-
-      // Module 7: Analytics Dashboard APIs
 
   getAnalyticsSummary: (token, params = {}) =>
     request('/admin/analytics/summary', token, { params }),
@@ -141,4 +148,4 @@ export const adminService = {
 
   getSystemPerformance: (token) =>
     request('/admin/analytics/system-performance', token),
- }
+}

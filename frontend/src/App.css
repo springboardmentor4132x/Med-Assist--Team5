@@ -505,3 +505,417 @@ footer {
     font-size: 21px;
   }
 }
+
+/* =========================================
+   MEDASSIST AI - NEW NAVY / VIOLET THEME
+   Frontend visual redesign
+========================================= */
+
+:root {
+  --med-navy: #172554;
+  --med-violet: #7c3aed;
+  --med-violet-dark: #5b21b6;
+  --med-amber: #f59e0b;
+  --med-bg: #f4f5fb;
+  --med-text: #1e293b;
+  --med-muted: #64748b;
+  --med-border: #e2e8f0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--med-bg);
+  color: var(--med-text);
+}
+
+/* LOGIN AND REGISTRATION */
+
+.auth-container {
+  background:
+    radial-gradient(circle at 12% 15%, rgba(124, 58, 237, .28), transparent 32%),
+    radial-gradient(circle at 90% 85%, rgba(245, 158, 11, .16), transparent 30%),
+    linear-gradient(135deg, #111c45, #26356b 55%, #4c1d95);
+}
+
+.auth-card {
+  max-width: 470px;
+  padding: 42px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 24px;
+  box-shadow: 0 25px 70px rgba(9, 15, 45, .3);
+}
+
+.auth-logo {
+  background: linear-gradient(135deg, var(--med-violet), #a78bfa);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, .25);
+}
+
+.auth-brand h1 {
+  color: var(--med-navy);
+  letter-spacing: -.7px;
+}
+
+.auth-heading h2 {
+  color: var(--med-navy);
+}
+
+.auth-field input:focus,
+.auth-field select:focus {
+  border-color: var(--med-violet);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, .13);
+}
+
+.auth-submit {
+  background: linear-gradient(110deg, var(--med-violet), var(--med-violet-dark));
+  border-radius: 11px;
+  box-shadow: 0 7px 16px rgba(124, 58, 237, .2);
+}
+
+.auth-submit:hover {
+  background: linear-gradient(110deg, var(--med-violet-dark), #4c1d95);
+}
+
+.auth-toggle {
+  color: var(--med-violet);
+}
+
+/* PATIENT NAVIGATION */
+
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--med-border);
+  box-shadow: 0 4px 18px rgba(23, 37, 84, .06);
+}
+
+.brand-icon {
+  background: linear-gradient(135deg, var(--med-navy), var(--med-violet));
+  border-radius: 14px;
+}
+
+.brand h2 {
+  color: var(--med-navy);
+  font-weight: 750;
+}
+
+.nav-status {
+  background: #f0ebff;
+  color: var(--med-violet-dark);
+}
+
+.status-dot {
+  background: #16a34a;
+}
+
+/* PATIENT HERO SECTION */
+
+.welcome-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #172554 0%, #3730a3 58%, #7c3aed 100%);
+  border-radius: 22px;
+  padding: 44px;
+  box-shadow: 0 15px 35px rgba(23, 37, 84, .17);
+}
+
+.welcome-section::after {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  right: 12%;
+  top: -130px;
+  border: 35px solid rgba(255,255,255,.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.welcome-section h1 {
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.welcome-section h1 span {
+  color: #fbbf24;
+}
+
+.welcome-icon {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+/* DASHBOARD CARDS */
+
+.form-card,
+.info-card,
+.notice-card,
+.result-card {
+  border: 1px solid var(--med-border);
+  border-radius: 18px;
+  box-shadow: 0 7px 24px rgba(23, 37, 84, .055);
+}
+
+.card-heading h2 {
+  color: var(--med-navy);
+  font-weight: 750;
+}
+
+.card-icon,
+.info-icon {
+  color: var(--med-violet);
+}
+
+.info-card {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(23, 37, 84, .10);
+}
+
+/* INPUT FIELDS */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  border: 1px solid var(--med-border);
+  border-radius: 10px;
+  background: #fafaff;
+  color: var(--med-text);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--med-violet);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, .12);
+}
+
+.symptom-option {
+  background: #f8f7ff;
+  border-color: #e8e2ff;
+  border-radius: 10px;
+  transition: .2s ease;
+}
+
+.symptom-option:hover {
+  background: #f0ebff;
+  border-color: #c4b5fd;
+}
+
+.symptom-option input {
+  accent-color: var(--med-violet);
+}
+
+/* PRIMARY ACTION */
+
+.submit-button {
+  background: linear-gradient(110deg, var(--med-violet), var(--med-violet-dark));
+  border-radius: 11px;
+  box-shadow: 0 7px 16px rgba(124, 58, 237, .18);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.submit-button:hover {
+  background: linear-gradient(110deg, var(--med-violet-dark), #4c1d95);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(124, 58, 237, .22);
+}
+
+/* NAVIGATION BUTTONS */
+
+.logout-button {
+  background: #ffffff;
+  color: var(--med-navy);
+  border: 1px solid #ddd6fe;
+  border-radius: 9px;
+  padding: 9px 13px;
+  margin-left: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.logout-button:hover {
+  background: #f0ebff;
+  color: var(--med-violet-dark);
+}
+
+/* PATIENT RECORDS AND RESULTS */
+
+.result-card {
+  background: #ffffff;
+  padding: 25px;
+  margin-top: 24px;
+}
+
+.result-card h2 {
+  color: var(--med-navy);
+  margin-bottom: 16px;
+}
+
+.patient-record {
+  background: #fafaff;
+  border: 1px solid #e8e2ff;
+  border-left: 4px solid var(--med-violet);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+}
+
+.patient-record h3 {
+  color: var(--med-navy);
+  margin-bottom: 12px;
+}
+
+.patient-record p {
+  color: var(--med-muted);
+  line-height: 1.8;
+}
+
+.patient-record hr {
+  border: 0;
+  border-top: 1px solid var(--med-border);
+  margin-top: 14px;
+}
+
+.prediction-item {
+  background: #f8f7ff;
+  border: 1px solid #e8e2ff;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.prediction-item h4 {
+  color: var(--med-violet-dark);
+  margin-bottom: 8px;
+}
+
+/* MEDICAL NOTICE */
+
+.notice-card {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.notice-card h3 {
+  color: #92400e;
+}
+
+/* FOOTER */
+
+footer {
+  color: #94a3b8;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+
+@media (max-width: 800px) {
+  .welcome-section {
+    padding: 30px;
+  }
+
+  .nav-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 500px) {
+  .auth-card {
+    padding: 26px 20px;
+  }
+
+  .welcome-section {
+    padding: 25px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logout-button {
+    margin: 3px;
+  }
+
+  .result-card {
+    padding: 17px;
+  }
+}
+
+
+/* =========================================
+   MEDASSIST - NAVIGATION BUTTON VISIBILITY
+========================================= */
+
+.nav-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: transparent;
+  color: var(--med-muted);
+  padding: 0;
+  border-radius: 0;
+}
+
+.nav-status .logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 18px;
+  margin: 0;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all .2s ease;
+}
+
+/* Health Report History */
+.nav-status .logout-button:first-of-type {
+  background: linear-gradient(110deg, #7c3aed, #5b21b6);
+  color: #ffffff;
+  border: 1px solid #7c3aed;
+  box-shadow: 0 5px 14px rgba(124, 58, 237, .20);
+}
+
+.nav-status .logout-button:first-of-type:hover {
+  background: #4c1d95;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(124, 58, 237, .25);
+}
+
+/* Logout */
+.nav-status .logout-button:last-of-type {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+.nav-status .logout-button:last-of-type:hover {
+  background: #be123c;
+  color: #ffffff;
+  border-color: #be123c;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .nav-status {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav-status .logout-button {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+}

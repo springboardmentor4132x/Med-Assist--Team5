@@ -49,3 +49,7 @@ module4/risk_assessment_integration/backend/risk_assessment_router_backup.py
 # External dataset raw files - redistribution licence not verified
 dataset/external_symptom_dataset/raw/archive (1)/Training.csv
 dataset/external_symptom_dataset/raw/archive (1)/Testing.csv
+
+# Allow safe environment templates (never commit real .env files)
+!.env.example
+!**/.env.example

@@ -1,0 +1,43 @@
+﻿# Git
+.git
+.github
+
+# Python environments and caches
+.venv
+venv
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Secrets and environment files
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Backups and temporary files
+*backup*
+**/*backup*
+*.bak
+*.tmp
+# Exclude datasets by default
+dataset/*
+
+# Include only the Module 2 symptom correlation dataset
+!dataset/expanded_symptom_disease_dataset.csv
+
+# Frontend generated files
+frontend/node_modules/
+frontend/dist/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

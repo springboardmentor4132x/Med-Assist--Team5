@@ -41,6 +41,9 @@ class User(Base):
     role = Column(String(20), default="patient", nullable=False)
     is_active = Column(Boolean, default=True, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
+    specialization = Column(String(120), nullable=True)
+    license_number = Column(String(100), nullable=True)
+    years_of_experience = Column(Integer, nullable=True)
 
 
 class RevokedToken(Base):
@@ -76,6 +79,48 @@ class DoctorPatientAssignment(Base):
             name="uq_doctor_patient_assignment",
         ),
     )
+
+
+class ClinicalRecordDoctorAssignment(Base):
+    __tablename__ = "clinical_record_doctor_assignments"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    patient_symptom_id = Column(
+        Integer,
+        ForeignKey("patient_symptoms.id"),
+        nullable=False,
+        unique=True,
+        index=True,
+    )
+
+    patient_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True,
+    )
+
+    doctor_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True,
+    )
+
+    assigned_at = Column(
+        DateTime,
+        default=datetime.utcnow,
+        nullable=False,
+    )
+
+    emergency_follow_up = Column(
+        Boolean,
+        default=False,
+        nullable=False,
+    )
+
+
 
 class ClinicDoctorAssignment(Base):
     __tablename__ = "clinic_doctor_assignments"

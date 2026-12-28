@@ -1,4 +1,5 @@
-﻿"""
+﻿
+"""
 Module 5 - Member 1: Healthcare Recommendation service.
 
 Standalone educational recommendation service.
@@ -42,10 +43,19 @@ def _normalize_condition(raw_condition: Optional[str]) -> Optional[str]:
 
 
 def _is_uncertain(data: Any, raw_condition: Optional[str]) -> bool:
-    """Identify generic, binary, or low-confidence prediction output."""
+    """Identify generic, binary, low-confidence, or competing predictions."""
+
     condition_key = (raw_condition or "").strip().lower()
-    outcome = str(_get_value(data, "prediction_outcome", "") or "").strip().lower()
-    confidence = str(_get_value(data, "confidence_tier", "") or "").strip().lower()
+
+    outcome = str(
+        _get_value(data, "prediction_outcome", "") or ""
+    ).strip().lower()
+
+    confidence = str(
+        _get_value(data, "confidence_tier", "") or ""
+    ).strip().lower()
+
+    top_predictions = _get_value(data, "top_predictions", None) or []
 
     if condition_key in UNCERTAIN_PREDICTION_MARKERS:
         return True
@@ -53,7 +63,14 @@ def _is_uncertain(data: Any, raw_condition: Optional[str]) -> bool:
     if outcome in {"positive", "negative", "unknown", "uncertain"}:
         return True
 
-    if any(token in confidence for token in ("low", "uncertain", "experimental", "unvalidated")):
+    if any(
+        token in confidence
+        for token in ("low", "uncertain", "experimental", "unvalidated")
+    ):
+        return True
+
+    # Multiple competing predictions must not be treated as a confirmed diagnosis.
+    if isinstance(top_predictions, (list, tuple)) and len(top_predictions) > 1:
         return True
 
     return False
@@ -93,7 +110,9 @@ def _find_emergency_symptoms(data: Any) -> list[str]:
     return found
 
 
-def generate_healthcare_recommendations(assessment: Any = None) -> Dict[str, Any]:
+def generate_healthcare_recommendations(
+    assessment: Any = None,
+) -> Dict[str, Any]:
     """
     Generate educational healthcare guidance from prediction and symptom inputs.
 
@@ -104,14 +123,21 @@ def generate_healthcare_recommendations(assessment: Any = None) -> Dict[str, Any
 
     assessment_id = _get_value(data, "assessment_id", None)
     raw_condition = _get_value(data, "predicted_disease", None)
+
     if not isinstance(raw_condition, str):
         raw_condition = ""
 
     condition = _normalize_condition(raw_condition)
     uncertain = _is_uncertain(data, raw_condition)
 
-    emergency_detected = bool(_get_value(data, "emergency_detected", False))
-    emergency_level = str(_get_value(data, "emergency_level", "") or "").strip().lower()
+    emergency_detected = bool(
+        _get_value(data, "emergency_detected", False)
+    )
+
+    emergency_level = str(
+        _get_value(data, "emergency_level", "") or ""
+    ).strip().lower()
+
     matched_emergency_symptoms = _find_emergency_symptoms(data)
 
     emergency_priority = (
@@ -143,7 +169,10 @@ def generate_healthcare_recommendations(assessment: Any = None) -> Dict[str, Any
             "emergency_warning": warning,
             "matched_emergency_symptoms": matched_emergency_symptoms,
             "recommendations": [],
-            "message": "Routine healthcare recommendations were suppressed due to emergency priority.",
+            "message": (
+                "Routine healthcare recommendations were suppressed "
+                "due to emergency priority."
+            ),
             "medical_disclaimer": MEDICAL_DISCLAIMER,
             "generated_at": generated_at,
         }
@@ -155,9 +184,13 @@ def generate_healthcare_recommendations(assessment: Any = None) -> Dict[str, Any
     else:
         selected_rules = GENERAL_HEALTHCARE_RULES
         status = "general_guidance"
-        message = "No supported condition was mapped. General healthcare guidance is provided."
+        message = (
+            "No supported condition was mapped. "
+            "General healthcare guidance is provided."
+        )
 
     recommendations = []
+
     for rule in selected_rules:
         recommendations.append({
             "condition_name": condition or "General",
@@ -169,6 +202,7 @@ def generate_healthcare_recommendations(assessment: Any = None) -> Dict[str, Any
         })
 
     uncertainty_notice = None
+
     if uncertain or not condition:
         uncertainty_notice = (
             "The prediction is uncertain or unmapped. This output does not confirm "

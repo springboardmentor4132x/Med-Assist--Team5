@@ -36,6 +36,52 @@ class ValidInputTests(unittest.TestCase):
             for item in out["categories"][cat]:
                 self.assertTrue(item["title"] and item["advice"] and item["reason"])
 
+    def test_child_receives_age_appropriate_sleep_advice(self):
+        assessment = make()
+        assessment["age"] = 12
+
+        out = generate_lifestyle_advice(assessment)
+        sleep_items = out["categories"]["sleep_rest"]
+
+        sleep_item = next(
+            item for item in sleep_items
+            if item["rule_id"] == "sleep_adequate"
+        )
+
+        self.assertIn("parent or guardian", sleep_item["advice"])
+        self.assertNotIn("most adults", sleep_item["advice"].lower())
+        self.assertEqual(out["metadata"]["patient_age_received"], 12)
+
+    def test_adult_retains_adult_sleep_advice(self):
+        assessment = make()
+        assessment["age"] = 25
+
+        out = generate_lifestyle_advice(assessment)
+        sleep_items = out["categories"]["sleep_rest"]
+
+        sleep_item = next(
+            item for item in sleep_items
+            if item["rule_id"] == "sleep_adequate"
+        )
+
+        self.assertIn("most adults", sleep_item["advice"].lower())
+        self.assertEqual(out["metadata"]["patient_age_received"], 25)
+
+    def test_missing_age_uses_neutral_sleep_advice(self):
+        out = generate_lifestyle_advice(make())
+
+        sleep_items = out["categories"]["sleep_rest"]
+
+        sleep_item = next(
+            item for item in sleep_items
+            if item["rule_id"] == "sleep_adequate"
+        )
+
+        self.assertNotIn("most adults", sleep_item["advice"].lower())
+        self.assertIn("individual needs", sleep_item["advice"])
+        self.assertIsNone(out["metadata"]["patient_age_received"])
+
+
     def test_relevance_differs_per_assessment(self):                  # test 10
         a = generate_lifestyle_advice(make("hypertension", ["headache"], "low"))
         b = generate_lifestyle_advice(make("gastroenteritis", ["diarrhea", "nausea"], "low"))

@@ -26,6 +26,7 @@ from backend.services.security import get_current_user
 from backend.routes.auth import router as auth_router
 from backend.routes.admin import router as admin_router
 from backend.routes.doctor import router as doctor_router
+from backend.routes.assignments import router as assignments_router
 from backend.routes.clinic import router as clinic_router
 from module4.emergency_case_identification.backend.routes.emergency import router as emergency_router
 from module4.risk_assessment_integration.backend.risk_assessment_router import router as risk_router
@@ -33,6 +34,7 @@ from module5.preventive_care_suggestions.backend.routes.preventive_care import r
 from backend.routes.recommendations import router as recommendations_router
 from backend.routes.health_reports import router as health_reports_router
 from backend.routes.brfss_analytics import router as brfss_analytics_router
+from backend.routes.symptom_analysis import router as symptom_analysis_router
 
 # --------------------------------------------------
 # 1. DATABASE CONFIGURATION
@@ -70,6 +72,7 @@ app.include_router(auth_router)
 app.include_router(profile_router)
 app.include_router(admin_router)
 app.include_router(doctor_router)
+app.include_router(assignments_router)
 app.include_router(clinic_router)
 app.include_router(emergency_router)
 app.include_router(risk_router)
@@ -77,6 +80,8 @@ app.include_router(preventive_care_router)
 app.include_router(recommendations_router)
 app.include_router(health_reports_router)
 app.include_router(brfss_analytics_router)
+app.include_router(symptom_analysis_router)
+
 
 # --------------------------------------------------
 # 3. CORS CONFIGURATION

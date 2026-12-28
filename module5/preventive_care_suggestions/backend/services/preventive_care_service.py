@@ -295,7 +295,18 @@ def generate_preventive_care(
         symptoms=symptoms,
         payload=payload,
     )
-
+    concerns, unmapped_conditions, prediction_uncertain, uncertainty_notice = (
+        resolve_preventive_context(
+            predicted_disease=payload.predicted_disease,
+            prediction_outcome=payload.prediction_outcome,
+            confidence_tier=payload.confidence_tier,
+            top_predictions=payload.top_predictions,
+            symptoms=symptoms,
+            blood_pressure=blood_pressure,
+            cholesterol_level=cholesterol_level,
+            age=age,
+        )
+    )
     if emergency_detected:
         record = PreventiveCareRecord(
             user_id=user.id,
@@ -317,8 +328,8 @@ def generate_preventive_care(
             status="emergency_priority",
             identified_concerns=[],
             unmapped_conditions=[],
-            prediction_uncertain=False,
-            uncertainty_notice=None,
+            prediction_uncertain=prediction_uncertain,
+            uncertainty_notice=uncertainty_notice,
             emergency_priority=True,
             emergency_warning=EMERGENCY_PRIORITY_WARNING,
             matched_emergency_symptoms=matched_emergency_symptoms,
@@ -328,18 +339,7 @@ def generate_preventive_care(
             generated_at=record.created_at,
         )
 
-    concerns, unmapped_conditions, prediction_uncertain, uncertainty_notice = (
-        resolve_preventive_context(
-            predicted_disease=payload.predicted_disease,
-            prediction_outcome=payload.prediction_outcome,
-            confidence_tier=payload.confidence_tier,
-            top_predictions=payload.top_predictions,
-            symptoms=symptoms,
-            blood_pressure=blood_pressure,
-            cholesterol_level=cholesterol_level,
-            age=age,
-        )
-    )
+
 
     suggestions = _select_active_suggestions(db, concerns)
 

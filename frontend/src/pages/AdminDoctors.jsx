@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState } from 'react'
 import { adminService } from '../services/adminService'
 
 export default function AdminDoctors({ token }) {
@@ -10,6 +10,8 @@ export default function AdminDoctors({ token }) {
   const [search, setSearch] = useState('')
   const [showForm, setShowForm] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [editingDoctorId, setEditingDoctorId] = useState(null)
+  const [savingProfile, setSavingProfile] = useState(false)
 
   const [formData, setFormData] = useState({
     full_name: '',
@@ -17,11 +19,15 @@ export default function AdminDoctors({ token }) {
     password: '',
   })
 
+  const [profileData, setProfileData] = useState({
+    specialization: '',
+    license_number: '',
+    years_of_experience: 0,
+  })
+
   const loadDoctors = useCallback(async (showLoading = false) => {
     try {
-      if (showLoading) {
-        setLoading(true)
-      }
+      if (showLoading) setLoading(true)
 
       setError('')
 
@@ -51,6 +57,15 @@ export default function AdminDoctors({ token }) {
     }))
   }
 
+  function handleProfileChange(event) {
+    const { name, value } = event.target
+
+    setProfileData((previous) => ({
+      ...previous,
+      [name]: value,
+    }))
+  }
+
   async function handleAddDoctor(event) {
     event.preventDefault()
 
@@ -65,18 +80,67 @@ export default function AdminDoctors({ token }) {
       })
 
       setSuccess('Doctor account created successfully!')
+
       setFormData({
         full_name: '',
         email: '',
         password: '',
       })
-      setShowForm(false)
 
+      setShowForm(false)
       await loadDoctors()
     } catch (err) {
       setError(err.message || 'Unable to create doctor.')
     } finally {
       setSaving(false)
+    }
+  }
+
+  function handleEditDoctor(doctor) {
+    setEditingDoctorId(doctor.id)
+
+    setProfileData({
+      specialization: doctor.profile?.specialization || '',
+      license_number: doctor.profile?.license_number || '',
+      years_of_experience: doctor.profile?.years_of_experience ?? 0,
+    })
+
+    setError('')
+    setSuccess('')
+  }
+
+  function cancelEdit() {
+    setEditingDoctorId(null)
+
+    setProfileData({
+      specialization: '',
+      license_number: '',
+      years_of_experience: 0,
+    })
+  }
+
+  async function handleSaveProfile(event, doctor) {
+    event.preventDefault()
+
+    try {
+      setSavingProfile(true)
+      setError('')
+      setSuccess('')
+
+      await adminService.updateDoctorProfile(token, doctor.id, {
+        specialization: profileData.specialization.trim(),
+        license_number: profileData.license_number.trim(),
+        years_of_experience: Number(profileData.years_of_experience),
+      })
+
+      setSuccess(`Profile updated successfully for ${doctor.full_name}.`)
+
+      setEditingDoctorId(null)
+      await loadDoctors()
+    } catch (err) {
+      setError(err.message || 'Unable to update doctor profile.')
+    } finally {
+      setSavingProfile(false)
     }
   }
 
@@ -94,6 +158,11 @@ export default function AdminDoctors({ token }) {
       await adminService.deleteUser(token, doctor.id)
 
       setSuccess('Doctor account deleted successfully!')
+
+      if (editingDoctorId === doctor.id) {
+        setEditingDoctorId(null)
+      }
+
       await loadDoctors()
     } catch (err) {
       setError(err.message || 'Unable to delete doctor.')
@@ -106,15 +175,17 @@ export default function AdminDoctors({ token }) {
     return (
       doctor.full_name?.toLowerCase().includes(query) ||
       doctor.email?.toLowerCase().includes(query) ||
-      String(doctor.id).includes(query)
+      String(doctor.id).includes(query) ||
+      doctor.profile?.specialization?.toLowerCase().includes(query)
     )
   })
 
   return (
     <section className="card">
       <h1 className="page-title">Manage Doctors</h1>
+
       <p className="page-subtitle">
-        View, add and manage registered doctors.
+        View, add, update doctor profiles and manage registered doctors.
       </p>
 
       <button
@@ -178,7 +249,7 @@ export default function AdminDoctors({ token }) {
 
       <input
         type="text"
-        placeholder="Search by name, email or ID..."
+        placeholder="Search by name, email, ID or specialization..."
         value={search}
         onChange={(event) => setSearch(event.target.value)}
         className="admin-search"
@@ -214,28 +285,114 @@ export default function AdminDoctors({ token }) {
 
               <tbody>
                 {filteredDoctors.map((doctor) => (
-                  <tr key={doctor.id}>
-                    <td>{doctor.id}</td>
-                    <td>{doctor.full_name}</td>
-                    <td>{doctor.email}</td>
-                    <td>
-                      {doctor.profile?.specialization || 'Not recorded'}
-                    </td>
-                    <td>
-                      {doctor.profile?.years_of_experience ?? 0} years
-                    </td>
-                    <td>
-                      {doctor.is_active ? 'Active' : 'Inactive'}
-                    </td>
-                    <td>
-                      <button
-                        className="btn btn-danger"
-                        onClick={() => handleDeleteDoctor(doctor)}
-                      >
-                        Delete
-                      </button>
-                    </td>
-                  </tr>
+                  <Fragment key={doctor.id}>
+                    <tr>
+                      <td>{doctor.id}</td>
+                      <td>{doctor.full_name}</td>
+                      <td>{doctor.email}</td>
+
+                      <td>
+                        {doctor.profile?.specialization || 'Not recorded'}
+                      </td>
+
+                      <td>
+                        {doctor.profile?.years_of_experience ?? 0} years
+                      </td>
+
+                      <td>
+                        {doctor.is_active ? 'Active' : 'Inactive'}
+                      </td>
+
+                      <td>
+                        <div className="admin-action-buttons">
+                          <button
+                            type="button"
+                            className="btn btn-primary"
+                            onClick={() => handleEditDoctor(doctor)}
+                          >
+                            Edit Profile
+                          </button>
+
+                          <button
+                            type="button"
+                            className="btn btn-danger"
+                            onClick={() => handleDeleteDoctor(doctor)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    {editingDoctorId === doctor.id && (
+                      <tr>
+                        <td colSpan="7">
+                          <form
+                            className="admin-form"
+                            onSubmit={(event) =>
+                              handleSaveProfile(event, doctor)
+                            }
+                          >
+                            <h3>
+                              Edit Doctor Profile — {doctor.full_name}
+                            </h3>
+
+                            <label>Specialization *</label>
+
+                            <input
+                              type="text"
+                              name="specialization"
+                              placeholder="Example: Cardiologist"
+                              value={profileData.specialization}
+                              onChange={handleProfileChange}
+                              maxLength={120}
+                              required
+                            />
+
+                            <label>Medical License Number</label>
+
+                            <input
+                              type="text"
+                              name="license_number"
+                              placeholder="Enter medical license number"
+                              value={profileData.license_number}
+                              onChange={handleProfileChange}
+                              maxLength={100}
+                            />
+
+                            <label>Years of Experience</label>
+
+                            <input
+                              type="number"
+                              name="years_of_experience"
+                              min="0"
+                              max="70"
+                              value={profileData.years_of_experience}
+                              onChange={handleProfileChange}
+                              required
+                            />
+
+                            <button
+                              type="submit"
+                              className="btn btn-primary"
+                              disabled={savingProfile}
+                            >
+                              {savingProfile ? 'Saving...' : 'Save Profile'}
+                            </button>
+
+                            <button
+                              type="button"
+                              className="btn btn-secondary"
+                              onClick={cancelEdit}
+                              disabled={savingProfile}
+                            >
+                              Cancel
+                            </button>
+                          </form>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
                 ))}
 
                 {filteredDoctors.length === 0 && (
