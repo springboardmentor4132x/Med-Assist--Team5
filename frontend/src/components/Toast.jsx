@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 
 let toastId = 0;
 
@@ -29,8 +29,8 @@ export function ToastContainer() {
   }, []);
 
   return (
-    <div className="fixed bottom-24 right-4 z-[80] flex flex-col gap-2 items-end pointer-events-none">
-      {list.map(t => <ToastItem key={t.id} {...t} />)}
+    <div className="fixed bottom-32 left-4 z-[80] flex flex-col gap-2 items-end pointer-events-none">
+      {list.slice(-1).map(t => <ToastItem key={t.id} {...t} />)}
     </div>
   );
 }
@@ -44,14 +44,14 @@ function ToastItem({ message, type }) {
   }, []);
 
   const bg = type === 'success'
-    ? '#16A34A'
+    ? '#08786f'
     : type === 'remove'
     ? '#64748B'
     : '#2563EB';
 
   return (
     <div
-      className={`pointer-events-auto text-white text-[0.8125rem] font-medium px-3.5 py-2 rounded-lg shadow-lg flex items-center gap-2 ${out ? 'anim-toast-out' : 'anim-toast-in'}`}
+      className={`pointer-events-none text-white text-sm font-medium px-3.5 py-2 rounded-lg shadow-lg flex items-center gap-2 ${out ? 'anim-toast-out' : 'anim-toast-in'}`}
       style={{ backgroundColor: bg, maxWidth: 240 }}
     >
       <span

@@ -55,3 +55,8 @@ test('suggestions require selection, filters preserve it and undo restores it', 
     delete global.IS_REACT_ACT_ENVIRONMENT;
   }
 });
+
+test('all map shortcuts reference valid catalogue entries and cover every symptom', () => {
+  const { bodyRegions } = require('../data/bodyRegions');
+  expect(new Set(bodyRegions.flatMap(area => area.ids))).toEqual(new Set(symptoms.map(s => s.id)));
+});

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import ProgressIndicator from './ProgressIndicator';
 import { X } from 'lucide-react';
 
 export default function ConfirmationModal({ symptoms, onClose, onSubmit }) {
@@ -45,6 +46,7 @@ export default function ConfirmationModal({ symptoms, onClose, onSubmit }) {
       className="m-auto w-11/12 max-w-md max-h-[85vh] overflow-y-auto rounded-2xl border p-5 sm:p-7 shadow-2xl backdrop:bg-black/50"
       style={{ backgroundColor: 'rgb(var(--card))', color: 'rgb(var(--text))', borderColor: 'rgb(var(--border))' }}
     >
+      <ProgressIndicator reviewing />
       <div className="flex items-center justify-between gap-3">
         <h2 id="review-title" className="text-lg font-bold">
           {sent ? 'Symptoms submitted' : 'Review your symptoms'}
@@ -54,30 +56,30 @@ export default function ConfirmationModal({ symptoms, onClose, onSubmit }) {
           <X size={18} aria-hidden="true" />
         </button>
       </div>
-      <p id="review-message" role="status" className="text-sm my-3">
+      <p id="review-message" role="status" className="text-base my-3">
         {!connected ? 'Preview only. Nothing has been sent or saved.'
           : sent ? 'Submission confirmed.'
           : busy ? 'Submitting…' : 'Check your selection before submitting.'}
       </p>
       <ul className="flex flex-wrap gap-2 my-4" aria-label="Selected symptoms">
         {symptoms.map(s => (
-          <li key={s.id} className="text-sm rounded-xl px-3 py-2"
+          <li key={s.id} className="text-base rounded-xl px-3 py-2"
             style={{ backgroundColor: 'rgb(var(--sel-bg))' }}>{s.name}</li>
         ))}
       </ul>
       {status === 'error' && (
-        <p className="mb-4 text-sm" role="alert">
+        <p className="mb-4 text-base" role="alert">
           Submission was not confirmed. Your selection is still here. Check before retrying.
         </p>
       )}
       <div className="flex flex-col sm:flex-row gap-2">
         <button type="button" disabled={busy} onClick={onClose}
-          className="flex-1 rounded-xl border p-3 text-sm font-semibold disabled:opacity-50">
+          className="flex-1 rounded-xl border p-3 text-base font-semibold disabled:opacity-50">
           {sent ? 'Done' : 'Edit selection'}
         </button>
         {connected && !sent && (
           <button type="button" disabled={busy || !symptoms.length} onClick={submit}
-            className="flex-1 rounded-xl bg-blue-600 text-white p-3 text-sm font-semibold disabled:opacity-60">
+            className="primary flex-1">
             {busy ? 'Submitting…' : status === 'error' ? 'Retry' : 'Confirm and submit'}
           </button>
         )}

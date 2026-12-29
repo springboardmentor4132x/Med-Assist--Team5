@@ -1,82 +1,33 @@
-import React from 'react';
-import { X, Trash2, ClipboardList } from 'lucide-react';
+import React, { useState } from 'react';
+import { ClipboardList, ArrowRight, X, ChevronUp, Undo2 } from 'lucide-react';
 
-export default function SelectedSymptoms({ selected, onRemove, onClearAll }) {
-  return (
-    <div
-      className="rounded-xl border p-4 transition-colors duration-200"
-      style={{
-        backgroundColor: 'rgb(var(--card))',
-        borderColor: selected.length > 0 ? 'rgb(var(--sel-border) / 0.4)' : 'rgb(var(--border))',
-      }}
-    >
-      {/* Header row */}
-      <div className="flex flex-wrap gap-2 items-center justify-between mb-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <ClipboardList className="w-4 h-4" style={{ color: '#2563EB' }} />
-          <span className="text-sm font-semibold" style={{ color: 'rgb(var(--text))' }}>
-            Selected Symptoms
-          </span>
-          <span
-            className="text-xs font-bold px-2 py-0.5 rounded-full"
-            style={selected.length > 0 ? {
-              backgroundColor: '#2563EB',
-              color: '#fff',
-            } : {
-              backgroundColor: 'rgb(var(--border))',
-              color: 'rgb(var(--text-muted))',
-            }}
-          >
-            {selected.length} selected
-          </span>
-        </div>
-
-        {selected.length > 0 && (
-          <button type="button"
-            onClick={onClearAll}
-            className="flex items-center gap-1 text-xs font-medium transition-colors duration-150 px-2 py-1 rounded-lg"
-            style={{ color: '#DC2626' }}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'rgb(220 38 38 / 0.08)'; }}
-            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; }}
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            Clear All
+export default function SelectedSymptoms({ selected, onRemove, onClearAll, onReview, onUndo }) {
+  const [expanded, setExpanded] = useState(false);
+  const count = selected.length;
+  return <aside className={'basket panel' + (expanded ? ' expanded' : '')} aria-label="Your selection">
+    <div className="basket-heading"><ClipboardList size={22}/><h2>Your selection</h2><span>{count}</span></div>
+    <div className="basket-body" id="chosen-symptoms">
+      {count ? <>
+        <div className="chips">{selected.map(s => <span key={s.id}>
+          {s.name}<button type="button" aria-label={'Remove ' + s.name} onClick={() => onRemove(s.id)}>
+            <X size={16}/>
           </button>
-        )}
-      </div>
-
-      {/* Chips or empty state */}
-      {selected.length === 0 ? (
-        <p className="text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
-          No symptoms selected yet. Choose a symptom below to add it.
-        </p>
-      ) : (
-        <div className="flex flex-wrap gap-1.5">
-          {selected.map(symptom => (
-            <span
-              key={symptom.id}
-              className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-full text-xs font-medium border anim-fade-up"
-              style={{
-                backgroundColor: 'rgb(var(--sel-bg))',
-                borderColor: 'rgb(var(--sel-border) / 0.35)',
-                color: 'rgb(var(--sel-border))',
-              }}
-            >
-              {symptom.name}
-              <button type="button"
-                onClick={() => onRemove(symptom.id)}
-                aria-label={`Remove ${symptom.name}`}
-                className="w-4 h-4 rounded-full flex items-center justify-center transition-colors duration-150 ml-0.5"
-                style={{ backgroundColor: 'rgb(var(--sel-border) / 0.15)' }}
-                onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'rgb(220 38 38 / 0.15)'; e.currentTarget.style.color = '#DC2626'; }}
-                onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'rgb(var(--sel-border) / 0.15)'; e.currentTarget.style.color = 'inherit'; }}
-              >
-                <X className="w-2.5 h-2.5" />
-              </button>
-            </span>
-          ))}
-        </div>
-      )}
+        </span>)}</div>
+        <button type="button" className="clear" onClick={onClearAll}>Clear All</button>
+      </> : <div className="empty">
+        <ClipboardList size={36} aria-hidden="true"/>
+        <strong>No symptoms selected</strong>
+        <p>Choose a symptom to add it here.</p>
+      </div>}
     </div>
-  );
+    {onUndo && <button type="button" className="undo" onClick={onUndo}><Undo2 size={16}/>Undo removal</button>}
+    {selected.some(s => s.emergency) && <p className="urgent-note">For a medical emergency, seek immediate help.</p>}
+    <div className="basket-actions">
+      <button type="button" className="expand" aria-expanded={expanded} aria-controls="chosen-symptoms"
+        onClick={() => setExpanded(v => !v)}>{count} selected <ChevronUp size={18}/></button>
+      <button type="button" className="primary" aria-haspopup="dialog" disabled={!count} onClick={onReview}>
+        Review <ArrowRight size={20}/>
+      </button>
+    </div>
+  </aside>;
 }

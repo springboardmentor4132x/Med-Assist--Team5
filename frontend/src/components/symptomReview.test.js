@@ -76,6 +76,57 @@ test('missing acknowledgement and network failure keep selections for retry', as
   for (const label of ['Confirm and submit', 'Retry']) {
     await act(async () => { button(label).click(); });
     expect(host.querySelector('dialog [role=alert]')).toBeTruthy();
-    expect(host.querySelector('dialog li').textContent).toBe('Fever');
+    expect(host.querySelector('dialog ul[aria-label="Selected symptoms"] li').textContent).toBe('Fever');
   }
+});
+
+test('region filters never select items and the same selection survives both views', () => {
+  act(() => root.render(<SymptomAnalysis />));
+  click(button('Body map'));
+  click(button('Chest'));
+  expect(review().disabled).toBe(true);
+  expect(button('Fever')).toBeUndefined();
+  click(button('Chest Pain'));
+  expect(host.querySelector('[role=alert]')).toBeTruthy();
+  click(button('Head'));
+  expect(button('Chest Pain')).toBeUndefined();
+  click(button('Headache'));
+  click(button('Cards'));
+  expect(button('Chest Pain').getAttribute('aria-pressed')).toBe('true');
+  click(review());
+  expect([...host.querySelectorAll('dialog ul[aria-label="Selected symptoms"] li')].map(el => el.textContent)).toEqual(['Chest Pain', 'Headache']);
+  click(button('Edit selection'));
+  click(button('Clear All'));
+  expect(host.querySelector('[role=alert]')).toBeNull();
+  click(button('Undo removal'));
+  expect(host.querySelector('[role=alert]')).toBeTruthy();
+});
+
+test('region search and reset preserve the selected symptoms', () => {
+  open();
+  click(button('Edit selection'));
+  click(button('Body map'));
+  click(button('General'));
+  click(host.querySelector('input[type=checkbox]'));
+  expect(host.querySelectorAll('.grid button')).toHaveLength(1);
+  click(button('Head'));
+  expect(host.querySelectorAll('.grid button')).toHaveLength(0);
+  click(button('Reset filters'));
+  expect(host.querySelectorAll('.grid button')).toHaveLength(25);
+  expect(button('Fever').getAttribute('aria-pressed')).toBe('true');
+});
+
+test('switching themes retains the current selection and remembers the preference', () => {
+  const { ThemeProvider } = require('../context/ThemeContext');
+  const App = require('../App').default;
+  localStorage.setItem('mediassist-theme', 'light');
+  act(() => root.render(<ThemeProvider><App /></ThemeProvider>));
+  click(button('Fatigue'));
+  click(button('Dark mode'));
+  expect(document.documentElement.classList.contains('dark')).toBe(true);
+  expect(localStorage.getItem('mediassist-theme')).toBe('dark');
+  expect(button('Fatigue').getAttribute('aria-pressed')).toBe('true');
+  click(button('Light mode'));
+  expect(localStorage.getItem('mediassist-theme')).toBe('light');
+  localStorage.clear();
 });
