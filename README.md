@@ -8,7 +8,7 @@ MedAssist AI is a team-built educational platform for symptom intake, machine le
 
 ## Project preview
 
-![MediAssist AI in dark mode showing the Cards and Body map switch, search, category counts, five-column symptom grid and selection panel](docs/images/symptom-analysis.webp)
+![MediAssist AI in dark mode showing the Cards and Body map switch, search, category counts, five-column symptom grid and selection panel](docs/images/selector-teal.webp)
 
 *Module 2 · Dark mode in the redesigned standalone frontend. The dashboard on `main` still uses the four-symptom form.*
 
@@ -124,7 +124,7 @@ Each branch name links to its current files. The short commit ID links to the re
 
 The workflow diagram, setup commands, API reference and model details below describe the root application on `main`.
 
-![After sign-in, the dashboard saves symptoms, requests a prediction and refreshes patient history.](docs/images/medassist-workflow.svg)
+![After sign-in, the dashboard saves symptoms, requests a prediction and refreshes patient history.](docs/images/dashboard-teal.svg)
 
 > [!IMPORTANT]
 > Use fictional data for demonstrations. The model predicts the dataset’s **Positive** or **Negative** outcome label. It does not identify a disease, establish a diagnosis or recommend treatment.
