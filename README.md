@@ -6,6 +6,12 @@ MedAssist AI is a team-built educational platform for symptom intake, machine le
 
 [Project modules](#seven-project-modules) · [Branch index](#branch-index) · [Run locally](#run-locally) · [Try a sample assessment](#try-a-sample-assessment) · [API reference](#api-reference) · [Model and dataset](#model-and-dataset) · [Development status](#development-status)
 
+## Project preview
+
+![MediAssist AI in dark mode showing the symptom search, category filters, selected symptoms and five-column card layout](docs/images/symptom-analysis.webp)
+
+*Module 2 · [Symptom selection frontend](https://github.com/springboardmentor4132x/Med-Assist--Team5/tree/feature/Prateek-Kumar-Symptom-Selection%28Frontend%29). This preview shows the 25-symptom interface. The default dashboard on `main` currently supports four symptoms.*
+
 ## Project guide
 
 The team develops features across several branches. Choose the version that matches what you want to run.
