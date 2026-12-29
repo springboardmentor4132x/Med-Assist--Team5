@@ -8,9 +8,27 @@ MedAssist AI is a team-built educational platform for symptom intake, machine le
 
 ## Project preview
 
-![MediAssist AI in dark mode showing the symptom search, category filters, selected symptoms and five-column card layout](docs/images/symptom-analysis.webp)
+![MediAssist AI in dark mode showing the Cards and Body map switch, search, category counts, five-column symptom grid and selection panel](docs/images/symptom-analysis.webp)
 
-*Module 2 · [Symptom selection frontend](https://github.com/springboardmentor4132x/Med-Assist--Team5/tree/feature/Prateek-Kumar-Symptom-Selection%28Frontend%29). This preview shows the 25-symptom interface. The default dashboard on `main` currently supports four symptoms.*
+*Module 2 · Dark mode in the redesigned standalone frontend. The dashboard on `main` still uses the four-symptom form.*
+
+### Explore the symptom selector
+
+The redesigned selector has two steps, **Symptoms** and **Review**. Both browsing modes share one selection, so you can start with a keyword, explore a body region and review everything together.
+
+| Feature | How it works |
+| --- | --- |
+| Cards | Browse 25 color-coded symptom cards across six categories. Category counts show the catalogue breakdown, and the results counter updates as you filter. Wide desktops display five cards per row. |
+| Body map | Choose Head, Throat, Chest, Arms, Abdomen, Back or Legs to filter the cards. Choose General for whole-body symptoms, or All regions to return to the full list. Region buttons never select symptoms or infer a diagnosis. |
+| Search | Search by name or everyday terms such as `tiredness` for Fatigue. Direct matches are highlighted. If no direct match exists, a query of four or more characters can suggest a spelling correction, such as `fevr` for Fever. |
+| Selection | Select multiple cards, switch on **Selected only**, remove individual entries, or use **Clear All**. **Undo removal** restores the previous selection. **Reset filters** keeps selected items. |
+| Layout and themes | The selection stays in a side panel on desktop and moves to an expandable bottom panel on smaller screens. Light and dark modes remember the theme preference. Symptom selections reset on reload. |
+| Review and feedback | Checkmarks and brief notifications confirm changes. Flagged symptoms display an emergency notice. Expand **For information only** to read the disclaimer. Review stays disabled until at least one symptom is selected. |
+| Keyboard access | Tab through the controls, use Enter or Space on buttons, and press Escape to clear a focused search or close the review dialog. Closing the dialog returns focus to Review. |
+
+**Try it:** Select Fever in Cards, open Body map, choose Head and select Headache. Open Review to see both entries. Choose Edit selection to return without losing either one.
+
+The standalone review is a local preview. It sends no patient data. When a parent application supplies an `onSubmit` callback, the dialog waits for confirmation, blocks repeat clicks while pending and keeps the selection available for retry if confirmation fails.
 
 ## Project guide
 
@@ -29,7 +47,7 @@ The following inventory covers work across the repository. The [branch index](#b
 | Module | Capabilities across branches | Implementation examples |
 | --- | --- | --- |
 | 1 · Accounts and access | Authentication, patient profiles, account status, permissions and separate patient, doctor, clinic and admin views. | [Administration](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/aa3c9300320786316bcdd9fe4064478be73e187f/backend/routes/admin.py) · [Clinics](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/aa3c9300320786316bcdd9fe4064478be73e187f/backend/routes/clinic.py) · [Doctors](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/aa3c9300320786316bcdd9fe4064478be73e187f/backend/routes/doctor.py) |
-| 2 · Symptom intake | Category filters, alternate names, spelling suggestions, review and undo in the standalone selector. The integration branch correlates a saved entry with earlier symptoms and risk history. | [Search](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/d18673273d1f682f51ddf000ff768e58bbbd3de5/frontend/src/components/symptomSearch.js) · [History correlation](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/aa3c9300320786316bcdd9fe4064478be73e187f/backend/routes/symptom_analysis.py) |
+| 2 · Symptom intake | The standalone redesign adds synchronized card and body-map views, category counts, search, undo and a responsive review panel. The integration branch correlates a saved entry with earlier symptoms and risk history. | [Search](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/d18673273d1f682f51ddf000ff768e58bbbd3de5/frontend/src/components/symptomSearch.js) · [History correlation](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/aa3c9300320786316bcdd9fe4064478be73e187f/backend/routes/symptom_analysis.py) |
 | 3 · Machine learning | Data preparation, model comparison, binary outcome classification and a separate expanded disease predictor. | [Data handoff](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/241c4623d69c3759fd4fff1df86531772da9a8b4/dataset/processed/TEAM_HANDOFF.md) · [Model selection](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/0d3c85703c753ca00663431d15d2065abe79f88b/ml_models/README.md) · [Expanded evaluation](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/aa3c9300320786316bcdd9fe4064478be73e187f/MODULE3_MODEL_EVALUATION.md) |
 | 4 · Risk and severity | Emergency flags, symptom severity evaluation, risk scoring and categorization. The integration branch also includes specialist assignment. | [Severity](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/aa3c9300320786316bcdd9fe4064478be73e187f/backend/services/severity_evaluator.py) · [Risk](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/aa3c9300320786316bcdd9fe4064478be73e187f/module4/risk_assessment_integration/backend/risk_assessment_router.py) · [Assignment](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/aa3c9300320786316bcdd9fe4064478be73e187f/backend/routes/assignments.py) |
 | 5 · Recommendations | Healthcare guidance, lifestyle advice, preventive suggestions and follow-up guidance. The integrated API assembles the sections into one response. | [Recommendation API](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/aa3c9300320786316bcdd9fe4064478be73e187f/backend/routes/recommendations.py) · [Lifestyle advice](https://github.com/springboardmentor4132x/Med-Assist--Team5/blob/ef6767d19f21d6fe0518532628d1e1d2d8e3498b/README.md) |
