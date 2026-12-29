@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { Stethoscope, SearchX, AlertTriangle, Send, Loader2, Info } from 'lucide-react';
 
+import { searchSymptoms } from './symptomSearch';
 import symptomsData from '../data/symptomsData';
 import SymptomCard from './SymptomCard';
 import SelectedSymptoms from './SelectedSymptoms';
@@ -31,7 +32,7 @@ function ActionBar({ count, onSubmit, loading }) {
             : `${count} symptom${count !== 1 ? 's' : ''} selected.`}
         </p>
 
-        <button
+        <button type="button"
           onClick={onSubmit}
           disabled={!enabled}
           className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-150"
@@ -115,47 +116,50 @@ export default function SymptomAnalysis() {
   const [submitted, setSubmitted]         = useState(false); // prevent double-submit
   const showEmergency = selected.some(s => s.emergency);
 
-  /* Combined filter: search + category */
+  const [selectedOnly, setSelectedOnly] = useState(false);
+  const [previous, setPrevious] = useState(null);
   const visible = useMemo(() => {
-    return symptomsData.filter(s => {
-      const matchSearch = s.name.toLowerCase().includes(query.trim().toLowerCase());
-      const matchCat    = activeCategory === 'All' || s.category === activeCategory;
-      return matchSearch && matchCat;
-    });
-  }, [query, activeCategory]);
+    const items = selectedOnly ? selected : symptomsData;
+    const filtered = items.filter(s => activeCategory === 'All' || s.category === activeCategory);
+    return searchSymptoms(filtered, query);
+  }, [query, activeCategory, selectedOnly, selected]);
 
-  /* Toggle selection */
-const toggleSymptom = useCallback((symptom) => {
-  const exists = selected.some(s => s.id === symptom.id);
-
-  if (exists) {
-    setSelected(prev =>
-      prev.filter(s => s.id !== symptom.id)
-    );
+  const removeSymptom = useCallback((id) => {
+    const symptom = selected.find(s => s.id === id);
+    if (!symptom) return;
+    setPrevious(selected);
+    setSelected(selected.filter(s => s.id !== id));
     pushToast(`Removed: ${symptom.name}`, 'remove');
-  } else {
-    setSelected(prev => [...prev, symptom]);
+  }, [selected]);
+
+  const toggleSymptom = useCallback((symptom) => {
+    if (selected.some(s => s.id === symptom.id)) {
+      removeSymptom(symptom.id);
+      return;
+    }
+    setPrevious(null);
+    setSelected([...selected, symptom]);
     pushToast(`Added: ${symptom.name}`, 'success');
+  }, [selected, removeSymptom]);
+
+  function clearAll() {
+    if (!selected.length) return;
+    setPrevious(selected);
+    setSelected([]);
+    pushToast('All symptoms cleared', 'remove');
   }
-}, [selected]);
 
-/* Remove individual symptom */
-const removeSymptom = useCallback((id) => {
-  const symptom = selected.find(s => s.id === id);
+  function undoRemoval() {
+    setSelected(previous);
+    setPrevious(null);
+    pushToast('Selection restored', 'success');
+  }
 
-  if (!symptom) return;
-
-  setSelected(prev => prev.filter(s => s.id !== id));
-  pushToast(`Removed: ${symptom.name}`, 'remove');
-}, [selected]);
-
-/* Clear all symptoms */
-const clearAll = useCallback(() => {
-  if (!selected.length) return;
-
-  setSelected([]);
-  pushToast('All symptoms cleared', 'remove');
-}, [selected.length]);
+  function resetFilters() {
+    setQuery('');
+    setActiveCategory('All');
+    setSelectedOnly(false);
+  }
 
   /* Submit */
   const handleSubmit = useCallback(() => {
@@ -221,6 +225,23 @@ const clearAll = useCallback(() => {
           onCategoryChange={setActiveCategory}
         />
 
+        <div className="flex flex-wrap items-center gap-4 text-sm" style={{ color: 'rgb(var(--text))' }}>
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={selectedOnly}
+              onChange={e => setSelectedOnly(e.target.checked)} />
+            Selected only ({selected.length})
+          </label>
+          {(query || activeCategory !== 'All' || selectedOnly) && (
+            <button type="button" className="underline" onClick={resetFilters}>Reset filters</button>
+          )}
+          {previous && (
+            <button type="button" className="font-semibold underline" onClick={undoRemoval}>
+              Undo removal
+            </button>
+          )}
+          <span role="status" className="sr-only">{visible.length} results, {selected.length} selected</span>
+        </div>
+
         {/* ── Selected symptoms panel ── */}
         <SelectedSymptoms
           selected={selected}
@@ -237,10 +258,12 @@ const clearAll = useCallback(() => {
                 : `${visible.length} of ${TOTAL} symptoms`}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-              {visible.map(symptom => (
+              {visible.map(({ symptom, hint }) => (
                 <SymptomCard
                   key={symptom.id}
                   symptom={symptom}
+                  query={query}
+                  hint={hint}
                   isSelected={isSelected(symptom.id)}
                   onToggle={toggleSymptom}
                 />
@@ -260,7 +283,7 @@ const clearAll = useCallback(() => {
               No symptoms found
             </p>
             <p className="text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
-              Try a different keyword or select another category.
+               {selectedOnly && !selected.length ? 'Reset filters to browse all symptoms.' : 'Try a different keyword or reset filters.'}
             </p>
           </div>
         )}

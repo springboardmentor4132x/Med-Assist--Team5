@@ -1,11 +1,14 @@
 import React from 'react';
+import { normalize } from './symptomSearch';
 import * as LucideIcons from 'lucide-react';
 
-export default function SymptomCard({ symptom, isSelected, onToggle }) {
+export default function SymptomCard({ symptom, isSelected, onToggle, query = '', hint }) {
+  const term = normalize(query);
+  const index = term ? symptom.name.toLowerCase().indexOf(term) : -1;
   const Icon = LucideIcons[symptom.icon] || LucideIcons.Activity;
 
   return (
-    <button
+    <button type="button"
       onClick={() => onToggle(symptom)}
       aria-pressed={isSelected}
       className="group relative w-full text-left rounded-xl border transition-all duration-150 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
@@ -59,7 +62,10 @@ export default function SymptomCard({ symptom, isSelected, onToggle }) {
           className="text-sm font-medium leading-tight pr-4"
           style={{ color: isSelected ? 'rgb(var(--sel-border))' : 'rgb(var(--text))' }}
         >
-          {symptom.name}
+          {index < 0 ? symptom.name : (
+            <>{symptom.name.slice(0, index)}<mark>{symptom.name.slice(index, index + term.length)}</mark>{symptom.name.slice(index + term.length)}</>
+          )}
+          {hint && <span className="block text-xs mt-1 font-normal">{hint}</span>}
         </span>
       </div>
     </button>

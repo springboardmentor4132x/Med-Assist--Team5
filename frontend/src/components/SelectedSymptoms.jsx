@@ -32,7 +32,7 @@ export default function SelectedSymptoms({ selected, onRemove, onClearAll }) {
         </div>
 
         {selected.length > 0 && (
-          <button
+          <button type="button"
             onClick={onClearAll}
             className="flex items-center gap-1 text-xs font-medium transition-colors duration-150 px-2 py-1 rounded-lg"
             style={{ color: '#DC2626' }}
@@ -63,7 +63,7 @@ export default function SelectedSymptoms({ selected, onRemove, onClearAll }) {
               }}
             >
               {symptom.name}
-              <button
+              <button type="button"
                 onClick={() => onRemove(symptom.id)}
                 aria-label={`Remove ${symptom.name}`}
                 className="w-4 h-4 rounded-full flex items-center justify-center transition-colors duration-150 ml-0.5"

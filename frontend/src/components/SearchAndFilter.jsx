@@ -14,6 +14,8 @@ export default function SearchAndFilter({ query, onQueryChange, activeCategory, 
         />
         <input
           type="text"
+          aria-label="Search symptoms"
+          onKeyDown={e => { if (e.key === 'Escape') onQueryChange(''); }}
           value={query}
           onChange={e => onQueryChange(e.target.value)}
           placeholder="Search symptoms..."
@@ -32,7 +34,7 @@ export default function SearchAndFilter({ query, onQueryChange, activeCategory, 
           }}
         />
         {query && (
-          <button
+          <button type="button"
             onClick={() => onQueryChange('')}
             className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center transition-colors duration-150"
             style={{ backgroundColor: 'rgb(var(--border))', color: 'rgb(var(--text-muted))' }}
@@ -48,8 +50,9 @@ export default function SearchAndFilter({ query, onQueryChange, activeCategory, 
         {CATEGORIES.map(cat => {
           const active = activeCategory === cat;
           return (
-            <button
+            <button type="button"
               key={cat}
+              aria-pressed={active}
               onClick={() => onCategoryChange(cat)}
               className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 border"
               style={active ? {
