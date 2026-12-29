@@ -7,7 +7,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'rgb(var(--bg))' }}>
       <Header />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-32">
+      <main className="flex-1 page-width py-8 pb-32">
         <SymptomAnalysis />
       </main>
 

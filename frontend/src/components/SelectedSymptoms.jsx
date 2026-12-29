@@ -11,8 +11,8 @@ export default function SelectedSymptoms({ selected, onRemove, onClearAll }) {
       }}
     >
       {/* Header row */}
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap gap-2 items-center justify-between mb-3">
+        <div className="flex flex-wrap items-center gap-2">
           <ClipboardList className="w-4 h-4" style={{ color: '#2563EB' }} />
           <span className="text-sm font-semibold" style={{ color: 'rgb(var(--text))' }}>
             Selected Symptoms
@@ -48,7 +48,7 @@ export default function SelectedSymptoms({ selected, onRemove, onClearAll }) {
       {/* Chips or empty state */}
       {selected.length === 0 ? (
         <p className="text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
-          No symptoms selected yet. Click any symptom card above to add it.
+          No symptoms selected yet. Choose a symptom below to add it.
         </p>
       ) : (
         <div className="flex flex-wrap gap-1.5">

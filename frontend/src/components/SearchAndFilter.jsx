@@ -46,7 +46,7 @@ export default function SearchAndFilter({ query, onQueryChange, activeCategory, 
       </div>
 
       {/* Category filter tabs */}
-      <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+      <div className="flex flex-wrap gap-1.5 pb-0.5">
         {CATEGORIES.map(cat => {
           const active = activeCategory === cat;
           return (

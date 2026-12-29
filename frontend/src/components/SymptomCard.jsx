@@ -13,7 +13,7 @@ export default function SymptomCard({ symptom, isSelected, onToggle, query = '',
       aria-pressed={isSelected}
       className="group relative w-full text-left rounded-xl border transition-all duration-150 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
       style={{
-        padding: '12px 14px',
+        padding: '0.5rem 0.625rem',
         backgroundColor: isSelected ? 'rgb(var(--sel-bg))' : 'rgb(var(--card))',
         borderColor: isSelected ? 'rgb(var(--sel-border))' : 'rgb(var(--border))',
         borderWidth: isSelected ? '1.5px' : '1px',
@@ -35,16 +35,16 @@ export default function SymptomCard({ symptom, isSelected, onToggle, query = '',
       {/* Checkmark badge */}
       <div
         className={`absolute top-2 right-2 w-4.5 h-4.5 rounded-full flex items-center justify-center transition-all duration-150 ${isSelected ? 'opacity-100 anim-check' : 'opacity-0 scale-50'}`}
-        style={{ backgroundColor: '#2563EB', width: 18, height: 18 }}
+        style={{ backgroundColor: '#2563EB', width: '1.125rem', height: '1.125rem' }}
         aria-hidden="true"
       >
         <LucideIcons.Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />
       </div>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2">
         {/* Icon container */}
         <div
-          className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150"
+          className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-150"
           style={{
             backgroundColor: isSelected
               ? 'rgb(37 99 235 / 0.12)'
@@ -59,7 +59,7 @@ export default function SymptomCard({ symptom, isSelected, onToggle, query = '',
 
         {/* Name */}
         <span
-          className="text-sm font-medium leading-tight pr-4"
+          className={isSelected ? "text-sm font-medium leading-tight pr-4" : "text-sm font-medium leading-tight"}
           style={{ color: isSelected ? 'rgb(var(--sel-border))' : 'rgb(var(--text))' }}
         >
           {index < 0 ? symptom.name : (

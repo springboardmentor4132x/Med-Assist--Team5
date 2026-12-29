@@ -15,7 +15,7 @@ export default function Header() {
         WebkitBackdropFilter: 'blur(12px)',
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div className="page-width h-16 flex items-center justify-between">
 
         {/* ── Brand ── */}
         <div className="flex items-center gap-3">
@@ -36,7 +36,7 @@ export default function Header() {
                 MediAssist AI
               </span>
               {/* System online dot */}
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full border"
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-[0.6875rem] font-medium px-2 py-0.5 rounded-full border"
                 style={{
                   backgroundColor: 'rgb(22 163 74 / 0.08)',
                   borderColor: 'rgb(22 163 74 / 0.25)',
@@ -46,7 +46,7 @@ export default function Header() {
                 Online
               </span>
             </div>
-            <p className="hidden sm:block text-[11px] leading-none mt-0.5" style={{ color: 'rgb(var(--text-muted))' }}>
+            <p className="hidden sm:block text-[0.6875rem] leading-none mt-0.5" style={{ color: 'rgb(var(--text-muted))' }}>
               AI-Powered Medical Symptom Analysis Platform
             </p>
           </div>

@@ -25,7 +25,7 @@ function ActionBar({ count, onReview }) {
         borderColor: 'rgb(var(--border))',
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <div className="page-width py-3 flex items-center justify-between gap-2">
         <p className="text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
           {count === 0
             ? 'Select a symptom to review.'
@@ -54,7 +54,7 @@ function ActionBar({ count, onReview }) {
           Review
           {count > 0 && (
             <span
-              className="text-[11px] font-bold px-1.5 py-0.5 rounded-full"
+              className="text-[0.6875rem] font-bold px-1.5 py-0.5 rounded-full"
               style={{ backgroundColor: 'rgba(255,255,255,0.22)' }}
             >
               {count}
@@ -165,10 +165,10 @@ export default function SymptomAnalysis({ onSubmit }) {
       <div className="space-y-5 anim-fade-up">
 
         {/* ── Hero heading ── */}
-        <div className="flex items-center justify-between gap-4">
+        <div className="symptom-heading flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+              className="hidden min-[391px]:flex w-10 h-10 rounded-xl items-center justify-center shrink-0"
               style={{ backgroundColor: 'rgb(var(--sel-bg))', border: '1px solid rgb(var(--border))' }}
             >
               <Stethoscope className="w-5 h-5" style={{ color: '#2563EB' }} />
@@ -188,7 +188,7 @@ export default function SymptomAnalysis({ onSubmit }) {
             className="hidden sm:flex flex-col items-end shrink-0"
           >
             <span className="text-2xl font-bold" style={{ color: '#2563EB' }}>{TOTAL}</span>
-            <span className="text-[11px]" style={{ color: 'rgb(var(--text-muted))' }}>symptoms available</span>
+            <span className="text-[0.6875rem]" style={{ color: 'rgb(var(--text-muted))' }}>symptoms available</span>
           </div>
         </div>
 
@@ -238,7 +238,7 @@ export default function SymptomAnalysis({ onSubmit }) {
                 ? `Showing all ${TOTAL} symptoms`
                 : `${visible.length} of ${TOTAL} symptoms`}
             </p>
-            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 min-[820px]:grid-cols-3 min-[1024px]:grid-cols-4 min-[1200px]:grid-cols-5 gap-2">
               {visible.map(({ symptom, hint }) => (
                 <SymptomCard
                   key={symptom.id}

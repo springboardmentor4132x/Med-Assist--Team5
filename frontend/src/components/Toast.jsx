@@ -51,7 +51,7 @@ function ToastItem({ message, type }) {
 
   return (
     <div
-      className={`pointer-events-auto text-white text-[13px] font-medium px-3.5 py-2 rounded-lg shadow-lg flex items-center gap-2 ${out ? 'anim-toast-out' : 'anim-toast-in'}`}
+      className={`pointer-events-auto text-white text-[0.8125rem] font-medium px-3.5 py-2 rounded-lg shadow-lg flex items-center gap-2 ${out ? 'anim-toast-out' : 'anim-toast-in'}`}
       style={{ backgroundColor: bg, maxWidth: 240 }}
     >
       <span

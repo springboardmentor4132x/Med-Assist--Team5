@@ -33,7 +33,12 @@
 /* ─── Base ─────────────────────────────────────────────── */
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    /* Scale rem-based labels, controls and spacing together. */
+    font-size: clamp(115%, 75% + 0.76vw, 160%);
+    scroll-padding-block: 4.5rem 5.5rem;
+  }
 
   body {
     @apply antialiased m-0;
@@ -99,3 +104,21 @@ html.theme-switching *::after {
 .anim-toast-in   { animation: toastEnter  0.22s ease-out both; }
 .anim-toast-out  { animation: toastLeave  0.18s ease-in  forwards; }
 .anim-spin       { animation: spin        0.75s linear infinite; }
+
+/* Shared edges for the header, symptom form and fixed review bar. */
+.page-width {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(14px, 1.4vw, 36px);
+}
+
+.page-width input[type="checkbox"] {
+  width: 0.85rem;
+  height: 0.85rem;
+  accent-color: #2563eb;
+}
+
+@media (max-width: 639px) {
+  .page-width h1 { font-size: 1.3rem; }
+  .page-width .symptom-heading { align-items: flex-start; }
+}
