@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { Stethoscope, SearchX, AlertTriangle, Send, Loader2, Info } from 'lucide-react';
 
 import symptomsData from '../data/symptomsData';
@@ -113,12 +113,7 @@ export default function SymptomAnalysis() {
   const [showModal, setShowModal]         = useState(false);
   const [loading, setLoading]             = useState(false);
   const [submitted, setSubmitted]         = useState(false); // prevent double-submit
-  const [showEmergency, setShowEmergency] = useState(false);
-
-  /* Warn if an emergency symptom is selected */
-  useEffect(() => {
-    setShowEmergency(selected.some(s => s.emergency));
-  }, [selected]);
+  const showEmergency = selected.some(s => s.emergency);
 
   /* Combined filter: search + category */
   const visible = useMemo(() => {
@@ -130,30 +125,37 @@ export default function SymptomAnalysis() {
   }, [query, activeCategory]);
 
   /* Toggle selection */
-  const toggleSymptom = useCallback((symptom) => {
-    setSelected(prev => {
-      const exists = prev.find(s => s.id === symptom.id);
-      if (exists) {
-        pushToast(`Removed: ${symptom.name}`, 'remove');
-        return prev.filter(s => s.id !== symptom.id);
-      }
-      pushToast(`Added: ${symptom.name}`, 'success');
-      return [...prev, symptom];
-    });
-  }, []);
+const toggleSymptom = useCallback((symptom) => {
+  const exists = selected.some(s => s.id === symptom.id);
 
-  const removeSymptom = useCallback((id) => {
-    setSelected(prev => {
-      const sym = prev.find(s => s.id === id);
-      if (sym) pushToast(`Removed: ${sym.name}`, 'remove');
-      return prev.filter(s => s.id !== id);
-    });
-  }, []);
+  if (exists) {
+    setSelected(prev =>
+      prev.filter(s => s.id !== symptom.id)
+    );
+    pushToast(`Removed: ${symptom.name}`, 'remove');
+  } else {
+    setSelected(prev => [...prev, symptom]);
+    pushToast(`Added: ${symptom.name}`, 'success');
+  }
+}, [selected]);
 
-  const clearAll = useCallback(() => {
-    setSelected([]);
-    pushToast('All symptoms cleared', 'remove');
-  }, []);
+/* Remove individual symptom */
+const removeSymptom = useCallback((id) => {
+  const symptom = selected.find(s => s.id === id);
+
+  if (!symptom) return;
+
+  setSelected(prev => prev.filter(s => s.id !== id));
+  pushToast(`Removed: ${symptom.name}`, 'remove');
+}, [selected]);
+
+/* Clear all symptoms */
+const clearAll = useCallback(() => {
+  if (!selected.length) return;
+
+  setSelected([]);
+  pushToast('All symptoms cleared', 'remove');
+}, [selected.length]);
 
   /* Submit */
   const handleSubmit = useCallback(() => {
