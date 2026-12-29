@@ -525,3 +525,150 @@
     padding: 14px;
   }
 }
+/* =========================================
+   MODULE 3 - DISEASE PREDICTION
+========================================= */
+
+.disease-prediction-panel {
+  border-top: 4px solid #7c3aed;
+}
+
+.primary-prediction-card {
+  margin: 20px 0;
+  padding: 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #172554, #312e81);
+  color: #ffffff;
+}
+
+.prediction-rank-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.primary-prediction-card h3 {
+  margin: 8px 0 16px;
+  color: #ffffff;
+  font-size: 27px;
+}
+
+.primary-prediction-card p {
+  line-height: 1.7;
+  color: #e0e7ff;
+}
+
+.prediction-score {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 16px 0;
+}
+
+.prediction-score strong {
+  color: #fbbf24;
+  font-size: 30px;
+}
+
+.prediction-score span {
+  font-size: 12px;
+  color: #ddd6fe;
+}
+
+.prediction-ranking-list {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 26px;
+}
+
+.prediction-ranking-card {
+  padding: 18px;
+  border: 1px solid #e0e7ff;
+  border-radius: 12px;
+  background: #f8faff;
+}
+
+.prediction-ranking-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #172554;
+}
+
+.prediction-ranking-heading span {
+  color: #7c3aed;
+  font-weight: 800;
+}
+
+.prediction-ranking-card p {
+  margin-bottom: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.prediction-score-track {
+  height: 9px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e2e8f0;
+}
+
+.prediction-score-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7c3aed, #2563eb);
+}
+
+.prediction-details {
+  margin-top: 24px;
+  line-height: 1.7;
+}
+
+.prediction-symptom-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 12px 0 20px;
+}
+
+.prediction-symptom-list span {
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #ede9fe;
+  color: #5b21b6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.prediction-disclaimer {
+  margin-top: 24px;
+  padding: 18px;
+  border-left: 4px solid #f59e0b;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #78350f;
+  line-height: 1.7;
+}
+
+.prediction-disclaimer p {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .primary-prediction-card {
+    padding: 18px;
+  }
+
+  .prediction-ranking-heading {
+    flex-wrap: wrap;
+  }
+
+  .primary-prediction-card h3 {
+    font-size: 23px;
+  }
+}

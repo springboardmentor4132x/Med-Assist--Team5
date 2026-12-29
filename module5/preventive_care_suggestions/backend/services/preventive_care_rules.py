@@ -376,8 +376,6 @@ _RESPIRATORY_SYMPTOMS = {
     "cough",
     "sore throat",
     "runny nose",
-    "fever",
-    "chills",
 }
 _GI_SYMPTOMS = {
     "nausea",

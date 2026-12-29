@@ -45,9 +45,8 @@ def require_admin(current_user: User = Depends(get_current_user)) -> User:
 def display_role(role: Optional[str]) -> str:
     return (role or "patient").title()
 
-
 def user_payload(user: User) -> dict:
-    return {
+    payload = {
         "id": user.id,
         "full_name": user.full_name,
         "email": user.email,
@@ -57,6 +56,14 @@ def user_payload(user: User) -> dict:
         "created_at": user.created_at,
     }
 
+    if (user.role or "").strip().lower() == "doctor":
+        payload["profile"] = {
+            "specialization": user.specialization,
+            "license_number": user.license_number,
+            "years_of_experience": user.years_of_experience,
+        }
+
+    return payload
 
 def filtered_users(
     db: Session,

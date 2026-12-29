@@ -493,3 +493,41 @@ def test_12_api_response_structure_and_safety_disclaimer(alice_token):
     for s in data["suggestions"]:
         assert {"recommendation_id", "condition_name", "recommendation_type", "recommendation_text", "relevance_reason", "source"} == set(s.keys())
         assert s["recommendation_type"] == "preventive_care"
+
+def test_fever_and_chills_do_not_trigger_respiratory_prevention(alice_token):
+    """Fever and chills alone must not imply a respiratory condition."""
+    res = client.post(
+        "/api/preventive-care/generate",
+        json={
+            "predicted_disease": "Chickenpox",
+            "symptoms": ["fever", "chills"],
+        },
+        headers={"Authorization": f"Bearer {alice_token}"},
+    )
+
+    assert res.status_code == 200
+    data = res.json()
+    assert data["unmapped_conditions"] == ["Chickenpox"]
+    assert "Respiratory Infection Prevention" not in data["identified_concerns"]
+    assert data["suggestions"] == []
+
+
+def test_influenza_with_cough_generates_respiratory_prevention(alice_token):
+    """Influenza with cough should generate respiratory prevention suggestions."""
+    res = client.post(
+        "/api/preventive-care/generate",
+        json={
+            "predicted_disease": "Influenza",
+            "symptoms": ["cough", "fever"],
+        },
+        headers={"Authorization": f"Bearer {alice_token}"},
+    )
+
+    assert res.status_code == 200
+    data = res.json()
+    assert "Respiratory Infection Prevention" in data["identified_concerns"]
+    assert len(data["suggestions"]) >= 1
+    assert all(
+        item["condition_name"] == "Respiratory Infection Prevention"
+        for item in data["suggestions"]
+    )

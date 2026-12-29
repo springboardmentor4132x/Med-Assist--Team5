@@ -47,6 +47,7 @@ function App() {
   const [symptomSearch, setSymptomSearch] = useState('')
 
   const [prediction, setPrediction] = useState(null)
+  const [predictionError, setPredictionError] = useState('')
   const [doctorAssignment, setDoctorAssignment] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -160,6 +161,7 @@ function App() {
       setToken(null)
       setPatients([])
       setPrediction(null)
+      setPredictionError('')
       setError('')
       setRiskAssessment(null)
       setDoctorAssignment(null)
@@ -213,6 +215,7 @@ function App() {
     e.preventDefault()
 
     setPrediction(null)
+    setPredictionError('')
     setError('')
 
     setRiskAssessment(null)
@@ -362,23 +365,45 @@ try {
     'Symptom correlation analysis could not be completed.'
   )
 }
+// ------------------------------------------------
+// STEP 4: MODULE 3 - DISEASE PREDICTION
+// ------------------------------------------------
 
-      // ------------------------------------------------
-      // STEP 4: MODULE 3 - DISEASE PREDICTION
-      // ------------------------------------------------
+let predictionResult = null
 
-      const predictionResult = await predictExpandedDiseases(
-        patientData,
-        token
-      )
+try {
+  predictionResult = await predictExpandedDiseases(
+    patientData,
+    token
+  )
 
-      setPrediction(predictionResult)
+  setPrediction(predictionResult)
 
-      console.log(
-        'Module 3 Disease Prediction:',
-        predictionResult
-      )
+  console.log(
+    'Module 3 Disease Prediction:',
+    predictionResult
+  )
 
+} catch (predictionFailure) {
+  console.error(
+    'Module 3 Disease Prediction Error:',
+    predictionFailure
+  )
+
+  setPredictionError(
+    predictionFailure.message ||
+    'Disease prediction could not be completed.'
+  )
+}
+
+const predictionPayload = predictionResult || {
+  status: 'prediction_unavailable',
+  message:
+    'Module 3 disease prediction could not be completed. No disease prediction is available.',
+  prediction_outcome: 'unavailable',
+  confidence_tier: 'unavailable',
+  top_predictions: []
+}
 
       // ------------------------------------------------
       // STEP 5: AUTOMATIC DOCTOR ASSIGNMENT
@@ -456,7 +481,7 @@ try {
             ...patientData,
             assessment_id: savedPatient.patient_id
           },
-          predictionResult,
+          predictionPayload,
           riskResult,
           token
         )
@@ -488,7 +513,7 @@ try {
         const reportResult = await createHealthReport(
           {
             patient_symptom_id: savedPatient.patient_id,
-            prediction: predictionResult,
+           prediction: predictionPayload,
             risk_assessment: riskResult,
             recommendations: recommendationResult
           },
@@ -656,11 +681,14 @@ try {
   // 13. PATIENT RESULTS PAGE
   // --------------------------------------------------
 
-  if (showPatientResults && prediction) {
+  if (showPatientResults && submittedPatient) {
     return (
       <PatientResults
         patient={submittedPatient}
         prediction={prediction}
+         predictionError={predictionError}
+
+
 
          symptomCorrelation={symptomCorrelation}
   symptomCorrelationError={symptomCorrelationError}
@@ -677,6 +705,7 @@ try {
         onBack={() => {
           setShowPatientResults(false)
           setPrediction(null)
+          setPredictionError('')
           setRiskAssessment(null)
           setSymptomCorrelation(null)
           setSymptomCorrelationError('')
@@ -1285,9 +1314,16 @@ try {
                 )}
 
                 <p>
-                  <strong>Risk Score and Risk Category:</strong>{' '}
-                  Pending integration
-                </p>
+  <strong>Risk Score:</strong>{' '}
+  {riskAssessment.risk_score != null
+    ? `${riskAssessment.risk_score}/100`
+    : 'Not calculated'}
+</p>
+
+<p>
+  <strong>Risk Category:</strong>{' '}
+  {riskAssessment.risk_category || 'Not calculated'}
+</p>
 
                 {riskAssessment.assessment_notice && (
                   <p className="medical-notice">

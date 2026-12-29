@@ -2,6 +2,7 @@
 from fastapi import APIRouter, HTTPException, status, Depends
 from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 
 from backend.database.connection import SessionLocal
@@ -33,7 +34,7 @@ def register_user(user: UserRegister):
         normalized_email = str(user.email).strip().lower()
 
         existing_user = db.query(User).filter(
-            User.email == normalized_email
+            func.lower(User.email) == normalized_email
         ).first()
 
         if existing_user:
@@ -101,6 +102,7 @@ def register_user(user: UserRegister):
         db.close()
 
 
+
 # USER LOGIN
 @router.post("/login")
 def login_user(user: UserLogin):
@@ -109,14 +111,23 @@ def login_user(user: UserLogin):
     try:
         normalized_email = str(user.email).strip().lower()
 
-        existing_user = db.query(User).filter(
-            User.email == normalized_email
-        ).first()
+        # Find all accounts matching the email, ignoring capitalization.
+        matching_users = db.query(User).filter(
+            func.lower(User.email) == normalized_email
+        ).all()
 
-        if not existing_user or not verify_password(
-            user.password,
-            existing_user.hashed_password,
-        ):
+        # Select the account whose password matches.
+        existing_user = None
+
+        for account in matching_users:
+            if verify_password(
+                user.password,
+                account.hashed_password,
+            ):
+                existing_user = account
+                break
+
+        if not existing_user:
             raise HTTPException(
                 status_code=401,
                 detail="Invalid email or password",

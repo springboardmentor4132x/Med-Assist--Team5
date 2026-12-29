@@ -274,6 +274,21 @@ DISEASE_KNOWLEDGE_BASE = {
 }
 
 
+
+def get_safe_recommended_action(disease_name: str, urgency: str = "Moderate") -> str:
+    """
+    Return non-prescriptive educational guidance.
+    Experimental disease predictions must not prescribe treatment.
+    """
+    return (
+        "This is an experimental model prediction, not a confirmed diagnosis. "
+        "Discuss your symptoms and this result with a qualified healthcare "
+        "professional for appropriate examination and advice. "
+        "Do not start, stop, or change medication based on this prediction. "
+        "Seek urgent medical care if symptoms are severe, rapidly worsening, "
+        "or you are concerned about an emergency."
+    )
+
 def get_disease_knowledge(disease_name: str) -> dict:
     """Retrieve structured medical knowledge for a given disease name."""
     if disease_name in DISEASE_KNOWLEDGE_BASE:
@@ -300,31 +315,73 @@ def generate_clinical_explanation(
     model_score: float,
     rank: int = 1
 ) -> dict:
-    """Generate an educational explanation using only supplied patient details."""
+    """
+    Generate an educational clinical explanation.
+
+    Separates:
+    - Symptoms reported by the patient.
+    - Symptoms recognized by supported model features.
+    - Symptoms not represented by supported model features.
+
+    This explanation is educational and is not a medical diagnosis.
+    """
 
     knowledge = get_disease_knowledge(disease)
 
-    # Read the symptoms actually reported by the patient
+    # --------------------------------------------------
+    # 1. Read the symptoms reported by the patient
+    # --------------------------------------------------
     raw_symptoms = patient_data.get("symptoms", [])
 
     if isinstance(raw_symptoms, str):
         try:
             import json
-            raw_symptoms = json.loads(raw_symptoms)
-        except Exception:
+            parsed_symptoms = json.loads(raw_symptoms)
+
+            if isinstance(parsed_symptoms, list):
+                raw_symptoms = parsed_symptoms
+            else:
+                raw_symptoms = [raw_symptoms]
+
+        except (ValueError, TypeError):
             raw_symptoms = [raw_symptoms]
 
-    symptom_display = [
-        str(s).replace("_", " ").title()
-        for s in raw_symptoms
+    if not isinstance(raw_symptoms, list):
+        raw_symptoms = []
+
+    reported_symptoms = [
+        str(symptom).replace("_", " ").strip().title()
+        for symptom in raw_symptoms
+        if symptom is not None and str(symptom).strip()
     ]
 
-    symptom_str = (
-        ", ".join(symptom_display)
-        if symptom_display
-        else "No symptoms provided"
-    )
+    # --------------------------------------------------
+    # 2. Read symptoms recognized by the prediction model
+    # --------------------------------------------------
+    raw_matched = patient_data.get("model_matched_symptoms", [])
+    raw_unrecognized = patient_data.get("unrecognized_symptoms", [])
 
+    if not isinstance(raw_matched, list):
+        raw_matched = []
+
+    if not isinstance(raw_unrecognized, list):
+        raw_unrecognized = []
+
+    matched_symptoms = [
+        str(symptom).replace("_", " ").strip().title()
+        for symptom in raw_matched
+        if symptom is not None and str(symptom).strip()
+    ]
+
+    unrecognized_symptoms = [
+        str(symptom).replace("_", " ").strip().title()
+        for symptom in raw_unrecognized
+        if symptom is not None and str(symptom).strip()
+    ]
+
+    # --------------------------------------------------
+    # 3. Read additional patient information
+    # --------------------------------------------------
     bp = (
         patient_data.get("Blood Pressure")
         or patient_data.get("blood_pressure", "Normal")
@@ -332,13 +389,50 @@ def generate_clinical_explanation(
 
     duration = patient_data.get("duration_days", 1)
 
-    # Do not introduce symptoms that the patient did not report.
-    reason_parts = [
-        f"The model ranked {disease} based on the reported symptoms: "
-        f"[{symptom_str}]. This is an educational model result "
-        "and requires independent clinical assessment."
-    ]
+    try:
+        duration = int(duration)
+    except (TypeError, ValueError):
+        duration = 1
 
+    # --------------------------------------------------
+    # 4. Generate transparent model explanation
+    # --------------------------------------------------
+    if matched_symptoms:
+        symptom_str = ", ".join(matched_symptoms)
+
+        reason_parts = [
+            (
+                f"The reported symptoms recognized by the model's "
+                f"supported input features are: [{symptom_str}]. "
+                f"The model ranked {disease} among its predictions. "
+                "These recognized inputs do not establish why the "
+                "model selected this disease. This is an educational "
+                "model result and requires independent clinical "
+                "assessment."
+            )
+        ]
+
+    else:
+        reason_parts = [
+            (
+                f"None of the reported symptoms were recognized by "
+                "the model's supported symptom features. The model "
+                f"ranked {disease} among its predictions. "
+                "This is an educational model result and requires "
+                "independent clinical assessment."
+            )
+        ]
+    # Explain symptoms that are not represented in model features.
+    if unrecognized_symptoms:
+        reason_parts.append(
+            "The following reported symptoms were not represented "
+            "in the model's supported symptom features: "
+            f"[{', '.join(unrecognized_symptoms)}]."
+        )
+
+    # --------------------------------------------------
+    # 5. Add relevant patient context
+    # --------------------------------------------------
     if (
         bp == "High"
         and (
@@ -360,27 +454,46 @@ def generate_clinical_explanation(
 
     reason_text = " ".join(reason_parts)
 
-    # Model score is not a clinically validated confidence measure.
+    # --------------------------------------------------
+    # 6. Prepare prediction confidence information
+    # --------------------------------------------------
+    try:
+        model_score = float(model_score)
+    except (TypeError, ValueError):
+        model_score = 0.0
+
+    probability_percent = round(model_score * 100, 2)
+
+    # --------------------------------------------------
+    # 7. Return structured clinical explanation
+    # --------------------------------------------------
     return {
         "disease": disease,
         "rank": rank,
-        "probability": round(float(model_score), 4),
-        "probability_percent": f"{model_score * 100:.1f}%",
-        "confidence_tier": "Experimental Model Score",
+        "probability": model_score,
+        "probability_percent": probability_percent,
+        "confidence_tier": (
+            "Experimental model estimate"
+        ),
         "confidence_description": (
-            "Unvalidated model output; not a clinical probability "
-            "or diagnostic confidence."
+            "This score represents the model's experimental "
+            "prediction output. It is not a clinically validated "
+            "diagnostic probability."
         ),
         "category": knowledge["category"],
         "cause": knowledge["cause"],
         "pathophysiology": knowledge["pathophysiology"],
         "clinical_reason": reason_text,
-        "recommended_action": (
-    "Discuss your symptoms and this model result with a qualified "
-    "healthcare professional. This model cannot determine whether "
-    "tests or treatment are needed. Seek urgent medical care for "
-    "severe, sudden, or rapidly worsening symptoms."
-),
-        "urgency": "Not assessed by the disease prediction model",
-        "matched_symptoms": symptom_display
+        "recommended_action": get_safe_recommended_action(
+            disease,
+            knowledge.get("urgency", "Moderate")
+        ),
+        "urgency": knowledge["urgency"],
+
+        # Keep the existing frontend-compatible field.
+        "matched_symptoms": matched_symptoms,
+
+        # Additional transparent symptom information.
+        "reported_symptoms": reported_symptoms,
+        "unrecognized_symptoms": unrecognized_symptoms,
     }

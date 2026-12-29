@@ -1,7 +1,19 @@
 
 """
 MedAssist AI - Expanded Disease Prediction Service
+
 Educational multi-symptom prediction using the 33-class model.
+
+Features:
+- 24 binary symptom features.
+- Patient demographic and health information.
+- Top-three disease predictions.
+- Transparent symptom matching.
+- Educational clinical explanations.
+
+IMPORTANT:
+This system is an educational decision-support prototype.
+It is not a diagnostic or clinically validated medical system.
 """
 
 import json
@@ -22,17 +34,27 @@ from backend.services.expanded_disease_knowledge import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-MODEL_PATH = PROJECT_ROOT / "ml_models" / "expanded_disease_model.pkl"
+MODEL_PATH = (
+    PROJECT_ROOT
+    / "ml_models"
+    / "expanded_disease_model.pkl"
+)
 
 METADATA_PATH = (
-    PROJECT_ROOT / "ml_models" / "expanded_disease_model_metadata.json"
+    PROJECT_ROOT
+    / "ml_models"
+    / "expanded_disease_model_metadata.json"
 )
 
 if not MODEL_PATH.exists():
-    raise FileNotFoundError(f"Expanded model not found: {MODEL_PATH}")
+    raise FileNotFoundError(
+        f"Expanded model not found: {MODEL_PATH}"
+    )
 
 if not METADATA_PATH.exists():
-    raise FileNotFoundError(f"Model metadata not found: {METADATA_PATH}")
+    raise FileNotFoundError(
+        f"Model metadata not found: {METADATA_PATH}"
+    )
 
 
 # ---------------------------------------------------------
@@ -41,13 +63,19 @@ if not METADATA_PATH.exists():
 
 model = joblib.load(MODEL_PATH)
 
-with open(METADATA_PATH, "r", encoding="utf-8") as file:
+with open(
+    METADATA_PATH,
+    "r",
+    encoding="utf-8"
+) as file:
     metadata = json.load(file)
 
 MODEL_FEATURES = list(model.feature_names_in_)
 
 if MODEL_FEATURES != metadata.get("features"):
-    raise ValueError("Expanded model features do not match metadata.")
+    raise ValueError(
+        "Expanded model features do not match metadata."
+    )
 
 
 # ---------------------------------------------------------
@@ -232,6 +260,9 @@ def normalize_user_symptoms(symptoms_list):
     Convert symptom phrases into the model's 24 binary features.
 
     Uses whole-word phrase matching and basic negation handling.
+
+    Returns:
+        dict: Binary symptom feature dictionary.
     """
 
     # Support JSON strings and individual symptom strings.
@@ -249,7 +280,10 @@ def normalize_user_symptoms(symptoms_list):
             "Symptoms must be supplied as a list of strings."
         )
 
-    if not all(isinstance(item, str) for item in symptoms_list):
+    if not all(
+        isinstance(item, str)
+        for item in symptoms_list
+    ):
         raise ValueError(
             "Every symptom must be a string."
         )
@@ -289,7 +323,10 @@ def normalize_user_symptoms(symptoms_list):
                     + r"(?!\w)"
                 )
 
-                match = re.search(pattern, text)
+                match = re.search(
+                    pattern,
+                    text
+                )
 
                 if not match:
                     continue
@@ -323,13 +360,88 @@ def normalize_user_symptoms(symptoms_list):
 
 
 # ---------------------------------------------------------
-# 5. DISEASE PREDICTION
+# 5. PREPARE INDIVIDUAL SYMPTOM MATCHING
+# ---------------------------------------------------------
+
+def identify_symptom_matches(raw_symptoms):
+    """
+    Separate reported symptoms into:
+
+    1. Symptoms activating at least one supported model feature.
+    2. Symptoms not represented by supported model features.
+
+    Returns:
+        tuple: (model_matched_symptoms, unrecognized_symptoms)
+    """
+
+    # Support a JSON-encoded symptom list.
+    if isinstance(raw_symptoms, str):
+
+        try:
+            parsed_symptoms = json.loads(raw_symptoms)
+
+            if isinstance(parsed_symptoms, list):
+                raw_symptoms = parsed_symptoms
+            else:
+                raw_symptoms = [raw_symptoms]
+
+        except json.JSONDecodeError:
+            raw_symptoms = [raw_symptoms]
+
+    if not isinstance(raw_symptoms, list):
+        raise ValueError(
+            "Symptoms must be supplied as a list of strings."
+        )
+
+    if not all(
+        isinstance(symptom, str)
+        for symptom in raw_symptoms
+    ):
+        raise ValueError(
+            "Every symptom must be a string."
+        )
+
+    model_matched_symptoms = []
+    unrecognized_symptoms = []
+
+    for symptom in raw_symptoms:
+
+        cleaned_symptom = symptom.strip()
+
+        if not cleaned_symptom:
+            continue
+
+        # Normalize each symptom independently.
+        individual_features = normalize_user_symptoms(
+            [cleaned_symptom]
+        )
+
+        if any(individual_features.values()):
+
+            model_matched_symptoms.append(
+                cleaned_symptom
+            )
+
+        else:
+
+            unrecognized_symptoms.append(
+                cleaned_symptom
+            )
+
+    return (
+        model_matched_symptoms,
+        unrecognized_symptoms,
+    )
+
+
+# ---------------------------------------------------------
+# 6. DISEASE PREDICTION
 # ---------------------------------------------------------
 
 def predict_outcome(patient_data: dict) -> dict:
     """
-    Return the top three model predictions
-    and educational clinical explanations.
+    Return the top three model predictions and
+    educational clinical explanations.
     """
 
     if not isinstance(patient_data, dict):
@@ -337,12 +449,25 @@ def predict_outcome(patient_data: dict) -> dict:
             "Patient data must be an object."
         )
 
-    # Normalize patient symptoms.
-    raw_symptoms = patient_data.get("symptoms", [])
+    # -----------------------------------------------------
+    # PATIENT SYMPTOMS
+    # -----------------------------------------------------
 
+    raw_symptoms = patient_data.get(
+        "symptoms",
+        []
+    )
+
+    # Convert symptoms into the model's binary features.
     symptom_features = normalize_user_symptoms(
         raw_symptoms
     )
+
+    # Identify individually recognized and unrecognized symptoms.
+    (
+        model_matched_symptoms,
+        unrecognized_symptoms,
+    ) = identify_symptom_matches(raw_symptoms)
 
     # -----------------------------------------------------
     # PATIENT AGE
@@ -405,7 +530,7 @@ def predict_outcome(patient_data: dict) -> dict:
         )
 
     # -----------------------------------------------------
-    # 6. CREATE MODEL INPUT
+    # 7. CREATE MODEL INPUT
     # -----------------------------------------------------
 
     input_record = {
@@ -438,7 +563,7 @@ def predict_outcome(patient_data: dict) -> dict:
     )
 
     # -----------------------------------------------------
-    # 7. MODEL PREDICTION
+    # 8. MODEL PREDICTION
     # -----------------------------------------------------
 
     probabilities = model.predict_proba(
@@ -453,8 +578,19 @@ def predict_outcome(patient_data: dict) -> dict:
     top_predictions = []
 
     # -----------------------------------------------------
-    # 8. GENERATE CLINICAL EXPLANATIONS
+    # 9. GENERATE CLINICAL EXPLANATIONS
     # -----------------------------------------------------
+
+    # Prepare explanation data once for all predictions.
+    explanation_patient_data = dict(patient_data)
+
+    explanation_patient_data["model_matched_symptoms"] = (
+        model_matched_symptoms
+    )
+
+    explanation_patient_data["unrecognized_symptoms"] = (
+        unrecognized_symptoms
+    )
 
     for rank, index in enumerate(
         top_indices,
@@ -467,9 +603,10 @@ def predict_outcome(patient_data: dict) -> dict:
             probabilities[index]
         )
 
+        # Generate the clinical explanation.
         explanation = generate_clinical_explanation(
             disease=disease,
-            patient_data=patient_data,
+            patient_data=explanation_patient_data,
             model_score=raw_score,
             rank=rank,
         )
@@ -483,10 +620,14 @@ def predict_outcome(patient_data: dict) -> dict:
             explanation
         )
 
+    # -----------------------------------------------------
+    # 10. PRIMARY PREDICTION
+    # -----------------------------------------------------
+
     primary = top_predictions[0]
 
     # -----------------------------------------------------
-    # 9. FINAL PREDICTION RESPONSE
+    # 11. FINAL PREDICTION RESPONSE
     # -----------------------------------------------------
 
     return {
@@ -519,12 +660,18 @@ def predict_outcome(patient_data: dict) -> dict:
 
         "notice": (
             "Educational decision-support demonstration only. "
-            "Model predictions are not diagnoses or clinically validated "
-            "probabilities. Consult a qualified healthcare professional."
+            "Model predictions are not diagnoses or clinically "
+            "validated probabilities. Consult a qualified "
+            "healthcare professional."
         ),
     }
 
 
+# ---------------------------------------------------------
+# 12. MODULE LOAD MESSAGE
+# ---------------------------------------------------------
+
 print(
-    "MedAssist AI expanded disease prediction service loaded successfully!"
+    "MedAssist AI expanded disease prediction service "
+    "loaded successfully!"
 )

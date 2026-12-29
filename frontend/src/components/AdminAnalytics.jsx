@@ -78,7 +78,7 @@ function AdminAnalytics({ token }) {
 
   // Fetch all five Module 7 analytics APIs.
   const fetchAnalytics = useCallback(
-    async (applyDates = false) => {
+    async (applyDates = false, dateRange = {}) => {
       if (!token) {
         setError('Admin authentication token is unavailable.');
         setLoading(false);
@@ -90,8 +90,8 @@ function AdminAnalytics({ token }) {
 
       const params = applyDates
         ? {
-            start_date: startDate || undefined,
-            end_date: endDate || undefined,
+            start_date: dateRange.startDate || undefined,
+            end_date: dateRange.endDate || undefined,
           }
         : {};
 
@@ -125,10 +125,10 @@ function AdminAnalytics({ token }) {
         setLoading(false);
       }
     },
-    [token, startDate, endDate]
+    [token]
   );
 
-  // Load analytics when the component is mounted.
+  // Load analytics when the component is mounted or token changes.
   useEffect(() => {
     const timerId = setTimeout(() => {
       fetchAnalytics(false);
@@ -136,6 +136,7 @@ function AdminAnalytics({ token }) {
 
     return () => clearTimeout(timerId);
   }, [fetchAnalytics]);
+
 
   // Disease distribution chart.
   const diseaseChartData = {
@@ -314,7 +315,7 @@ function AdminAnalytics({ token }) {
 
         <button
           className="analytics-refresh-button"
-          onClick={() => fetchAnalytics(true)}
+          onClick={() => fetchAnalytics(true, { startDate, endDate })}
         >
           Refresh Data
         </button>
@@ -359,10 +360,10 @@ function AdminAnalytics({ token }) {
           <button
             className="analytics-clear-button"
             onClick={() => {
-              setStartDate('');
-              setEndDate('');
-              fetchAnalytics(false);
-            }}
+  setStartDate('');
+  setEndDate('');
+  fetchAnalytics(false);
+}}
             disabled={loading}
           >
             Clear Filters
