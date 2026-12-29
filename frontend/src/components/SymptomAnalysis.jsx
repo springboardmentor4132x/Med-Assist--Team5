@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import { Stethoscope, SearchX, AlertTriangle, Send, Loader2, Info } from 'lucide-react';
+import { Stethoscope, SearchX, AlertTriangle, ClipboardList, Info } from 'lucide-react';
 
 import { searchSymptoms } from './symptomSearch';
 import symptomsData from '../data/symptomsData';
@@ -12,8 +12,8 @@ import { ToastContainer, pushToast } from './Toast';
 const TOTAL = symptomsData.length;
 
 /* ── Sticky bottom bar ─────────────────────────────────── */
-function ActionBar({ count, onSubmit, loading }) {
-  const enabled = count > 0 && !loading;
+function ActionBar({ count, onReview }) {
+  const enabled = count > 0;
 
   return (
     <div
@@ -28,14 +28,15 @@ function ActionBar({ count, onSubmit, loading }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
         <p className="text-xs" style={{ color: 'rgb(var(--text-muted))' }}>
           {count === 0
-            ? 'Select at least one symptom to continue.'
+            ? 'Select a symptom to review.'
             : `${count} symptom${count !== 1 ? 's' : ''} selected.`}
         </p>
 
         <button type="button"
-          onClick={onSubmit}
+          onClick={onReview}
+          aria-haspopup="dialog"
           disabled={!enabled}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-150"
+          className="flex shrink-0 items-center gap-2 px-3 sm:px-5 py-3 rounded-xl text-sm font-semibold text-white transition-all duration-150"
           style={enabled ? {
             backgroundColor: '#2563EB',
             cursor: 'pointer',
@@ -49,11 +50,9 @@ function ActionBar({ count, onSubmit, loading }) {
           onMouseDown={e  => { if (enabled) e.currentTarget.style.backgroundColor = '#1E40AF'; }}
           onMouseUp={e    => { if (enabled) e.currentTarget.style.backgroundColor = '#1D4ED8'; }}
         >
-          {loading
-            ? <Loader2 className="w-4 h-4 anim-spin" />
-            : <Send className="w-4 h-4" />}
-          {loading ? 'Submitting…' : 'Submit Symptoms'}
-          {count > 0 && !loading && (
+          <ClipboardList className="w-4 h-4" aria-hidden="true" />
+          Review
+          {count > 0 && (
             <span
               className="text-[11px] font-bold px-1.5 py-0.5 rounded-full"
               style={{ backgroundColor: 'rgba(255,255,255,0.22)' }}
@@ -107,13 +106,11 @@ function Disclaimer() {
 }
 
 /* ── Main component ────────────────────────────────────── */
-export default function SymptomAnalysis() {
+export default function SymptomAnalysis({ onSubmit }) {
   const [selected, setSelected]           = useState([]);
   const [query, setQuery]                 = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [showModal, setShowModal]         = useState(false);
-  const [loading, setLoading]             = useState(false);
-  const [submitted, setSubmitted]         = useState(false); // prevent double-submit
   const showEmergency = selected.some(s => s.emergency);
 
   const [selectedOnly, setSelectedOnly] = useState(false);
@@ -160,22 +157,6 @@ export default function SymptomAnalysis() {
     setActiveCategory('All');
     setSelectedOnly(false);
   }
-
-  /* Submit */
-  const handleSubmit = useCallback(() => {
-    if (selected.length === 0 || loading || submitted) return;
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      setShowModal(true);
-    }, 900); // simulated latency
-  }, [selected, loading, submitted]);
-
-  const handleModalClose = useCallback(() => {
-    setShowModal(false);
-    setSubmitted(false);
-  }, []);
 
   const isSelected = useCallback((id) => selected.some(s => s.id === id), [selected]);
 
@@ -257,7 +238,7 @@ export default function SymptomAnalysis() {
                 ? `Showing all ${TOTAL} symptoms`
                 : `${visible.length} of ${TOTAL} symptoms`}
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
               {visible.map(({ symptom, hint }) => (
                 <SymptomCard
                   key={symptom.id}
@@ -295,15 +276,15 @@ export default function SymptomAnalysis() {
       {/* ── Sticky action bar ── */}
       <ActionBar
         count={selected.length}
-        onSubmit={handleSubmit}
-        loading={loading}
+        onReview={() => setShowModal(true)}
       />
 
       {/* ── Confirmation modal ── */}
       {showModal && (
         <ConfirmationModal
           symptoms={selected}
-          onClose={handleModalClose}
+          onClose={() => setShowModal(false)}
+          onSubmit={onSubmit}
         />
       )}
 

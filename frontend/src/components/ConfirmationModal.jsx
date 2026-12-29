@@ -1,84 +1,87 @@
-import React from 'react';
-import { CheckCircle, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 
-export default function ConfirmationModal({ symptoms, onClose }) {
+export default function ConfirmationModal({ symptoms, onClose, onSubmit }) {
+  const dialog = useRef(null);
+  const pending = useRef(false);
+  const [status, setStatus] = useState('review');
+  const busy = status === 'sending';
+  const sent = status === 'sent';
+  const connected = typeof onSubmit === 'function';
+
+  useEffect(() => {
+    const element = dialog.current;
+    const trigger = document.activeElement;
+    element.showModal();
+    return () => {
+      element.close();
+      trigger?.focus();
+    };
+  }, []);
+
+  async function submit() {
+    if (!connected || pending.current || sent || !symptoms.length) return;
+    pending.current = true;
+    setStatus('sending');
+    try {
+      const result = await onSubmit(symptoms.map(s => s.name.trim().toLowerCase()));
+      setStatus(result?.ok === true ? 'sent' : 'error');
+    } catch {
+      setStatus('error');
+    } finally {
+      pending.current = false;
+    }
+  }
+
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
-      {/* backdrop */}
-      <div
-        className="absolute inset-0 anim-scale-in"
-        style={{ backgroundColor: 'rgb(0 0 0 / 0.5)', backdropFilter: 'blur(4px)' }}
-        onClick={onClose}
-      />
-
-      {/* Modal card */}
-      <div
-        className="relative w-full max-w-md rounded-2xl p-7 shadow-2xl anim-scale-in"
-        style={{ backgroundColor: 'rgb(var(--card))', border: '1px solid rgb(var(--border))' }}
-      >
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 w-7 h-7 rounded-lg flex items-center justify-center transition-colors duration-150"
-          style={{ backgroundColor: 'rgb(var(--border))', color: 'rgb(var(--text-muted))' }}
-          aria-label="Close"
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
-
-        {/* Success icon */}
-        <div className="flex flex-col items-center text-center mb-5">
-          <div
-            className="w-14 h-14 rounded-full flex items-center justify-center mb-3"
-            style={{ backgroundColor: 'rgb(22 163 74 / 0.1)' }}
-          >
-            <CheckCircle className="w-7 h-7" style={{ color: '#16A34A' }} />
-          </div>
-          <h3 className="text-lg font-bold mb-1" style={{ color: 'rgb(var(--text))' }}>
-            Symptoms Submitted
-          </h3>
-          <p className="text-sm" style={{ color: 'rgb(var(--text-muted))' }}>
-            {symptoms.length} {symptoms.length !== 1 ? 'symptoms' : 'symptom'} recorded successfully.
-          </p>
-        </div>
-
-        {/* Symptom list */}
-        <div
-          className="rounded-xl p-3.5 mb-5 max-h-44 overflow-y-auto"
-          style={{ backgroundColor: 'rgb(var(--bg))' }}
-        >
-          <p className="text-[11px] font-semibold uppercase tracking-wider mb-2.5" style={{ color: 'rgb(var(--text-muted))' }}>
-            Recorded symptoms
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {symptoms.map(s => (
-              <span
-                key={s.id}
-                className="text-xs font-medium px-2.5 py-1 rounded-full border"
-                style={{
-                  backgroundColor: 'rgb(var(--sel-bg))',
-                  borderColor: 'rgb(var(--sel-border) / 0.3)',
-                  color: 'rgb(var(--sel-border))',
-                }}
-              >
-                {s.name}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Disclaimer inside modal */}
-        <p className="text-[11px] text-center mb-4" style={{ color: 'rgb(var(--text-muted))' }}>
-          This tool is for informational purposes and does not replace professional medical advice.
-        </p>
-
-        <button
-          onClick={onClose}
-          className="w-full py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity duration-150 hover:opacity-90"
-          style={{ backgroundColor: '#2563EB' }}
-        >
-          Done
+    <dialog
+      ref={dialog}
+      aria-labelledby="review-title"
+      aria-describedby="review-message"
+      onCancel={event => {
+        event.preventDefault();
+        if (!pending.current) onClose();
+      }}
+      className="m-auto w-11/12 max-w-md max-h-[85vh] overflow-y-auto rounded-2xl border p-5 sm:p-7 shadow-2xl backdrop:bg-black/50"
+      style={{ backgroundColor: 'rgb(var(--card))', color: 'rgb(var(--text))', borderColor: 'rgb(var(--border))' }}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="review-title" className="text-lg font-bold">
+          {sent ? 'Symptoms submitted' : 'Review your symptoms'}
+        </h2>
+        <button type="button" aria-label="Close" disabled={busy} onClick={onClose}
+          className="p-3 rounded-lg disabled:opacity-40">
+          <X size={18} aria-hidden="true" />
         </button>
       </div>
-    </div>
+      <p id="review-message" role="status" className="text-sm my-3">
+        {!connected ? 'Preview only. Nothing has been sent or saved.'
+          : sent ? 'Submission confirmed.'
+          : busy ? 'Submitting…' : 'Check your selection before submitting.'}
+      </p>
+      <ul className="flex flex-wrap gap-2 my-4" aria-label="Selected symptoms">
+        {symptoms.map(s => (
+          <li key={s.id} className="text-sm rounded-xl px-3 py-2"
+            style={{ backgroundColor: 'rgb(var(--sel-bg))' }}>{s.name}</li>
+        ))}
+      </ul>
+      {status === 'error' && (
+        <p className="mb-4 text-sm" role="alert">
+          Submission was not confirmed. Your selection is still here. Check before retrying.
+        </p>
+      )}
+      <div className="flex flex-col sm:flex-row gap-2">
+        <button type="button" disabled={busy} onClick={onClose}
+          className="flex-1 rounded-xl border p-3 text-sm font-semibold disabled:opacity-50">
+          {sent ? 'Done' : 'Edit selection'}
+        </button>
+        {connected && !sent && (
+          <button type="button" disabled={busy || !symptoms.length} onClick={submit}
+            className="flex-1 rounded-xl bg-blue-600 text-white p-3 text-sm font-semibold disabled:opacity-60">
+            {busy ? 'Submitting…' : status === 'error' ? 'Retry' : 'Confirm and submit'}
+          </button>
+        )}
+      </div>
+    </dialog>
   );
 }
